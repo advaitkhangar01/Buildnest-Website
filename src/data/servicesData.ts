@@ -6,7 +6,7 @@ export interface ServiceItem {
   image: string;
   highlights: string[];
   technicalSpecs: { label: string; value: string };
-  iconType: "architecture" | "construction" | "interior" | "turnkey" | "liaisoning" | "pmc";
+  iconType: "architecture" | "construction" | "interior" | "renovation" | "liaisoning" | "pmc";
 }
 
 export const SERVICES_DATA: ServiceItem[] = [
@@ -60,19 +60,19 @@ export const SERVICES_DATA: ServiceItem[] = [
   },
   {
     index: "04",
-    title: "Turnkey House Building",
-    tagline: "One team handles everything. Fixed budget guarantee.",
+    title: "Home Renovation & Floor Additions",
+    tagline: "1st & 2nd floor expansion, structural remodeling.",
     description:
-      "Total responsibility from foundation to key handover. Zero multi-contractor clashes, zero budget escalation, and guaranteed move-in date.",
-    image: "/images/services/turnkey.webp",
+      "Expand or modernize your existing home without moving out. We handle vertical floor additions, structural load checking, kitchen/bath remodeling, and terrace waterproofing.",
+    image: "/images/services/renovation.webp",
     highlights: [
-      "100% Fixed-price contract (0 extra costs)",
-      "Single point of contact (No contractor games)",
-      "Material test reports provided for every stage",
-      "Move-in ready home handover on promised date"
+      "Structural column & foundation load verification",
+      "1st & 2nd floor vertical home additions",
+      "Leak-proof terrace waterproofing & finishing",
+      "Kitchen & bathroom modern remodeling"
     ],
-    technicalSpecs: { label: "Cost Escalation", value: "0% Extra Charged" },
-    iconType: "turnkey",
+    technicalSpecs: { label: "Structural Safety", value: "Load Tested" },
+    iconType: "renovation",
   },
   {
     index: "05",

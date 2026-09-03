@@ -43,13 +43,13 @@ export default function BlogSection() {
               08 / Editorial &amp; Journal
             </span>
             <h2 className="section-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-text-luxury tracking-tight leading-[1.08]">
-              Architectural <br className="hidden sm:inline" />
+              House Building <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-text-luxury to-primary">
-                Insights &amp; Journal.
+                Tips &amp; Guides.
               </span>
             </h2>
             <p className="text-muted-luxury text-base sm:text-lg font-light leading-relaxed">
-              Perspectives on sustainable villa engineering, exposed concrete craftsmanship, luxury interior acoustics, and turnkey construction management across India.
+              Practical advice on summer cooling in Nagpur, fixed-cost complete home construction, Vastu house plans, and durable home interiors.
             </p>
           </div>
 

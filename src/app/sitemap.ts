@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/architects-in-nagpur",
     "/architecture",
     "/interior-design",
-    "/turnkey-construction",
+    "/residential-construction",
     "/villa-design",
   ];
 

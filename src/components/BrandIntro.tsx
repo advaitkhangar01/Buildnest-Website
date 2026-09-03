@@ -152,7 +152,7 @@ export default function BrandIntro() {
               <span className="w-1.5 h-1.5 rounded-full bg-border-luxury hidden sm:inline-block" />
               <span className="flex items-center gap-1.5 font-mono text-xs font-bold text-text-luxury uppercase">
                 <Ruler className="w-4 h-4 text-accent shrink-0" />
-                Bespoke Craft
+                100% Fixed Price
               </span>
             </div>
           </div>
@@ -389,7 +389,7 @@ export default function BrandIntro() {
                         <span className="text-[14px] font-bold text-text-luxury uppercase font-heading tracking-wide">
                           Modernist / Minimal
                         </span>
-                        <span className="text-[8px] font-mono text-accent/60 font-medium">Restraint &amp; Permanence</span>
+                        <span className="text-[8px] font-mono text-accent/60 font-medium">10-Year Warranty Guarantee</span>
                       </div>
 
                       <div className="w-full h-[1px] bg-border-luxury/50 my-0.5" />
@@ -399,7 +399,7 @@ export default function BrandIntro() {
                           03 / Focus Areas
                         </span>
                         <span className="text-[14px] font-bold text-text-luxury uppercase font-heading tracking-wide">
-                          Architecture &amp; Turnkey
+                          Architecture &amp; Construction
                         </span>
                         <span className="text-[8px] font-mono text-accent/60">Specs to Key Handover</span>
                       </div>

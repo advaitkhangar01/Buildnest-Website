@@ -34,11 +34,11 @@ const ServiceIcon = memo(({ type }: { type: ServiceItem["iconType"] }) => {
           <line x1="16" y1="11" x2="16" y2="11.01" strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
-    case "turnkey":
+    case "renovation":
       return (
         <svg className="w-6 h-6 stroke-accent" fill="none" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 7a4 4 0 10-8 0v4H4v8h14v-8h-3V7z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M11 14a1 1 0 102 0v-2h-2v2z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 19l2 2m0-2l-2 2" />
         </svg>
       );
     case "liaisoning":
@@ -125,7 +125,7 @@ export default function Services() {
             02 / Core Offerings
           </span>
           <h2 className="section-heading text-[clamp(36px,5vw,56px)] text-text-luxury leading-[1.1] font-bold">
-            Bespoke Turnkey Architecture <span className="font-body font-light">&amp;</span> Construction.
+            Bespoke Residential Architecture <span className="font-body font-light">&amp;</span> Construction.
           </h2>
         </div>
 

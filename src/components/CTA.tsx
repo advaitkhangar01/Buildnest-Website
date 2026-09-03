@@ -98,7 +98,7 @@ export default function CTA() {
                 </a>
                 <div className="bg-white/5 border border-white/10 p-3.5 rounded-2xl flex flex-col">
                   <span className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase block mb-1">
-                    Design Studio
+                    Design Agency
                   </span>
                   <span className="text-white text-xs">Narendra Nagar, Somalwada, Nagpur</span>
                   <a href="tel:+919424708016" className="hover:text-accent transition-colors text-xs font-mono mt-0.5">
@@ -156,9 +156,9 @@ export default function CTA() {
                         onChange={(e) => setFormState({ ...formState, service: e.target.value })}
                         className="bg-text-luxury border-b border-white/20 focus:border-accent outline-none py-3 text-[14px] text-white font-light transition-colors duration-300 cursor-pointer"
                       >
-                        <option value="Architecture">Architecture</option>
-                        <option value="Construction">Turnkey Construction</option>
-                        <option value="Interior Design">Interior Architecture</option>
+                        <option value="Architecture">House Architecture &amp; Vastu</option>
+                        <option value="Construction">Complete Home Construction</option>
+                        <option value="Interior Design">Home Interior Design</option>
                         <option value="Complete Design & Build">Complete Design &amp; Build</option>
                       </select>
                     </div>

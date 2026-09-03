@@ -7,8 +7,8 @@ import { Metadata } from "next";
 import ClientMap from "@/components/ClientMap";
 
 export const metadata: Metadata = {
-  title: "Best Architects in Nagpur | Premium Architecture & Design - Buildnest",
-  description: "Looking for the best architects in Nagpur? Buildnest offers bespoke residential architecture, luxury villa design, interior design, and turnkey construction solutions in Nagpur.",
+  title: "Best Architects in Nagpur | Custom Home & Residential Construction - Buildnest",
+  description: "Looking for the best architects in Nagpur? Buildnest offers house architecture, bungalow design, home interiors, and complete residential construction solutions in Nagpur.",
   keywords: [
     "architects in Nagpur",
     "best architects in Nagpur",
@@ -16,60 +16,60 @@ export const metadata: Metadata = {
     "architecture firms in Nagpur",
     "interior designers in Nagpur",
     "architect and interior designer Nagpur",
-    "turnkey construction Nagpur",
+    "residential construction Nagpur",
     "residential architects Nagpur",
-    "villa architects Nagpur"
+    "bungalow architects Nagpur"
   ],
 };
 
 const FAQ_ITEMS = [
   {
     q: "How much do architects charge in Nagpur?",
-    a: "Architectural fees in Nagpur vary depending on project scale and complexity. For premium residential designs, fees typically range from 5% to 8% of the total construction cost. At Buildnest, we offer transparent billing models, including flat-rate design contracts or itemized turnkey packages where architectural design is bundled seamlessly with engineering and construction execution."
+    a: "Architectural fees in Nagpur depend on your project size. For house design, fees range from 5% to 8% of the total construction cost. At Buildnest, we offer transparent billing with fixed design fees or complete home building packages where house maps, structural engineering, and civil construction are bundled under one locked contract."
   },
   {
     q: "What is the average home construction cost in Nagpur?",
-    a: "Standard residential construction in Nagpur ranges between ₹1,800 to ₹2,500 per sq ft. Premium luxury villas and bespoke bungalows with high-end structural finishes (like exposed RCC, structural steel, or double-glazed facades) and high-quality materials generally start from ₹3,500 per sq ft upwards. Buildnest provides a detailed, legally-backed Bill of Quantities (BOQ) with zero hidden pricing escalations."
+    a: "Standard house construction in Nagpur ranges between ₹1,800 to ₹2,500 per sq ft. Premium luxury bungalows with high-end structural finishes (like exposed concrete, Tata steel, Italian marble, and heat-proof glass) start from ₹3,500 per sq ft. Buildnest provides a legally backed Bill of Quantities (BOQ) with zero hidden cost increases."
   },
   {
     q: "Does Buildnest handle NMC and NIT building approvals in Nagpur?",
-    a: "Yes. Buildnest manages the complete regulatory sanctioning workflow. This includes generating official municipal sanction blueprints, securing NIT (Nagpur Improvement Trust) and NMC (Nagpur Municipal Corporation) approvals, obtaining structural stability certificates, and coordinating building permits."
+    a: "Yes. Buildnest handles the complete government approval process. This includes preparing official sanction drawings, securing NMC (Nagpur Municipal Corporation) and NIT (Nagpur Improvement Trust) approvals, obtaining structural stability certificates, and coordinating building permits."
   },
   {
     q: "What is the difference between hiring an architect and a local civil contractor?",
-    a: "A civil contractor manages physical site labor, while an architect coordinates spatial flow, elevations, structural safety, lighting systems, and aesthetic details. Buildnest bridges this gap by acting as a single-source design-build firm: we combine premium architecture, interior design, and turnkey construction under one contract, ensuring the physical building matches the exact 3D blueprints."
+    a: "A local civil contractor manages physical site labor, while an architect plans floor layouts, room ventilation, structural safety, lighting, and interior aesthetics. Buildnest combines both as a single-point design-build firm: we handle house architecture, interior design, and residential civil construction under one contract—guaranteeing your built house matches the 3D plans."
   },
   {
-    q: "What architectural styles are best suited for Nagpur's hot climate?",
-    a: "Nagpur experiences extreme summer temperatures exceeding 45°C. The best architecture incorporates passive cooling strategies, including deep cantilevered overhangs, climate-adaptive solar louvers, central water courtyards to facilitate evaporative cooling, thermal break windows, and structural facades (like double-glazed glass ribbons or exposed concrete) designed to minimize solar heat gain."
+    q: "What house design is best suited for Nagpur's hot summer climate?",
+    a: "Nagpur experiences extreme summer heat over 45°C. The best home designs feature summer cooling strategies, including wide shaded roof overhangs, central water courtyards for natural air cooling, double-glazed windows, and thermal wall insulation to keep indoor rooms comfortable without high AC bills."
   }
 ];
 
 const LOCAL_SERVICES = [
   {
-    title: "Residential Architecture",
-    desc: "Bespoke bungalows, duplex layouts, and luxury homes engineered for multi-generational living and thermal comfort.",
+    title: "House Architecture & Vastu",
+    desc: "Custom bungalows, duplex layouts, and family homes designed for space optimization, natural light, and summer cooling.",
     slug: "/villa-design"
   },
   {
-    title: "Luxury Interior Design",
-    desc: "Tactile material palettes, custom teakwood joinery, Italian stone planning, and automated lighting systems.",
+    title: "Home Interior Design",
+    desc: "Termite-proof teakwood furniture, Italian marble flooring, modular kitchens, and warm ceiling lighting.",
     slug: "/interior-design"
   },
   {
-    title: "Turnkey Civil Construction",
-    desc: "Complete structural execution with certified ready-mix concrete, heavy foundation work, and daily digital site reporting.",
-    slug: "/turnkey-construction"
+    title: "Complete Home Construction",
+    desc: "Civil house construction using certified Tata Tiscon steel, UltraTech cement, and 120+ site quality audits.",
+    slug: "/residential-construction"
   },
   {
-    title: "Bespoke Villa Design",
-    desc: "Bespoke modern tropical and minimalist villas with central open-to-sky courtyards, water screens, and cantilevered staircases.",
+    title: "Custom Bungalow Design",
+    desc: "Spacious modern bungalows with central water courtyards, private gardens, and Vastu-compliant room layouts.",
     slug: "/villa-design"
   },
   {
-    title: "Commercial & Office Spaces",
-    desc: "High-performance commercial elevations featuring climate-adaptive facades, wind-load resistance, and spatial efficiency.",
-    slug: "/architecture"
+    title: "Home Renovation & Additions",
+    desc: "1st & 2nd floor vertical home extensions, structural retrofitting, and kitchen/bath remodeling.",
+    slug: "/services"
   },
   {
     title: "Structural Audits & PMC",
@@ -128,7 +128,7 @@ export default function ArchitectsInNagpurPage() {
       "Architecture in Nagpur",
       "Residential Architects in Nagpur",
       "Interior Designers in Nagpur",
-      "Turnkey Construction Nagpur",
+      "Residential House Construction Nagpur",
       "Bespoke Villa Architecture"
     ]
   };
@@ -159,7 +159,7 @@ export default function ArchitectsInNagpurPage() {
             <div className="max-w-4xl space-y-6">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/10 border border-white/20 text-accent font-mono text-xs uppercase tracking-[0.25em]">
                 <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-                Nagpur Studio Portfolio & Services
+                Nagpur Agency Portfolio & Services
               </div>
 
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white">
@@ -167,7 +167,7 @@ export default function ArchitectsInNagpurPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-bg-luxury/90 font-medium max-w-3xl leading-relaxed">
-                Buildnest is a premier design-build firm in Nagpur offering bespoke architectural design, luxury interiors, and turnkey construction. We build structurally resilient, climate-adaptive homes tailored to Nagpur's environment.
+                Buildnest is a premier residential design-build firm in Nagpur offering bespoke architectural design, luxury interiors, and complete home construction. We build structurally resilient, climate-adaptive residences tailored to Nagpur's environment.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-4">
@@ -200,10 +200,10 @@ export default function ArchitectsInNagpurPage() {
                   Crafting Timeless Structures Engineered for Nagpur.
                 </h2>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  Nagpur's extreme climate requires architecture that goes beyond aesthetics. At Buildnest, we align passive cooling principles, solar path orientation, and structural engineering to design and construct homes, luxury villas, and commercial spaces that remain comfortable and robust.
+                  Nagpur's extreme climate requires architecture that goes beyond aesthetics. At Buildnest, we align passive cooling principles, solar path orientation, and structural engineering to design and construct family homes, luxury villas, and bungalows that remain comfortable and robust.
                 </p>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  Our unified turnkey workflow eliminates the disconnect between architects and contractors. By managing structural drafting, municipal NMC/NIT approvals, interior joinery manufacturing, and concrete pours in-house, we secure millimeter accuracy.
+                  Our unified single-contract workflow eliminates the disconnect between architects and contractors. By managing structural drafting, municipal NMC/NIT approvals, interior joinery manufacturing, and concrete pours in-house, we secure millimeter accuracy.
                 </p>
               </div>
 
@@ -246,7 +246,7 @@ export default function ArchitectsInNagpurPage() {
                 Projects in Nagpur
               </h2>
               <p className="mt-4 text-bg-luxury/70 text-base sm:text-lg">
-                Explore real case studies of residential and commercial spaces constructed by Buildnest across premium areas of Nagpur.
+                Explore real case studies of custom family homes, bungalows, and luxury residences constructed by Buildnest across premium areas of Nagpur.
               </p>
             </div>
 
@@ -314,7 +314,7 @@ export default function ArchitectsInNagpurPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="p-8 bg-white border border-border-luxury shadow-sm flex flex-col justify-between">
                 <p className="text-lg text-text-luxury italic font-medium leading-relaxed">
-                  "Buildnest designed and executed the turnkey construction of our multi-generational residential villa in Civil Lines, Nagpur. Their attention to structural stability, thermal insulation during Nagpur summers, and premium woodwork detailing was exceptional. Highly recommended for bespoke homes."
+                  "Buildnest designed and executed the complete construction of our multi-generational residential villa in Civil Lines, Nagpur. Their attention to structural stability, thermal insulation during Nagpur summers, and premium woodwork detailing was exceptional. Highly recommended for bespoke homes."
                 </p>
                 <div className="mt-8 pt-6 border-t border-border-luxury flex items-center justify-between">
                   <div>
@@ -327,12 +327,12 @@ export default function ArchitectsInNagpurPage() {
 
               <div className="p-8 bg-white border border-border-luxury shadow-sm flex flex-col justify-between">
                 <p className="text-lg text-text-luxury italic font-medium leading-relaxed">
-                  "We commissioned Buildnest for both the facade engineering and turnkey project management of our commercial tower in Nagpur. Their execution was seamless. The climate-adaptive double-glazed glass ribbons have significantly reduced our summer cooling bills."
+                  "We commissioned Buildnest for both the architectural facade design and complete construction of our contemporary villa in Ramdaspeth, Nagpur. Their execution was seamless. The climate-adaptive double-glazed glass features have significantly reduced our summer cooling bills."
                 </p>
                 <div className="mt-8 pt-6 border-t border-border-luxury flex items-center justify-between">
                   <div>
-                    <h4 className="font-bold text-text-luxury">Rajesh Khandelwal</h4>
-                    <p className="text-xs font-mono text-muted-luxury">Managing Director, Horizon Ventures</p>
+                    <h4 className="font-bold text-text-luxury">Dr. Rajesh Khandelwal</h4>
+                    <p className="text-xs font-mono text-muted-luxury">Homeowner, Ramdaspeth, Nagpur</p>
                   </div>
                   <span className="text-accent text-4xl font-serif">“</span>
                 </div>
@@ -377,19 +377,19 @@ export default function ArchitectsInNagpurPage() {
           </div>
         </section>
 
-        {/* Studio Coordinates & Contact Section */}
+        {/* Agency Coordinates & Contact Section */}
         <section className="py-16 sm:py-24">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-5 space-y-6">
                 <span className="text-xs font-mono text-accent uppercase tracking-widest font-bold block">
-                  Studio Coordinates
+                  Agency Coordinates
                 </span>
                 <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
                   Visit Our Nagpur Design HQ.
                 </h2>
                 <p className="text-muted-luxury leading-relaxed text-base sm:text-lg">
-                  Ready to draft your future space? Visit our studio in Nagpur for a complete design briefing. We are located at Narendra Nagar near Somalwada.
+                  Ready to draft your future space? Visit our agency in Nagpur for a complete design briefing. We are located at Narendra Nagar near Somalwada.
                 </p>
 
                 <div className="border-t border-border-luxury/60 pt-6 space-y-4 text-sm font-mono">
@@ -408,7 +408,7 @@ export default function ArchitectsInNagpurPage() {
                   <div>
                     <span className="text-muted-luxury block">Business Hours:</span>
                     <span className="text-text-luxury font-bold">
-                      Mon - Sat: 9:00 AM - 7:00 PM (Sunday Closed)
+                      Mon - Sat: 9:00 AM - 9:00 PM (Sunday Closed)
                     </span>
                   </div>
                 </div>

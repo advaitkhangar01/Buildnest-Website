@@ -129,10 +129,10 @@ export default function ContactPage() {
                 transition={{ duration: 0.7 }}
                 className="lg:col-span-7 space-y-5"
               >
-                {/* Live Studio Status Badge */}
+                {/* Live Agency Status Badge */}
                 <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-300 font-mono text-xs uppercase tracking-widest backdrop-blur-md font-bold">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                  Studio Active & Accepting Q3/Q4 Commissions
+                  Agency Active & Accepting Q3/Q4 Commissions
                 </div>
 
                 <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
@@ -199,7 +199,7 @@ export default function ContactPage() {
                 </div>
               </motion.div>
 
-              {/* Right Column: Studio Access Card */}
+              {/* Right Column: Agency Access Card */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -208,7 +208,7 @@ export default function ContactPage() {
               >
                 <div className="p-6 sm:p-8 bg-white/10 border border-white/20 backdrop-blur-xl rounded-none shadow-2xl space-y-6">
                   <div className="border-b border-white/20 pb-4">
-                    <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">STUDIO DISPATCH</span>
+                    <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">AGENCY DISPATCH</span>
                     <h3 className="text-2xl font-extrabold text-white mt-1">Nagpur Design HQ</h3>
                   </div>
 
@@ -225,7 +225,7 @@ export default function ContactPage() {
                       <span className="text-accent font-bold text-base">⏱</span>
                       <div>
                         <span className="block text-white font-bold uppercase text-xs">Consultation Hours</span>
-                        <span>Mon - Sat: 09:30 AM - 07:30 PM IST</span>
+                        <span>Mon - Sat: 09:00 AM - 09:00 PM IST</span>
                       </div>
                     </div>
 
@@ -244,7 +244,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Contact Form & Studio Info Grid */}
+        {/* Contact Form & Agency Info Grid */}
         <section className="py-10 sm:py-14">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -401,7 +401,7 @@ export default function ContactPage() {
                 <MapBox variant="light" mapHeightClass="h-[210px] sm:h-[230px]" />
               </div>
 
-              {/* Right Column: Studio Info Cards & WhatsApp */}
+              {/* Right Column: Agency Info Cards & WhatsApp */}
               <div className="lg:col-span-6 flex flex-col justify-between gap-6">
                 
                 {/* Office Card */}
@@ -409,14 +409,14 @@ export default function ContactPage() {
                   <div className="p-6 sm:p-8 bg-text-luxury text-bg-luxury space-y-5 rounded-3xl border border-white/10 shadow-3d-dark specular-border-dark preserve-3d">
                     <div className="translate-z-10">
                       <span className="text-[10px] font-mono tracking-widest text-accent uppercase block mb-1 font-bold">
-                        Headquarters // Studio
+                        Headquarters // Agency
                       </span>
                       <h3 className="text-xl sm:text-2xl font-extrabold text-white">Buildnest Nagpur</h3>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-bg-luxury font-medium">
                       <div>
-                        <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Studio Address</span>
+                        <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Agency Address</span>
                         <p>Plot No. 8, Panchtara Society, Behind Orivision Hospital, Narendra Nagar, Somalwada, Nagpur – 440015</p>
                       </div>
 
@@ -432,7 +432,7 @@ export default function ContactPage() {
 
                       <div>
                         <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Working Hours</span>
-                        <p>Mon - Sat: 09:30 AM - 07:30 PM IST</p>
+                        <p>Mon - Sat: 09:00 AM - 09:00 PM IST</p>
                       </div>
                     </div>
 
@@ -478,16 +478,16 @@ export default function ContactPage() {
                   </div>
                 </TiltCard3D>
 
-                {/* Studio Experience & Appointment Box */}
+                {/* Agency Experience & Appointment Box */}
                 <div className="p-6 sm:p-7 bg-white border border-border-luxury rounded-3xl shadow-3d-md space-y-3">
                   <div className="flex items-center gap-2 text-accent">
                     <span className="text-base">🏛</span>
                     <span className="text-xs font-bold tracking-widest uppercase block">
-                      Studio Client Experience
+                      Agency Client Experience
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm font-medium text-text-luxury leading-relaxed">
-                    Our flagship Nagpur design studio features tactile material display walls, stone sample boards, lighting mockups, and private client meeting suites. Prior appointment is recommended for dedicated architect consultation time.
+                    Our flagship Nagpur design agency features tactile material display walls, stone sample boards, lighting mockups, and private client meeting suites. Prior appointment is recommended for dedicated architect consultation time.
                   </p>
                 </div>
 

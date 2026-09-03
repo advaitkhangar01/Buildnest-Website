@@ -6,30 +6,30 @@ import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Luxury Interior Designers in Nagpur | Buildnest",
-  description: "Buildnest offers bespoke interior design services in Nagpur. We craft high-end residential interiors with custom joinery, Italian marble layouts, and lighting automation.",
+  title: "Home Interior Designers in Nagpur | Buildnest",
+  description: "Buildnest offers complete home interior design services in Nagpur. Termite-proof teakwood furniture, Italian marble flooring, modular kitchens, and warm ceiling lights.",
   keywords: [
     "interior designers in Nagpur",
     "best interior designers in Nagpur",
     "architect and interior designer Nagpur",
-    "luxury home interiors Nagpur",
+    "home interiors Nagpur",
     "modular kitchen Nagpur",
     "false ceiling Nagpur"
   ],
 };
 
 const DELIVERABLES = [
-  "Custom Teak, Walnut & Veneer Joinery Manufacturing",
-  "Bookmatched Italian Marble Selection & Zero-Joint Polish",
-  "Concealed Architectural Lighting Design & Smart Automation",
-  "Acoustic Fabric Panels & Solid Wood Wall Claddings",
-  "Curated Loose Furniture, Carpets & Soft Furnishings"
+  "Termite-Proof Teakwood & Veneer Custom Furniture",
+  "Italian Marble Flooring Selection & Mirror Polishing",
+  "Warm Concealed Ceiling LED Strip Lighting",
+  "Sound-Proof Wall Paneling & Teak Wood Cladding",
+  "Custom Sofas, Curtains & Modular Kitchen Fitments"
 ];
 
 const PROCESS_STEPS = [
-  { step: "01", title: "Moodboard & Samples", text: "Selecting tactile veneer, stone, fabric & metal swatches in our Narendra Nagar experience studio." },
-  { step: "02", title: "Precision Manufacturing", text: "Custom carpentry engineered and machine-cut in controlled factory workshops to secure tolerance levels." },
-  { step: "03", title: "White-Glove Installation", text: "Millimeter-perfect alignment and dust-free installation of cabinetry, stone veneers, and automation." }
+  { step: "01", title: "Material & Sample Selection", text: "Touch and select real wood, marble, tile, and fabric samples at our Narendra Nagar design agency." },
+  { step: "02", title: "Factory Woodwork Cutting", text: "Modular kitchen and wardrobe panels precision-cut in factory workshops for termite-proof fitting." },
+  { step: "03", title: "Clean Home Installation", text: "Dust-free on-site assembly and perfect alignment of wardrobes, marble tiles, and lighting." }
 ];
 
 export default function InteriorServicePage() {
@@ -76,13 +76,13 @@ export default function InteriorServicePage() {
                 Service Spectrum // 03
               </span>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                Luxury Interior <br />
+                Home Interior <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                  Architecture & Design.
+                  Design & Woodwork.
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-bg-luxury/90 font-medium max-w-2xl leading-relaxed">
-                Atmospheric lighting, bookmatched natural stone, and tailored woodwork engineered to craft sensory environments.
+                Warm ceiling lighting, Italian marble flooring, modular kitchens, and termite-proof teakwood furniture built to last.
               </p>
             </div>
           </div>
@@ -94,16 +94,16 @@ export default function InteriorServicePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-7 space-y-6">
                 <span className="text-xs font-mono tracking-widest uppercase text-accent font-bold">
-                  Material Craftsmanship
+                  Woodwork & Quality Guarantee
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                  Uncompromised Materiality & Invisible Detailing.
+                  Durable Materials & Flawless Furniture Fitting.
                 </h2>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  We believe interior design is about how a space feels, sounds, and breathes. We select natural materials that age gracefully—including Turkish travertine, Burmese teak, brushed bronze, and top-grain leathers. Our acoustic ceiling integrations and flush-mount baseboards eliminate visual noise, maintaining pristine surfaces.
+                  Great interior design is about comfort, elegance, and durability. We select premium materials that resist wear and dampness—including seasoned teakwood, Italian marble, anti-scratch laminates, and stainless steel fittings. Our concealed lighting profiles create warm, cozy living rooms and bedrooms without harsh glare.
                 </p>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  Every wardrobe, kitchen unit, and vanity mirror is custom-manufactured in our production workshops. By utilizing CNC machinery and computerized joinery cuts, we achieve structural alignments that on-site carpenter hand-tools cannot match.
+                  Every modular kitchen, wardrobe unit, and TV panel is custom-manufactured in factory workshops. By using computer-guided cutting machines, we achieve seamless door alignments and termite-proof fits that traditional local carpenters cannot guarantee.
                 </p>
               </div>
 
@@ -212,7 +212,7 @@ export default function InteriorServicePage() {
               Ready to Design Your Dream Space?
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-white/90">
-              Meet our team at our Nagpur studio to explore custom samples, textures, and layouts.
+              Meet our team at our Nagpur agency to explore custom samples, textures, and layouts.
             </p>
             <div className="pt-4">
               <Link

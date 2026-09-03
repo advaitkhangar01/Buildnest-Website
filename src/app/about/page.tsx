@@ -10,46 +10,46 @@ import TiltCard3D from "@/components/TiltCard3D";
 const PILLARS = [
   {
     num: "01",
-    title: "Structural Rigor",
-    description: "Every blueprint undergo 3D structural stress modeling to guarantee 50+ year integrity and zero seismic compromise.",
+    title: "Strong Foundation Guarantee",
+    description: "Every house plan undergoes structural engineering checks using Tata Tiscon steel and UltraTech cement to guarantee 50+ year safety.",
   },
   {
     num: "02",
-    title: "Passive Climate Design",
-    description: "Optimizing sun orientation, cross-ventilation, and thermal mass to reduce active air-conditioning loads by up to 30%.",
+    title: "Summer-Cool Home Design",
+    description: "Smart room orientation, natural air ventilation, and shaded windows designed specifically to cut summer AC power bills by up to 30%.",
   },
   {
     num: "03",
-    title: "Artisanal Craftsmanship",
-    description: "Collaborating with master stonemasons, Italian marble specialists, and custom joiners for bespoke finishing.",
+    title: "Top Wood & Marble Finish",
+    description: "Working directly with master stonemasons, Italian marble fitters, and termite-proof woodwork specialists for long-lasting quality.",
   },
   {
     num: "04",
-    title: "Turnkey Accountability",
-    description: "Single-point ownership from municipal sanctioning to white-glove key handover with transparent fixed budgets.",
+    title: "100% Fixed Budget Guarantee",
+    description: "Single-point architect responsibility from NMC municipal sanction drawings to ready-to-move key handover under one locked contract.",
   },
 ];
 
 const TIMELINE = [
   {
     year: "2012",
-    title: "Studio Inception",
-    description: "Founded in Nagpur as a boutique architectural practice focusing on bespoke residential villas.",
+    title: "Firm Started in Nagpur",
+    description: "Founded in Nagpur as a specialized residential architectural practice designing custom family homes.",
   },
   {
     year: "2016",
-    title: "Commercial & Civil Scale-Up",
-    description: "Expanded operations into full-scale civil engineering, commercial facades, and structural consultancy.",
+    title: "Civil Construction Expansion",
+    description: "Expanded into full civil construction, luxury bungalows, and structural engineering.",
   },
   {
     year: "2020",
-    title: "Integrated Turnkey Model",
-    description: "Pioneered integrated design-build turnkey execution, taking complete control of construction supply chains.",
+    title: "Single-Contract Home Building",
+    description: "Pioneered single-contract complete house construction, taking complete responsibility for materials and execution from foundation to handover.",
   },
   {
     year: "2024",
-    title: "Landmark Portfolio",
-    description: "Crossed 50+ completed luxury residences & commercial towers in Central India with 12 national design accolades.",
+    title: "150+ Homes Delivered",
+    description: "Completed over 150+ family homes and luxury bungalows across Nagpur and Central India with zero budget overruns.",
   },
 ];
 
@@ -108,37 +108,37 @@ export default function AboutPage() {
               >
                 <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-accent font-mono text-xs uppercase tracking-[0.2em]">
                   <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
-                  Our Heritage & Studio Story // 01
+                  Our Heritage & Agency Story // 01
                 </div>
 
                 <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                  Architectural Rigor. <br />
+                  Strong Foundations. <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                    Uncompromising Craft.
+                    Quality Construction.
                   </span>
                 </h1>
 
                 <p className="text-lg sm:text-xl text-bg-luxury font-medium max-w-2xl leading-relaxed">
-                  Founded by Rohan Shahoo, Buildnest was established to bridge the gap between creative architectural vision and zero-compromise civil engineering precision. We build structures that endure for generations across Nagpur and Central India.
+                  Founded by Rohan Shahoo, Buildnest was created to give Nagpur homeowners great house designs combined with reliable construction quality. We build strong family homes across Nagpur and Central India.
                 </p>
 
                 {/* Legacy Highlights Pill Row */}
                 <div className="pt-2 flex flex-wrap items-center gap-6 text-sm font-mono text-bg-luxury font-bold">
                   <div className="flex items-center gap-2">
-                    <span className="text-accent font-bold">15+</span> Years Mastery
+                    <span className="text-accent font-bold">15+</span> Years Experience
                   </div>
                   <div className="h-4 w-[1px] bg-white/30" />
                   <div className="flex items-center gap-2">
-                    <span className="text-accent font-bold">50+</span> Landmarks
+                    <span className="text-accent font-bold">150+</span> Homes Built
                   </div>
                   <div className="h-4 w-[1px] bg-white/30" />
                   <div className="flex items-center gap-2">
-                    <span className="text-accent font-bold">12</span> Design Accolades
+                    <span className="text-accent font-bold">100%</span> Fixed Budget
                   </div>
                 </div>
               </motion.div>
 
-              {/* Right Column: Studio Card with Glass EST 2012 Badge */}
+              {/* Right Column: Agency Card with Glass EST 2012 Badge */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -149,7 +149,7 @@ export default function AboutPage() {
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
                     <Image
                       src="/images/project_2.webp"
-                      alt="Buildnest Studio Heritage"
+                      alt="Buildnest Agency Heritage"
                       fill
                       className="object-cover opacity-90"
                       priority
@@ -163,12 +163,12 @@ export default function AboutPage() {
 
                     <div className="absolute bottom-4 left-4 right-4 text-white">
                       <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">Leadership & Philosophy</span>
-                      <h3 className="text-lg font-bold text-white">Rohan Shahoo & Studio Team</h3>
+                      <h3 className="text-lg font-bold text-white">Rohan Shahoo & Agency Team</h3>
                     </div>
                   </div>
 
                   <div className="p-3 bg-white/10 border border-white/15 text-sm text-bg-luxury leading-relaxed font-medium">
-                    “True luxury lies in structural honesty, climate harmony, and unshakeable engineering.”
+                    “True quality means strong foundations, summer-cool rooms, and zero budget overruns.”
                   </div>
                 </div>
               </motion.div>
@@ -184,26 +184,26 @@ export default function AboutPage() {
               
               <div className="lg:col-span-6 space-y-5">
                 <span className="text-xs font-mono text-accent uppercase tracking-widest block font-bold">
-                  The Buildnest Philosophy
+                  The Buildnest Commitment
                 </span>
                 <h2 className="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-text-luxury">
-                  Crafting Landmarks that Endure.
+                  Building Quality Homes That Last.
                 </h2>
                 <p className="text-lg text-text-luxury leading-relaxed font-medium">
-                  We believe true architectural luxury is not merely superficial decoration—it is the seamless unity of structural engineering, climate-responsive design, and honest materials.
+                  We believe a great home is not just about fancy decoration—it is about strong foundations, summer-cool layouts, and durable materials that last for decades.
                 </p>
                 <p className="text-lg text-text-luxury leading-relaxed font-medium">
-                  Under the leadership of Rohan Shahoo and our multi-disciplinary team of civil engineers, architects, and interior designers, Buildnest has built a reputation for transforming complex design concepts into tangible structural reality across Nagpur.
+                  Under the leadership of Rohan Shahoo and our experienced team of civil engineers, architects, and interior designers, Buildnest has built a strong reputation for delivering high-quality family homes across Nagpur.
                 </p>
                 <div className="pt-4 flex items-center gap-8 border-t border-border-luxury">
                   <div>
-                    <span className="text-3xl font-extrabold text-accent">50+</span>
-                    <span className="block text-xs uppercase tracking-wider text-text-luxury font-bold">Landmarks Built</span>
+                    <span className="text-3xl font-extrabold text-accent">150+</span>
+                    <span className="block text-xs uppercase tracking-wider text-text-luxury font-bold">Homes Built</span>
                   </div>
                   <div className="h-8 w-[1px] bg-border-luxury" />
                   <div>
                     <span className="text-3xl font-extrabold text-text-luxury">100%</span>
-                    <span className="block text-xs uppercase tracking-wider text-text-luxury font-bold">Quality Compliance</span>
+                    <span className="block text-xs uppercase tracking-wider text-text-luxury font-bold">Fixed Budget</span>
                   </div>
                 </div>
               </div>
@@ -212,15 +212,15 @@ export default function AboutPage() {
                 <div className="relative aspect-[4/3] bg-text-luxury border border-border-luxury overflow-hidden shadow-xl">
                   <Image
                     src="/images/project_2.webp"
-                    alt="Buildnest Architectural Engineering"
+                    alt="Buildnest House Construction"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-text-luxury/80 via-transparent to-transparent" />
                   <div className="absolute bottom-6 left-6 right-6 p-4 bg-bg-luxury/95 border border-border-luxury text-sm text-text-luxury font-mono font-bold">
-                    <span className="font-extrabold text-accent block">BUILDNEST STUDIO // NAGPUR</span>
-                    <span>Engineering Precision Meets Bespoke Luxury</span>
+                    <span className="font-extrabold text-accent block">BUILDNEST AGENCY // NAGPUR</span>
+                    <span>100% Fixed Price House Construction in Nagpur</span>
                   </div>
                 </div>
               </div>
@@ -234,10 +234,10 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="text-xs font-bold tracking-[0.2em] text-accent uppercase block mb-2">
-                Our Foundation
+                Our Guarantees
               </span>
               <h2 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-text-luxury">
-                The Four Pillars of Buildnest
+                The Four Guarantees of Buildnest
               </h2>
             </div>
 
@@ -262,10 +262,10 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="mb-10">
               <span className="text-xs font-bold tracking-[0.2em] text-accent uppercase block mb-2">
-                Growth & Milestones
+                Growth & Experience
               </span>
               <h2 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-text-luxury">
-                Journey of Innovation
+                Our Journey in Nagpur
               </h2>
             </div>
 
@@ -288,17 +288,17 @@ export default function AboutPage() {
           <div className="absolute inset-0 blueprint-grid opacity-10 pointer-events-none" />
           <div className="mx-auto max-w-3xl px-5 relative z-10">
             <h2 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-white">
-              Ready to Engineer Your Legacy?
+              Ready to Build Your Home in Nagpur?
             </h2>
             <p className="mt-4 text-bg-luxury text-base sm:text-lg font-medium">
-              Connect with Rohan Shahoo and the Buildnest design team for a private project consultation.
+              Talk directly with Architect Rohan Shahoo and get a clear 3D floor plan and fixed-cost construction estimate.
             </p>
             <div className="mt-6 flex justify-center">
               <Link
                 href="/contact"
                 className="px-8 py-4 bg-accent text-white font-bold text-xs uppercase tracking-[0.2em] hover:bg-white hover:text-text-luxury transition-all duration-300"
               >
-                Schedule A Consultation
+                Talk to Architect Rohan Shahoo
               </Link>
             </div>
           </div>

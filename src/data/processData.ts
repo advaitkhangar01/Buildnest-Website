@@ -4,7 +4,7 @@ export interface ProcessStep {
   title: string;
   desc: string;
   deliverables: string[];
-  iconType: "concept" | "cad" | "permits" | "turnkey" | "fitouts" | "handover";
+  iconType: "concept" | "cad" | "permits" | "civil" | "fitouts" | "handover";
 }
 
 export const PROCESS_STEPS: ProcessStep[] = [
@@ -38,7 +38,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: "A-Grade Foundation & Civil Work",
     desc: "Foundation excavation, Tata Tiscon steel rebar tying, and UltraTech concrete casting with 120+ quality audits.",
     deliverables: ["RCC Foundation & Columns", "Tata Tiscon Material Bills", "48-Hr Slab Waterproofing Test"],
-    iconType: "turnkey",
+    iconType: "civil",
   },
   {
     num: "05",

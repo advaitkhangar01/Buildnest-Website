@@ -117,7 +117,7 @@ export default function Hero() {
               transition={{ duration: 1, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="text-white/80 text-[14px] sm:text-[19px] font-normal leading-[1.65] sm:leading-[1.7] tracking-[0.01em] sm:tracking-[0.02em] mb-8 sm:mb-16 max-w-[560px] lg:translate-z-20"
             >
-              Nagpur’s trusted residential architect & turnkey home builder. We design and build custom bungalows and family houses on a 100% fixed budget, written possession timeline, and zero contractor drama.
+              Nagpur’s trusted residential architect & home builder. We design and build custom bungalows and family houses on a 100% fixed budget, written possession timeline, and zero contractor drama.
             </motion.p>
 
             <motion.div
@@ -227,8 +227,8 @@ export default function Hero() {
                     <div className="flex items-center gap-1 text-amber-400 text-xs mb-0.5">
                       ★★★★★
                     </div>
-                    <p className="text-xs font-semibold text-white tracking-wide">Ranked #1 Luxury Studio</p>
-                    <p className="text-[10px] text-white/60 font-mono uppercase tracking-wider">Turnkey Architectural Excellence</p>
+                    <p className="text-xs font-semibold text-white tracking-wide">Ranked #1 Luxury Agency</p>
+                    <p className="text-[10px] text-white/60 font-mono uppercase tracking-wider">Residential Architectural Excellence</p>
                   </div>
                 </div>
               </TiltCard3D>

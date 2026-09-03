@@ -71,14 +71,14 @@ export default function BlogPage() {
                 </div>
 
                 <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                  Architectural <br />
+                  House Building <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                    Insights &amp; Innovation.
+                    Tips &amp; Guides.
                   </span>
                 </h1>
 
                 <p className="text-lg sm:text-xl text-bg-luxury font-medium max-w-2xl leading-relaxed">
-                  Deep dives into bioclimatic villa design, structural concrete innovation, turnkey project management, and luxury spatial acoustics engineered for Central India.
+                  Practical guides on summer cooling in Nagpur, fixed-cost house building, Vastu plans, and durable home interiors.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4 text-sm font-mono text-bg-luxury font-semibold">
@@ -89,7 +89,7 @@ export default function BlogPage() {
                     <span className="text-accent">◆</span> Exposed Concrete
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Turnkey BOQ
+                    <span className="text-accent">◆</span> Fixed BOQ
                   </span>
                   <span className="flex items-center gap-2">
                     <span className="text-accent">◆</span> BIM 3D Specs

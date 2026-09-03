@@ -129,7 +129,7 @@ const InlineLinkList = React.memo(({ title, links }: { title: string; links: Lin
 
       <div className={`flex-wrap gap-x-3 gap-y-2 mt-3 text-[12.5px] text-muted-luxury/80 font-light leading-relaxed ${isOpen ? "flex" : "hidden sm:flex"}`}>
         {links.map((link, idx) => (
-          <React.Fragment key={link.name}>
+          <React.Fragment key={`${link.name}-${idx}`}>
             <Link
               href={link.href}
               className="hover:text-accent transition-colors duration-250 ease-out relative group"
@@ -196,7 +196,7 @@ export default function Footer() {
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                <span>Mon – Sat: 10:00 – 19:00</span>
+                <span>Mon – Sat: 9:00 AM – 9:00 PM</span>
               </div>
             </div>
 

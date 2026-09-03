@@ -12,30 +12,30 @@ export const metadata: Metadata = {
     "architects in Nagpur",
     "architecture firms in Nagpur",
     "residential architects Nagpur",
-    "commercial architects Nagpur",
+    "bungalow architects Nagpur",
     "building planning Nagpur",
     "3d elevation Nagpur"
   ],
 };
 
 const DELIVERABLES = [
-  "Conceptual 3D Elevations & Photorealistic Renders",
-  "Floor Plan Layouts & Spatial Optimization",
-  "Structural Stability & Load Calculations (licensed SE)",
-  "Sanction Drawings & Municipal NMC/NIT Compliance",
-  "Vaastu & Environmental Planning Integration"
+  "Photorealistic 3D Exterior Elevation Renders",
+  "Vastu-Compliant 2D Floor Plan Layouts",
+  "Licensed Structural Engineering & Rebar Drawings",
+  "Official NMC / NIT Municipal Sanction Blueprints",
+  "Summer-Cooling & Natural Air Flow Planning"
 ];
 
 const PROCESS_STEPS = [
-  { step: "01", title: "Site Context Analysis", text: "Analyzing sun path, soil report, wind direction & site contours to optimize thermal loading." },
-  { step: "02", title: "Conceptual Layout", text: "Developing 2D zoning schemes, flow circulations, and 3D architectural massing options." },
-  { step: "03", title: "BIM & Structural Detailing", text: "Creating millimeter-accurate 3D BIM models for flawless structural and MEP site execution." }
+  { step: "01", title: "Plot & Sun Direction Check", text: "Checking your plot dimensions, Vastu directions, and sun angles to plan cool, bright rooms." },
+  { step: "02", title: "2D & 3D House Layouts", text: "Creating easy-to-understand 2D floor plans and 3D elevation designs before work starts." },
+  { step: "03", title: "Structural & Engineering Maps", text: "Creating millimeter-accurate structural steel and plumbing drawings for zero site mistakes." }
 ];
 
 export default function ArchitectureServicePage() {
-  // Filter for architectural/residential/commercial projects
+  // Filter for architectural/residential projects
   const relatedProjects = Object.values(PROJECTS_DATA).filter((project) =>
-    project.categoryTag === "commercial" || project.categoryTag === "residential"
+    project.categoryTag === "bungalow" || project.categoryTag === "residential"
   );
 
   const serviceSchema = {
@@ -76,13 +76,13 @@ export default function ArchitectureServicePage() {
                 Service Spectrum // 01
               </span>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                Architectural Design <br />
+                House Architecture <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                  & Masterplanning.
+                  & Vastu Planning.
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-bg-luxury/90 font-medium max-w-2xl leading-relaxed">
-                Bespoke architectural layouts, climate-adaptive elevations, and structural drawings engineered for Nagpur's unique climate.
+                Custom 2D floor plans, 3D elevations, Vastu alignment, and NMC/NIT sanction drawings engineered for Nagpur's hot climate.
               </p>
             </div>
           </div>
@@ -94,16 +94,16 @@ export default function ArchitectureServicePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-7 space-y-6">
                 <span className="text-xs font-mono tracking-widest uppercase text-accent font-bold">
-                  Studio Philosophy
+                  Design Approach
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                  Form Follows Environment & Experience.
+                  Homes Designed for Comfort, Light & Natural Air.
                 </h2>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  Our architecture is defined by solar response, thermal mass optimization, and spatial flexibility. Rather than pasting generic elevations, we analyze wind directions, daylight ratios, and site contours. In Nagpur, where temperatures soar, we integrate passive cooling, smart shading, and deep overhangs to reduce reliance on active HVAC systems.
+                  Our house design focuses on natural air circulation, Vastu compliance, and summer heat protection. Rather than copying generic floor plans, we study your plot direction, wind patterns, and family space needs. In Nagpur, where summer heat crosses 45°C, we incorporate shaded balconies, roof overhangs, and water courtyards to reduce reliance on air conditioning.
                 </p>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  We use state-of-the-art Building Information Modeling (BIM) software, ensuring that every load calculation, plumbing conduit, and wall partition matches perfectly. This level of planning prevents costly adjustments on site and guarantees that what we render is exactly what gets built.
+                  We create complete 3D digital models before construction starts so you see every room, window, and wall elevation. This level of planning prevents costly adjustments on site and guarantees that what you approve is exactly what gets built.
                 </p>
               </div>
 

@@ -251,7 +251,7 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span className="text-[10px] font-mono tracking-[0.2em] text-white/70 uppercase font-semibold">
-                  NAGPUR HQ // STUDIO DISPATCH
+                  NAGPUR HQ // AGENCY DISPATCH
                 </span>
               </div>
               <span className="text-[9px] font-mono text-accent uppercase font-bold tracking-wider">
@@ -312,7 +312,7 @@ export default function Navbar() {
                   href="tel:+919424708016"
                   className="px-4 py-3 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl text-white text-xs font-bold font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md active:scale-95"
                 >
-                  <span>📞</span> Call Studio
+                  <span>📞</span> Call Agency
                 </a>
               </div>
 
@@ -355,7 +355,7 @@ export default function Navbar() {
 
               <div className="flex items-center justify-between text-[10px] font-mono text-white/50 pt-2">
                 <span>📍 SOMALWADA, NAGPUR</span>
-                <span>MON - SAT 09:30 - 19:30</span>
+                <span>MON - SAT 09:00 - 21:00</span>
               </div>
             </div>
           </motion.div>

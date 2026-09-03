@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TiltCard3D from "@/components/TiltCard3D";
-import { getBlogPostBySlug, getRelatedPosts, BLOG_POSTS } from "@/data/blogData";
+import { getBlogPostBySlug, getRelatedPosts, BLOG_POSTS, BlogPost } from "@/data/blogData";
 import { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -296,7 +296,7 @@ export default async function BlogDetailPage({
                   </span>
                   <h3 className="text-xl font-bold text-white">Have a Project in Mind?</h3>
                   <p className="text-xs text-bg-luxury/80 leading-relaxed font-light">
-                    Consult our architects for custom residential villas, turnkey commercial developments, or interior architectural design.
+                    Consult our architects for custom residential villas, luxury bungalows, or interior architectural design.
                   </p>
                   <Link
                     href="/contact"
@@ -353,7 +353,7 @@ export default async function BlogDetailPage({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {relatedPosts.map((relPost) => (
+                {relatedPosts.map((relPost: BlogPost) => (
                   <TiltCard3D key={relPost.id} maxTilt={6} className="h-full">
                     <article className="group flex flex-col bg-bg-luxury border border-border-luxury rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full">
                       <Link href={`/blog/${relPost.slug}`} className="relative aspect-[16/10] block overflow-hidden">

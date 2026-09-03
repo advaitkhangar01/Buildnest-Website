@@ -116,7 +116,7 @@ export default function MapBox({
       {/* Map Iframe Container (Full Color Map) */}
       <div className={`relative w-full ${mapHeightClass} group overflow-hidden`}>
         <iframe
-          title="Buildnest Studio Map Location"
+          title="Buildnest Agency Map Location"
           src={mapEmbedUrl}
           width="100%"
           height="100%"
@@ -137,7 +137,7 @@ export default function MapBox({
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            Nagpur Studio Coordinates
+            Nagpur Agency Coordinates
           </div>
         </div>
       </div>

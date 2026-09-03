@@ -527,7 +527,7 @@ export default async function ProjectDetailPage({
               Ready to Engineer Your Landmark Vision?
             </h2>
             <p className="mt-4 text-bg-luxury max-w-2xl mx-auto text-base sm:text-lg font-medium">
-              Connect with Buildnest for end-to-end architectural design, turnkey construction, and structural perfection in Central India.
+              Connect with Buildnest for end-to-end architectural design, residential home construction, and structural perfection in Central India.
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Link

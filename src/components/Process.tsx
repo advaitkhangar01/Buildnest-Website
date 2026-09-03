@@ -32,7 +32,7 @@ const ProcessStepIcon = memo(({ type }: { type: ProcessStep["iconType"] }) => {
           <circle cx="15" cy="15" r="2.5" fill="currentColor" fillOpacity="0.1" />
         </svg>
       );
-    case "turnkey":
+    case "civil":
       return (
         <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M4 21V9l8-4 8 4v12" strokeLinecap="round" />

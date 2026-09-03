@@ -10,11 +10,10 @@ import TiltCard3D from "@/components/TiltCard3D";
 import { getAllProjects } from "@/data/projectsData";
 
 const CATEGORIES = [
-  { label: "All Projects", value: "all" },
-  { label: "Residential", value: "residential" },
-  { label: "Commercial", value: "commercial" },
-  { label: "Turnkey", value: "turnkey" },
-  { label: "Interiors", value: "interiors" },
+  { label: "All Residences", value: "all" },
+  { label: "Bungalows & Villas", value: "bungalow" },
+  { label: "Family Homes", value: "residential" },
+  { label: "Home Interiors", value: "interiors" },
 ];
 
 export default function ProjectsPage() {
@@ -91,28 +90,28 @@ export default function ProjectsPage() {
                 </div>
 
                 <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                  Curated Masterpieces. <br />
+                  Our Completed Homes <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                    Architectural Icons.
+                    & Luxury Residences in Nagpur.
                   </span>
                 </h1>
 
                 <p className="text-lg sm:text-xl text-bg-luxury font-medium max-w-2xl leading-relaxed">
-                  Step inside Buildnest's editorial portfolio—a gallery of luxury private estates, climate-responsive commercial towers, and bespoke interior sanctuaries engineered across Nagpur and Central India.
+                  Explore our completed family homes, custom bungalows, luxury villas, and bespoke home interior projects built across Nagpur.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4 text-sm font-mono text-bg-luxury font-semibold">
                   <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Residential Villas
+                    <span className="text-accent">◆</span> Family Homes
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Commercial Towers
+                    <span className="text-accent">◆</span> Luxury Bungalows
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Turnkey Execution
+                    <span className="text-accent">◆</span> Complete Construction
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Bespoke Interiors
+                    <span className="text-accent">◆</span> Home Interiors
                   </span>
                 </div>
               </motion.div>
@@ -141,9 +140,9 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">Commercial Architecture</span>
-                      <h3 className="text-xl font-bold text-white">The Glass Ribbon Facade</h3>
-                      <p className="text-sm text-white font-mono mt-0.5 font-medium">Nagpur Commercial District • 18,500 sq ft</p>
+                      <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">Luxury Villa Architecture</span>
+                      <h3 className="text-xl font-bold text-white">The Glass Ribbon Residence</h3>
+                      <p className="text-sm text-white font-mono mt-0.5 font-medium">Nagpur Ramdaspeth • 7,800 sq ft</p>
                     </div>
                   </div>
 
@@ -332,7 +331,7 @@ export default function ProjectsPage() {
               Have a Landmark Vision in Mind?
             </h2>
             <p className="mt-4 text-bg-luxury max-w-xl mx-auto text-base sm:text-lg font-medium">
-              Let Buildnest engineer your next luxury residence or commercial landmark in Nagpur with precision & craftsmanship.
+              Let Buildnest engineer your next luxury residence or custom bungalow in Nagpur with precision & craftsmanship.
             </p>
             <div className="mt-6 flex justify-center">
               <Link

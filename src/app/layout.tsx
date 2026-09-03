@@ -57,8 +57,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://buildnestnagpur.com"),
-  title: "Buildnest | Architects, Interior Design & Construction in Nagpur",
-  description: "Buildnest offers bespoke turnkey architecture, civil construction, and interior design solutions in Nagpur. Crafting timeless luxury spaces and villas with engineering precision.",
+  title: "Buildnest | House Architecture, Home Interiors & Residential Construction in Nagpur",
+  description: "Buildnest offers house architecture, bungalow design, home interior design, and residential construction solutions in Nagpur. 100% fixed budget and guaranteed possession date.",
   keywords: [
     "architects in Nagpur",
     "best architects in Nagpur",
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
     "architecture firms in Nagpur",
     "interior designers in Nagpur",
     "architect and interior designer Nagpur",
-    "turnkey construction Nagpur",
+    "residential construction Nagpur",
     "residential architects Nagpur",
-    "villa architects Nagpur",
+    "bungalow architects Nagpur",
     "Buildnest",
     "Buildnest Nagpur"
   ],
@@ -85,8 +85,8 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "Buildnest | Architects, Interior Design & Construction in Nagpur",
-    description: "Bespoke turnkey architecture, civil construction, and luxury interior design in Nagpur. Crafting timeless residential & commercial spaces.",
+    title: "Buildnest | House Architecture, Home Interiors & Residential Construction in Nagpur",
+    description: "House architecture, residential construction, and home interior design in Nagpur with 100% fixed price guarantee and on-time possession.",
     url: "https://buildnestnagpur.com",
     siteName: "Buildnest",
     images: [
@@ -151,7 +151,7 @@ const localBusinessSchema = {
       "Saturday"
     ],
     "opens": "09:00",
-    "closes": "19:00"
+    "closes": "21:00"
   },
   "areaServed": [
     {

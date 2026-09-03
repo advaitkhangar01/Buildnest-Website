@@ -23,15 +23,15 @@ const testimonials: Testimonial[] = [
   {
     id: "deshmukh",
     quote:
-      "Buildnest transformed our dream of a modern, brutalist villa into concrete reality. Their turnkey execution is highly structured, and their attention to micro-alignments is second to none.",
+      "Buildnest transformed our dream of a modern, brutalist villa into concrete reality. Their home construction process is highly structured, and their attention to micro-alignments is second to none.",
     author: "Mr. Ashish Deshmukh",
     role: "Managing Director",
     project: "Civil Lines Residence",
     location: "Nagpur",
-    specs: "7,500 sq.ft • Turnkey Villa",
+    specs: "7,500 sq.ft • Custom Villa",
     initials: "AD",
     rating: 5,
-    tags: ["Brutalist Architecture", "Monolithic Concrete", "Turnkey Execution"],
+    tags: ["Brutalist Architecture", "Monolithic Concrete", "Complete Construction"],
     highlight: "Zero structural delays • Custom millwork",
   },
   {
@@ -46,7 +46,7 @@ const testimonials: Testimonial[] = [
     initials: "SS",
     rating: 5,
     tags: ["Liaisoning & Approvals", "Structural Engineering", "Smart Home Automation"],
-    highlight: "Turnkey Peace of Mind • On-Budget Delivery",
+    highlight: "Complete Peace of Mind • On-Budget Delivery",
   },
   {
     id: "sharma",
@@ -65,7 +65,7 @@ const testimonials: Testimonial[] = [
   {
     id: "agrawal",
     quote:
-      "Working with Buildnest felt like partnering with an international design studio. They brought structural precision, complete financial transparency, and material authenticity to our home.",
+      "Working with Buildnest felt like partnering with an international design agency. They brought structural precision, complete financial transparency, and material authenticity to our home.",
     author: "Mr. Rajesh & Sunita Agrawal",
     role: "Founding Partner, Agrawal Steel",
     project: "Dharampeth Estate",
@@ -171,7 +171,7 @@ export default function Testimonials() {
                 </span>
               </div>
               <span className="text-[12px] font-semibold text-text-luxury">
-                100% Turnkey Delivery
+                100% On-Time Delivery
               </span>
             </div>
             <div className="w-[1px] h-8 bg-border-luxury/60" />

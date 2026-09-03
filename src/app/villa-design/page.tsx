@@ -6,30 +6,30 @@ import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Luxury Villa & Bungalow Architects in Nagpur | Buildnest",
-  description: "Buildnest designs bespoke residential villas, bungalows, and luxury homes in Nagpur. Climate-adaptive planning, central courtyards, and premium structural finishes.",
+  title: "House & Bungalow Architecture in Nagpur | Buildnest",
+  description: "Buildnest designs custom family homes, bungalows, and duplex houses in Nagpur. Vastu-compliant floor plans, central water courtyards, and summer-cool room layouts.",
   keywords: [
-    "villa architects Nagpur",
+    "bungalow architects Nagpur",
     "residential architects Nagpur",
     "bungalow designer Nagpur",
     "best residential architect Nagpur",
-    "luxury house design Nagpur",
+    "house design Nagpur",
     "duplex designer Nagpur"
   ],
 };
 
 const DELIVERABLES = [
-  "Custom Architectural Concept Elevations & Detailed 2D/3D Layouts",
-  "Passive Solar Planning & Natural Cross-Ventilation Engineering",
-  "Double-Height Entrance Lobbies, Open-to-Sky Courtyards & Water Cascades",
-  "Integrated Landscape, Swimming Pool & Outdoor Deck Layouts",
-  "Premium Material Curation (Exposed RCC, Travertine, Burmese Teak)"
+  "Custom 2D Floor Plan Layouts & 3D Exterior Elevation Renders",
+  "Summer Heat Protection & Natural Air Flow Engineering",
+  "Open-to-Sky Water Courtyards & Shaded Balcony Verandas",
+  "Integrated Garden, Lawn & Swimming Pool Layouts",
+  "Premium Wood & Stone Selection (Teakwood, Sandstone, Italian Marble)"
 ];
 
 const PROCESS_STEPS = [
-  { step: "01", title: "Zoning & Flow Circulations", text: "Mapping spatial flows, room allocations (including Vaastu directions), and privacy zones." },
-  { step: "02", title: "3D Massing & Materiality", text: "Developing photorealistic 3D elevations and detailing raw structural textures." },
-  { step: "03", title: "Execution Blueprints", text: "Translating APPROVED 3D mockups into exact structural load plans and detailed MEP schemas for construction." }
+  { step: "01", title: "Vastu & Room Allocation", text: "Mapping room allocations, Vastu directions, and family privacy zones." },
+  { step: "02", title: "3D Elevation Previews", text: "Developing realistic 3D exterior designs and selecting paint & stone textures." },
+  { step: "03", title: "Construction Blueprints", text: "Translating approved 3D designs into exact structural steel maps and plumbing blueprints." }
 ];
 
 export default function VillaDesignServicePage() {
@@ -76,13 +76,13 @@ export default function VillaDesignServicePage() {
                 Service Spectrum // 04
               </span>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                Luxury Villa <br />
+                Custom House <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
                   & Bungalow Design.
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-bg-luxury/90 font-medium max-w-2xl leading-relaxed">
-                Bespoke residential sanctuaries of permanence, spatial harmony, and tactile materiality crafted for multi-generational living.
+                Spacious family homes and bungalows designed for Vastu alignment, natural air cooling, and lasting family comfort.
               </p>
             </div>
           </div>
@@ -94,16 +94,16 @@ export default function VillaDesignServicePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-7 space-y-6">
                 <span className="text-xs font-mono tracking-widest uppercase text-accent font-bold">
-                  Bespoke Residential
+                  Custom Residential Design
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                  Crafting Homes That Tell a Story for Generations.
+                  Crafting Homes Built for Generations of Family Living.
                 </h2>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  A luxury villa is more than a building; it is a personalized retreat. Buildnest designs custom bungalows and villas that blend modern clean lines with organic warmth. We use tactile natural stone, board-formed raw concrete, and custom teakwood panels to craft structures that age beautifully and feel connected to nature.
+                  Building your family bungalow is a proud milestone. Buildnest designs custom bungalows and duplex homes that blend modern elegance with natural warmth. We use durable sandstone, high-strength concrete, and seasoned teakwood panels to build houses that age gracefully.
                 </p>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  Our layouts focus on volume, light, and passive air movement. By incorporating central courtyards, water cascades, and deep cantilevered balconies, we establish smooth indoor-outdoor transitions while shielding spaces from Nagpur's intense heat. We integrate Vaastu principles into the core layouts without sacrificing contemporary layout plans.
+                  Our layouts prioritize room space, natural daylight, and fresh air circulation. By incorporating central courtyards, water fountains, and shaded balconies, we create comfortable indoor spaces while protecting your home from Nagpur's intense summer heat. We integrate Vastu principles naturally into your floor plan without sacrificing room space.
                 </p>
               </div>
 

@@ -45,7 +45,7 @@ export default function MobileQuickBar() {
               href="tel:+919424708016"
               className="flex-1 py-2.5 px-2 min-[375px]:px-3 bg-white/10 hover:bg-white/20 rounded-xl text-white text-[10px] min-[375px]:text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-white/10"
             >
-              <span>📞</span> Call Studio
+              <span>📞</span> Call Agency
             </a>
 
             <Link

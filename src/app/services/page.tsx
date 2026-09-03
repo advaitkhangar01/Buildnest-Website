@@ -21,81 +21,81 @@ interface ServiceDetail {
 const SERVICES_LIST: ServiceDetail[] = [
   {
     id: "architecture",
-    title: "Architectural Design & Masterplanning",
-    subtitle: "Bespoke elevations, spatial intelligence & structural harmony.",
+    title: "House Architecture & Vastu",
+    subtitle: "Custom 2D floor plans, 3D elevations & Vastu layouts.",
     description:
-      "Our architectural studio crafts iconic silhouettes tailored to Nagpur's microclimate and topography. We combine passive solar design, natural light optimization, and structural innovation to build spaces that stand the test of time.",
+      "We design custom family homes, luxury bungalows, and duplexes tailored to Nagpur's weather. We combine Vastu compliance, natural air ventilation, and smart space planning so your home stays bright and cool.",
     image: "/images/project_1.webp",
     deliverables: [
-      "Conceptual 3D Elevations & Photorealistic Renders",
-      "Floor Plan Layouts & Spatial Optimization",
-      "Structural Stability & Load Calculations",
-      "Sanction Drawings & Municipal Compliance",
-      "Vaastu & Environmental Planning Integration",
+      "Photorealistic 3D Exterior Elevation Renders",
+      "Vastu-Compliant 2D Floor Plan Layouts",
+      "Licensed Structural Engineering Drawings",
+      "Official NMC / NIT Municipal Sanction Blueprints",
+      "Summer-Cooling & Natural Air Flow Planning",
     ],
     processSteps: [
-      { step: "01", title: "Site Context Analysis", text: "Analyzing sun path, soil report, wind direction & site contours." },
-      { step: "02", title: "Conceptual Layout", text: "Developing 2D zoning schemes and 3D architectural massing options." },
-      { step: "03", title: "BIM & Structural Detailing", text: "Creating millimeter-accurate 3D BIM models for flawless site execution." },
+      { step: "01", title: "Plot & Sun Direction Check", text: "Analyzing your plot direction, Vastu, and sun angles." },
+      { step: "02", title: "2D & 3D House Layouts", text: "Creating 2D floor plans and 3D elevation designs before work starts." },
+      { step: "03", title: "Structural & Engineering Maps", text: "Creating millimeter-accurate steel and plumbing blueprints." },
     ],
   },
   {
     id: "construction",
-    title: "Turnkey Civil Construction",
-    subtitle: "End-to-end structural execution with zero quality tolerance.",
+    title: "Complete Home Construction",
+    subtitle: "Foundation to key handover with Tata Tiscon steel & UltraTech cement.",
     description:
-      "Buildnest manages your entire construction journey from excavation to final paint coat. We operate under a single point of accountability, providing transparent BOQ pricing, certified steel/concrete quality, and strict timeline adherence.",
+      "Buildnest manages your complete home construction from excavation to key handover. We operate under a single contract with fixed pricing, written completion dates, and certified Tata steel & UltraTech cement quality.",
     image: "/images/project_3.webp",
     deliverables: [
-      "Heavy RCC Frame & Foundation Execution",
-      "Premium Brickwork, Plastering & Waterproofing",
-      "M25/M30 Grade Lab-Tested Ready-Mix Concrete",
-      "MEP (Mechanical, Electrical, Plumbing) Conduit Setup",
-      "Weekly Site Progress Audits & Video Reporting",
+      "Heavy Foundation & Tata Steel Structural Execution",
+      "Clay Brickwork, Plastering & 48-Hour Waterproofing",
+      "UltraTech Cement Concrete Pours with Lab Test Reports",
+      "Concealed Astral Plumbing & Polycab Electrical Setup",
+      "Weekly WhatsApp Photo Digests & 24/7 Live CCTV",
     ],
     processSteps: [
-      { step: "01", title: "Excavation & Substructure", text: "Precision piling, footing, and anti-termite foundation treatment." },
-      { step: "02", title: "Superstructure Slab Pours", text: "Monitored concrete pours with ultrasonic pulse velocity testing." },
-      { step: "03", title: "Finishing & Handover", text: "Final snag list audits, waterproofing tests, and key handover." },
+      { step: "01", title: "Excavation & Foundation", text: "Precision footings, soil testing, and anti-termite treatment." },
+      { step: "02", title: "Columns & Concrete Pours", text: "Casting RCC columns and roof slabs with lab-tested concrete." },
+      { step: "03", title: "Finishing & Key Handover", text: "Plastering, 48-hour waterproofing tests, final audit, and key handover." },
     ],
   },
   {
     id: "interiors",
-    title: "Luxury Interior Architecture",
-    subtitle: "Tactile material palettes, bespoke furniture & atmospheric lighting.",
+    title: "Home Interior Design & Woodwork",
+    subtitle: "Termite-proof teakwood, Italian marble & warm lighting.",
     description:
-      "Transforming bare shell structures into sensory luxury habitats. We specialize in Italian marble flooring, custom bronze metalwork, concealed acoustic ceilings, and smart home automation integration.",
+      "Transforming bare brick rooms into beautiful, comfortable living spaces. We specialize in Italian marble flooring, termite-proof modular kitchens, custom teakwood wardrobes, and warm ceiling lights.",
     image: "/images/project_4.webp",
     deliverables: [
-      "Custom Teak & Walnut Joinery Manufacturing",
-      "Bookmatched Italian Marble Layout & Polish",
-      "Architectural Lighting Design & Automation",
-      "Acoustic Baffles & Wall Cladding Solutions",
-      "Loose Furniture & Soft Furnishings Curation",
+      "Termite-Proof Teakwood & Veneer Furniture",
+      "Italian Marble Flooring Selection & Mirror Polishing",
+      "Warm Concealed Ceiling LED Strip Lighting",
+      "Sound-Proof Wall Paneling & Teak Wood Cladding",
+      "Custom Sofas, Curtains & Modular Kitchen Fitments",
     ],
     processSteps: [
-      { step: "01", title: "Moodboard & Sample Selection", text: "Curating tactile veneer, stone, fabric & metal swatches." },
-      { step: "02", title: "Factory Joinery Production", text: "Precision CNC cutting and hand finishing in controlled workshops." },
-      { step: "03", title: "White-Glove On-Site Fitout", text: "Clean room installation of custom cabinetry and marble slabs." },
+      { step: "01", title: "Material & Sample Selection", text: "Select real wood, marble, tile, and fabric samples at our agency." },
+      { step: "02", title: "Factory Woodwork Cutting", text: "Modular kitchen and wardrobe panels precision-cut in factory workshops." },
+      { step: "03", title: "Clean Home Installation", text: "Dust-free on-site assembly of wardrobes, marble, and lighting." },
     ],
   },
   {
     id: "consultancy",
-    title: "Project Management & Structural Audit",
-    subtitle: "Independent engineering oversight, cost optimization & quality control.",
+    title: "Site Supervision & Quality Audits",
+    subtitle: "Independent structural checking & material bill verification.",
     description:
-      "For clients who already have an architectural design or contractor, Buildnest provides third-party quality control, bill verification, structural health certification, and schedule optimization.",
+      "If you already have a contractor, Buildnest provides third-party quality supervision, store bill verification, structural safety certificates, and budget optimization.",
     image: "/images/project_2.webp",
     deliverables: [
-      "BOQ (Bill of Quantities) Cost Auditing & Value Engineering",
-      "Structural Stability Certification by Licensed Engineers",
-      "Non-Destructive Testing (Rebound Hammer & Ultrasonic)",
-      "Contractor Milestone Verification & Invoice Vetting",
+      "BOQ Cost Auditing to Prevent Contractor Overcharging",
+      "Structural Stability Certificates by Licensed Engineers",
+      "On-Site Concrete Strength & Steel Quality Testing",
+      "Contractor Invoice Verification Before Payment",
     ],
     processSteps: [
-      { step: "01", title: "Design & Cost Audit", text: "Reviewing architectural blueprints to eliminate material wastage." },
-      { step: "02", title: "Independent Quality Audits", text: "Unannounced site inspections for steel rebar & concrete slump." },
-      { step: "03", title: "Compliance Certification", text: "Issuing formal structural stability & safety reports." },
+      { step: "01", title: "Design & Cost Audit", text: "Reviewing blueprints to eliminate material wastage." },
+      { step: "02", title: "On-Site Quality Audits", text: "Unannounced site inspections for steel rebar & concrete slump." },
+      { step: "03", title: "Safety Certification", text: "Issuing formal structural stability & safety reports." },
     ],
   },
 ];
@@ -151,18 +151,18 @@ export default function ServicesPage() {
             <div className="max-w-4xl space-y-5">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-accent font-mono text-xs uppercase tracking-[0.2em]">
                 <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
-                Engineering & Design Spectrum // 02
+                House Design & Construction Services // 02
               </div>
 
               <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                Engineered Capabilities. <br />
+                Complete Home Building. <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                  Single-Source Rigor.
+                  Fixed Budget Guarantee.
                 </span>
               </h1>
 
               <p className="text-lg sm:text-xl text-bg-luxury font-medium max-w-2xl leading-relaxed">
-                From initial 3D BIM elevation blueprints to white-glove turnkey construction and interior craftsmanship, Buildnest delivers seamless architectural execution across Nagpur.
+                From initial 2D Vastu floor plans to complete house construction and home interiors, Buildnest handles your entire build under one fixed contract in Nagpur.
               </p>
             </div>
 
@@ -185,7 +185,7 @@ export default function ServicesPage() {
                   <span className={`text-xs font-mono tracking-widest uppercase block mb-2 font-bold ${
                     selectedService === srv.id ? "text-white" : "text-accent"
                   }`}>
-                    0{idx + 1} // Vertical
+                    0{idx + 1} // Service
                   </span>
                   <h3 className="text-lg font-bold leading-snug">{srv.title}</h3>
                   <p className={`mt-2 text-sm font-medium line-clamp-2 ${
@@ -194,7 +194,7 @@ export default function ServicesPage() {
                     {srv.subtitle}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest font-bold text-accent group-hover:text-white transition-colors">
-                    Explore Vertical →
+                    View Service Details →
                   </span>
                 </button>
               ))}
