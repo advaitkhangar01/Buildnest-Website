@@ -29,11 +29,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "What is the average home construction cost in Nagpur?",
-    a: "Standard house construction in Nagpur ranges between ₹1,800 to ₹2,500 per sq ft. Premium luxury bungalows with high-end structural finishes (like exposed concrete, Tata steel, Italian marble, and heat-proof glass) start from ₹3,500 per sq ft. Buildnest provides a legally backed Bill of Quantities (BOQ) with zero hidden cost increases."
+    a: "Standard house construction in Nagpur ranges between ₹1,800 to ₹2,500 per sq ft. Premium luxury bungalows with high-end structural finishes (like exposed concrete, Kamdhenu / Fortune ISI steel, Italian marble, and heat-proof glass) start from ₹3,500 per sq ft. Buildnest provides a legally backed Bill of Quantities (BOQ) with zero hidden cost increases."
   },
   {
-    q: "Does Buildnest handle NMC and NIT building approvals in Nagpur?",
-    a: "Yes. Buildnest handles the complete government approval process. This includes preparing official sanction drawings, securing NMC (Nagpur Municipal Corporation) and NIT (Nagpur Improvement Trust) approvals, obtaining structural stability certificates, and coordinating building permits."
+    q: "Does Buildnest handle NMC, NIT and MRDA building approvals in Nagpur?",
+    a: "Yes. Buildnest handles the complete government approval process. This includes preparing official sanction drawings, securing NMC (Nagpur Municipal Corporation), NIT (Nagpur Improvement Trust), and MRDA approvals, obtaining structural stability certificates, and coordinating building permits."
   },
   {
     q: "What is the difference between hiring an architect and a local civil contractor?",
@@ -58,7 +58,7 @@ const LOCAL_SERVICES = [
   },
   {
     title: "Complete Home Construction",
-    desc: "Civil house construction using certified Tata Tiscon steel, UltraTech cement, and 120+ site quality audits.",
+    desc: "Civil house construction using certified Kamdhenu & Fortune ISI Mark steel, UltraTech & Ambuja cement, and 50+ site quality audits.",
     slug: "/residential-construction"
   },
   {
@@ -109,7 +109,7 @@ export default function ArchitectsInNagpurPage() {
     "priceRange": "$$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Plot No. 8, Panchtara Society, Behind Orivision Hospital, Narendra Nagar, Somalwada",
+      "streetAddress": "Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada",
       "addressLocality": "Nagpur",
       "addressRegion": "Maharashtra",
       "postalCode": "440015",
@@ -129,7 +129,7 @@ export default function ArchitectsInNagpurPage() {
       "Residential Architects in Nagpur",
       "Interior Designers in Nagpur",
       "Residential House Construction Nagpur",
-      "Bespoke Villa Architecture"
+      "Custom Villa Architecture"
     ]
   };
 
@@ -167,7 +167,7 @@ export default function ArchitectsInNagpurPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-bg-luxury/90 font-medium max-w-3xl leading-relaxed">
-                Buildnest is a premier residential design-build firm in Nagpur offering bespoke architectural design, luxury interiors, and complete home construction. We build structurally resilient, climate-adaptive residences tailored to Nagpur's environment.
+                Buildnest is a premier residential design-build firm in Nagpur offering custom architectural design, luxury interiors, and complete home construction. We build structurally resilient, climate-adaptive residences tailored to Nagpur's environment.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-4">
@@ -194,7 +194,7 @@ export default function ArchitectsInNagpurPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6 space-y-6">
                 <span className="text-xs font-mono tracking-widest uppercase text-accent font-bold">
-                  Bespoke Quality Commitment
+                  Custom Quality Commitment
                 </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
                   Crafting Timeless Structures Engineered for Nagpur.
@@ -203,7 +203,7 @@ export default function ArchitectsInNagpurPage() {
                   Nagpur's extreme climate requires architecture that goes beyond aesthetics. At Buildnest, we align passive cooling principles, solar path orientation, and structural engineering to design and construct family homes, luxury villas, and bungalows that remain comfortable and robust.
                 </p>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  Our unified single-contract workflow eliminates the disconnect between architects and contractors. By managing structural drafting, municipal NMC/NIT approvals, interior joinery manufacturing, and concrete pours in-house, we secure millimeter accuracy.
+                  Our unified single-contract workflow eliminates the disconnect between architects and contractors. By managing structural drafting, municipal NMC/NIT/MRDA approvals, interior joinery manufacturing, and concrete pours in-house, we secure millimeter accuracy.
                 </p>
               </div>
 
@@ -314,12 +314,12 @@ export default function ArchitectsInNagpurPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="p-8 bg-white border border-border-luxury shadow-sm flex flex-col justify-between">
                 <p className="text-lg text-text-luxury italic font-medium leading-relaxed">
-                  "Buildnest designed and executed the complete construction of our multi-generational residential villa in Civil Lines, Nagpur. Their attention to structural stability, thermal insulation during Nagpur summers, and premium woodwork detailing was exceptional. Highly recommended for bespoke homes."
+                  "Buildnest designed and executed the complete construction of our multi-generational residential villa in Civil Lines, Nagpur. Their attention to structural stability, thermal insulation during Nagpur summers, and premium woodwork detailing was exceptional. Highly recommended for custom homes."
                 </p>
                 <div className="mt-8 pt-6 border-t border-border-luxury flex items-center justify-between">
                   <div>
                     <h4 className="font-bold text-text-luxury">Dr. Sharma & Family</h4>
-                    <p className="text-xs font-mono text-muted-luxury">Bespoke Residence Owner, Civil Lines</p>
+                    <p className="text-xs font-mono text-muted-luxury">Custom Residence Owner, Civil Lines</p>
                   </div>
                   <span className="text-accent text-4xl font-serif">“</span>
                 </div>
@@ -389,7 +389,7 @@ export default function ArchitectsInNagpurPage() {
                   Visit Our Nagpur Design HQ.
                 </h2>
                 <p className="text-muted-luxury leading-relaxed text-base sm:text-lg">
-                  Ready to draft your future space? Visit our agency in Nagpur for a complete design briefing. We are located at Narendra Nagar near Somalwada.
+                  Ready to draft your future space? Visit our agency in Nagpur for a complete design briefing. We are located at Manish Nagar near Somalwada.
                 </p>
 
                 <div className="border-t border-border-luxury/60 pt-6 space-y-4 text-sm font-mono">
@@ -402,7 +402,7 @@ export default function ArchitectsInNagpurPage() {
                   <div>
                     <span className="text-muted-luxury block">Office Address:</span>
                     <span className="text-text-luxury font-bold">
-                      Plot No. 8, Panchtara Society, Behind Orivision Hospital, Narendra Nagar, Somalwada, Nagpur – 440015
+                      Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada, Nagpur – 440015
                     </span>
                   </div>
                   <div>

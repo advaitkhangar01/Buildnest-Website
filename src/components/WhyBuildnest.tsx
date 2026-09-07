@@ -55,14 +55,14 @@ export default function WhyBuildnest() {
               05 / Values
             </span>
             <h2 className="section-heading text-[clamp(36px,5vw,56px)] text-text-luxury leading-[1.1] font-bold">
-              Engineering A Legacy.
+              Built on Trust. Delivered Without Drama.
             </h2>
-            <p className="text-muted-luxury text-[15px] leading-[1.8] font-light max-w-[30ch]">
-              We work with structural integrity and design intent as our twin pillars. Here is how we enforce quality.
+            <p className="text-muted-luxury text-[15px] leading-[1.8] font-light max-w-[32ch]">
+              Fixed budgets, astrology-verified planning, and strict quality control—protecting your family investment at every milestone.
             </p>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             {WHY_BUILDNEST_DATA.map((param, idx) => (
               <motion.div
                 key={param.title}

@@ -10,11 +10,12 @@ import {
   getRelatedProjects,
   getNextAndPrevProjects,
   PROJECTS_DATA,
+  getAllProjectSlugs,
 } from "@/data/projectsData";
 import { Metadata } from "next";
 
 export async function generateStaticParams() {
-  return Object.keys(PROJECTS_DATA).map((slug) => ({
+  return getAllProjectSlugs().map((slug) => ({
     slug: slug,
   }));
 }

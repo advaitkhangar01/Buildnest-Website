@@ -25,12 +25,12 @@ const SERVICES_LIST: ServiceDetail[] = [
     subtitle: "Custom 2D floor plans, 3D elevations & Vastu layouts.",
     description:
       "We design custom family homes, luxury bungalows, and duplexes tailored to Nagpur's weather. We combine Vastu compliance, natural air ventilation, and smart space planning so your home stays bright and cool.",
-    image: "/images/project_1.webp",
+    image: "/images/tiles/p1.webp",
     deliverables: [
       "Photorealistic 3D Exterior Elevation Renders",
       "Vastu-Compliant 2D Floor Plan Layouts",
       "Licensed Structural Engineering Drawings",
-      "Official NMC / NIT Municipal Sanction Blueprints",
+      "Official NMC / NIT / MRDA Municipal Sanction Blueprints",
       "Summer-Cooling & Natural Air Flow Planning",
     ],
     processSteps: [
@@ -42,21 +42,21 @@ const SERVICES_LIST: ServiceDetail[] = [
   {
     id: "construction",
     title: "Complete Home Construction",
-    subtitle: "Foundation to key handover with Tata Tiscon steel & UltraTech cement.",
+    subtitle: "Foundation to key handover with Kamdhenu / Fortune ISI Mark steel & UltraTech / Ambuja cement.",
     description:
-      "Buildnest manages your complete home construction from excavation to key handover. We operate under a single contract with fixed pricing, written completion dates, and certified Tata steel & UltraTech cement quality.",
-    image: "/images/project_3.webp",
+      "Buildnest manages your complete home construction from excavation to key handover. We operate under a single contract with fixed pricing, written completion dates, and certified Kamdhenu / Fortune ISI Mark steel & UltraTech / Ambuja cement quality.",
+    image: "/images/tiles/p3.webp",
     deliverables: [
-      "Heavy Foundation & Tata Steel Structural Execution",
-      "Clay Brickwork, Plastering & 48-Hour Waterproofing",
-      "UltraTech Cement Concrete Pours with Lab Test Reports",
+      "Heavy Foundation & ISI Mark Steel Structural Execution",
+      "Clay Brickwork, Plastering & 14-Day Water Retention Check (2-3 Days Bathrooms)",
+      "UltraTech & Ambuja Cement Concrete Pours with Lab Test Reports",
       "Concealed Astral Plumbing & Polycab Electrical Setup",
       "Weekly WhatsApp Photo Digests & 24/7 Live CCTV",
     ],
     processSteps: [
       { step: "01", title: "Excavation & Foundation", text: "Precision footings, soil testing, and anti-termite treatment." },
       { step: "02", title: "Columns & Concrete Pours", text: "Casting RCC columns and roof slabs with lab-tested concrete." },
-      { step: "03", title: "Finishing & Key Handover", text: "Plastering, 48-hour waterproofing tests, final audit, and key handover." },
+      { step: "03", title: "Finishing & Key Handover", text: "Plastering, 14-day slab & 2-3 day bathroom water retention tests (Zero Dampage & Seepage), final audit, and key handover." },
     ],
   },
   {
@@ -65,7 +65,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     subtitle: "Termite-proof teakwood, Italian marble & warm lighting.",
     description:
       "Transforming bare brick rooms into beautiful, comfortable living spaces. We specialize in Italian marble flooring, termite-proof modular kitchens, custom teakwood wardrobes, and warm ceiling lights.",
-    image: "/images/project_4.webp",
+    image: "/images/tiles/p4.webp",
     deliverables: [
       "Termite-Proof Teakwood & Veneer Furniture",
       "Italian Marble Flooring Selection & Mirror Polishing",
@@ -85,7 +85,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     subtitle: "Independent structural checking & material bill verification.",
     description:
       "If you already have a contractor, Buildnest provides third-party quality supervision, store bill verification, structural safety certificates, and budget optimization.",
-    image: "/images/project_2.webp",
+    image: "/images/tiles/p5.webp",
     deliverables: [
       "BOQ Cost Auditing to Prevent Contractor Overcharging",
       "Structural Stability Certificates by Licensed Engineers",

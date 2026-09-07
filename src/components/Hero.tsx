@@ -184,8 +184,8 @@ export default function Hero() {
                 <div className="relative p-4 rounded-xl bg-black/60 backdrop-blur-xl border border-white/15 shadow-2xl overflow-hidden group">
                   <div className="relative h-44 w-full rounded-lg overflow-hidden mb-3">
                     <Image
-                      src="/images/project_1.webp"
-                      alt="Featured Skyline Villa"
+                      src="/images/tiles/p3.webp"
+                      alt="Featured Landmark - Ramdaspeth Luxury Residence"
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -197,13 +197,13 @@ export default function Hero() {
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-white uppercase tracking-wider font-heading">The Skyline Villa</h4>
-                      <p className="text-[11px] text-white/60 font-mono">Worli Sea Face, Mumbai • 12,500 Sq.Ft</p>
+                      <h4 className="text-sm font-bold text-white uppercase tracking-wider font-heading">Ramdaspeth Luxury Residence</h4>
+                      <p className="text-[11px] text-white/60 font-mono">Ramdaspeth, Nagpur • 7,800 Sq.Ft</p>
                     </div>
                     <Link
-                      href="/projects/skyline-villa"
+                      href="/projects/ramdaspeth"
                       className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-accent text-white flex items-center justify-center transition-colors duration-300"
-                      aria-label="View Skyline Villa Project"
+                      aria-label="View Ramdaspeth Luxury Residence Project"
                     >
                       ↗
                     </Link>

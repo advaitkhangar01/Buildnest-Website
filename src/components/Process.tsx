@@ -100,15 +100,15 @@ export default function Process() {
         <div className="max-w-[640px] pointer-events-auto">
           <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3 mb-3">
             <span className="w-6 h-[1px] bg-accent inline-block" />
-            04 / Workflow
+            04 / How We Work
           </span>
           <h2 className="section-heading text-[clamp(32px,4.5vw,48px)] text-text-luxury leading-[1.1] font-bold">
-            The Precision Blueprint.
+            From Plot to Key Handover.
           </h2>
         </div>
 
         <div className="hidden lg:flex items-center gap-4 text-text-luxury text-xs font-bold tracking-[0.2em] uppercase">
-          <span>Scroll Down to Progress</span>
+          <span>Step-by-Step Construction Process</span>
           <div className="w-16 h-[1px] bg-border-luxury relative overflow-hidden">
             <div className="absolute left-0 top-0 h-full w-8 bg-accent animate-pulse-slow" />
           </div>

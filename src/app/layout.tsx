@@ -129,7 +129,7 @@ const localBusinessSchema = {
   "priceRange": "$$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Plot No. 8, Panchtara Society, Behind Orivision Hospital, Narendra Nagar, Somalwada",
+    "streetAddress": "Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada",
     "addressLocality": "Nagpur",
     "addressRegion": "Maharashtra",
     "postalCode": "440015",

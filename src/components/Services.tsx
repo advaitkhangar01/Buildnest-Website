@@ -125,7 +125,7 @@ export default function Services() {
             02 / Core Offerings
           </span>
           <h2 className="section-heading text-[clamp(36px,5vw,56px)] text-text-luxury leading-[1.1] font-bold">
-            Bespoke Residential Architecture <span className="font-body font-light">&amp;</span> Construction.
+            Custom Residential Architecture <span className="font-body font-light">&amp;</span> Construction.
           </h2>
         </div>
 

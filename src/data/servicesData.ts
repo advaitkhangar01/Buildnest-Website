@@ -12,18 +12,18 @@ export interface ServiceItem {
 export const SERVICES_DATA: ServiceItem[] = [
   {
     index: "01",
-    title: "House Architecture & Vastu",
-    tagline: "Vastu-compliant plans & spacious home layouts.",
+    title: "Architecture & Astrology Planning",
+    tagline: "Astrology & Vastu-verified plans for family prosperity.",
     description:
-      "Custom bungalow and house floor plans designed specifically for Nagpur's hot summer climate, natural air ventilation, and maximum family comfort.",
-    image: "/images/services/architecture.webp",
+      "Custom bungalow and house floor plans designed with verified Vastu & astrological alignment, natural air ventilation, and maximum family comfort for Nagpur's climate.",
+    image: "/images/tiles/p1.webp",
     highlights: [
-      "Vastu-compliant family space planning",
+      "Astrology & Vastu-verified family space planning",
       "3D elevation design before work starts",
-      "NMC & NIT municipal sanction drawings",
+      "NMC, NIT & NMRDA municipal sanction drawings",
       "Spacious rooms with natural sunlight & air"
     ],
-    technicalSpecs: { label: "Vastu Alignment", value: "100% Compliant" },
+    technicalSpecs: { label: "Vastu & Astrology", value: "100% Aligned" },
     iconType: "architecture",
   },
   {
@@ -31,11 +31,11 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: "A-Grade House Construction",
     tagline: "Strong civil structure built for generations.",
     description:
-      "Civil construction using tested Tata Tiscon SD steel, UltraTech 53 cement, and 120+ quality audits to guarantee zero cracks or dampness.",
-    image: "/images/services/construction.webp",
+      "Civil construction using tested ISI Mark steel (Kamdhenu / Fortune), UltraTech & Ambuja 53 cement, and 50+ quality audits to guarantee zero dampage, seepage, or cracks.",
+    image: "/images/tiles/p3.webp",
     highlights: [
-      "Certified Tata Tiscon & UltraTech cement",
-      "48-hour bathroom & roof flood testing",
+      "Certified ISI Mark Steel & UltraTech / Ambuja Cement",
+      "14-day slab & 2-3 day bathroom water retention checks (Zero Dampage & Seepage)",
       "Laser-level column & wall levelling checks",
       "Earthquake resistant foundation & structure"
     ],
@@ -45,17 +45,17 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     index: "03",
     title: "Custom Home Interiors",
-    tagline: "Durable woodwork, kitchens & marble finishing.",
+    tagline: "Hafele & Hettich fittings, modular woodwork & marble.",
     description:
-      "Complete home interior design including termite-proof modular kitchens, custom wardrobes, Italian marble flooring, and elegant warm lighting.",
-    image: "/images/services/interior.webp",
+      "Complete home interior design featuring durable hardware from Hafele, Hettich, and Godrej, termite-proof modular kitchens, Italian marble flooring, and elegant lighting.",
+    image: "/images/tiles/p4.webp",
     highlights: [
+      "Premium hardware from Hafele, Hettich & Godrej",
       "Termite-proof & water-resistant woodwork",
-      "Modular kitchen & wardrobe planning",
       "Italian marble & anti-skid tile fitting",
       "Warm ambient ceiling & wall lighting"
     ],
-    technicalSpecs: { label: "Woodwork Warranty", value: "100% Termite Proof" },
+    technicalSpecs: { label: "Hardware & Woodwork", value: "Hafele / Hettich / Godrej" },
     iconType: "interior",
   },
   {
@@ -64,7 +64,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     tagline: "1st & 2nd floor expansion, structural remodeling.",
     description:
       "Expand or modernize your existing home without moving out. We handle vertical floor additions, structural load checking, kitchen/bath remodeling, and terrace waterproofing.",
-    image: "/images/services/renovation.webp",
+    image: "/images/tiles/p6.webp",
     highlights: [
       "Structural column & foundation load verification",
       "1st & 2nd floor vertical home additions",
@@ -76,13 +76,13 @@ export const SERVICES_DATA: ServiceItem[] = [
   },
   {
     index: "05",
-    title: "NMC / NIT Map Sanctions",
+    title: "NMC / NIT / MRDA Map Sanctions",
     tagline: "Fast municipal approvals with zero hassle.",
     description:
-      "We handle all government paperwork, sanction drawings, NIT & NMC clearances, and structural stability certificates so your build stays 100% legal.",
-    image: "/images/services/liaisoning.webp",
+      "We handle all government paperwork, sanction drawings, NMC, NIT & MRDA clearances, and structural stability certificates so your build stays 100% legal.",
+    image: "/images/tiles/p9.webp",
     highlights: [
-      "NMC & NIT building permit approvals",
+      "NMC, NIT & MRDA building permit approvals",
       "Structural stability engineer clearance",
       "Water & electricity connection assistance",
       "Complete legal documentation peace of mind"
@@ -96,7 +96,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     tagline: "Weekly phone updates & live CCTV site access.",
     description:
       "Dedicated architect oversight, multi-point material testing, and weekly video digests sent straight to your phone so you don't have to visit daily.",
-    image: "/images/services/project_management.webp",
+    image: "/images/tiles/p5.webp",
     highlights: [
       "Weekly WhatsApp photo & video digests",
       "Live 24/7 site CCTV stream access",

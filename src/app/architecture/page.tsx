@@ -22,7 +22,7 @@ const DELIVERABLES = [
   "Photorealistic 3D Exterior Elevation Renders",
   "Vastu-Compliant 2D Floor Plan Layouts",
   "Licensed Structural Engineering & Rebar Drawings",
-  "Official NMC / NIT Municipal Sanction Blueprints",
+  "Official NMC / NIT / MRDA Municipal Sanction Blueprints",
   "Summer-Cooling & Natural Air Flow Planning"
 ];
 
@@ -51,7 +51,7 @@ export default function ArchitectureServicePage() {
       "@type": "AdministrativeArea",
       "name": "Nagpur"
     },
-    "description": "Bespoke elevations, spatial intelligence & structural harmony in Nagpur. We combine passive solar design, natural light, and structural innovation."
+    "description": "Custom elevations, spatial intelligence & structural harmony in Nagpur. We combine passive solar design, natural light, and structural innovation."
   };
 
   return (
@@ -82,7 +82,7 @@ export default function ArchitectureServicePage() {
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-bg-luxury/90 font-medium max-w-2xl leading-relaxed">
-                Custom 2D floor plans, 3D elevations, Vastu alignment, and NMC/NIT sanction drawings engineered for Nagpur's hot climate.
+                Custom 2D floor plans, 3D elevations, Vastu alignment, and NMC/NIT/MRDA sanction drawings engineered for Nagpur's hot climate.
               </p>
             </div>
           </div>

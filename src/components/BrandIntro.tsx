@@ -193,8 +193,8 @@ export default function BrandIntro() {
                 >
                   <div className="absolute inset-0 z-0">
                     <Image
-                      src="/images/about_detail.webp"
-                      alt="Minimalist Architectural Detail"
+                      src="/images/tiles/p4.webp"
+                      alt="Buildnest Architectural Detail"
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"

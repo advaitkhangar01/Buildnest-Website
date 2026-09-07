@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Do you handle municipal building sanctions in Nagpur?",
-    a: "Yes. Buildnest manages end-to-end municipal sanctioning, structural safety certifications, and NIT/NMC compliance drawings.",
+    a: "Yes. Buildnest manages end-to-end municipal sanctioning, structural safety certifications, and NMC/NIT/MRDA compliance drawings.",
   },
   {
     q: "What is your pricing structure for turnkey construction?",
@@ -217,7 +217,7 @@ export default function ContactPage() {
                       <span className="text-accent font-bold text-base">📍</span>
                       <div>
                         <span className="block text-white font-bold uppercase text-xs">Location</span>
-                        <span>Plot No. 8, Panchtara Society, Behind Orivision Hospital, Narendra Nagar, Somalwada, Nagpur – 440015</span>
+                        <span>Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada, Nagpur – 440015</span>
                       </div>
                     </div>
 
@@ -350,7 +350,7 @@ export default function ContactPage() {
                         >
                           <option>Architectural Design & Build</option>
                           <option>Turnkey Civil Construction</option>
-                          <option>Bespoke Interior Design</option>
+                          <option>Custom Interior Design</option>
                           <option>Commercial Tower / Elevation</option>
                           <option>Project Management Audit</option>
                         </select>
@@ -417,7 +417,7 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-bg-luxury font-medium">
                       <div>
                         <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Agency Address</span>
-                        <p>Plot No. 8, Panchtara Society, Behind Orivision Hospital, Narendra Nagar, Somalwada, Nagpur – 440015</p>
+                        <p>Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada, Nagpur – 440015</p>
                       </div>
 
                       <div>
@@ -506,7 +506,7 @@ export default function ContactPage() {
                     </div>
                     <div className="p-2.5 bg-bg-luxury/60 border border-border-luxury/50 rounded-xl">
                       <span className="text-emerald-600 block text-[10px]">END-TO-END</span>
-                      <span>NMC Sanction Audit</span>
+                      <span>NMC/NIT/MRDA Sanctions</span>
                     </div>
                   </div>
                 </div>

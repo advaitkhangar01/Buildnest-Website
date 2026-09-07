@@ -14,16 +14,16 @@ export default function MapBox({
   variant = "dark",
   className = "",
   title = "Buildnest Design HQ",
-  subtitle = "Plot No. 8, Panchtara Society, Behind Orivision Hospital, Narendra Nagar, Somalwada, Nagpur – 440015",
+  subtitle = "Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada, Nagpur – 440015",
   mapHeightClass = "h-[240px] sm:h-[280px]",
 }: MapBoxProps) {
   const isDark = variant === "dark";
 
   const mapEmbedUrl =
-    "https://maps.google.com/maps?q=Plot%20No.%208,%20Panchtara%20Society,%20Behind%20Orivision%20Hospital,%20Narendra%20Nagar,%20Somalwada,%20Nagpur%20%E2%80%93%20440015&t=&z=15&ie=UTF8&iwloc=&output=embed";
+    "https://maps.google.com/maps?q=Plot%20No.%208,%20Panchtara%20Society,%20Behind%20Orivision%20Hospital,%20Manish%20Nagar,%20Somalwada,%20Nagpur%20%E2%80%93%20440015&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
   const directionsUrl =
-    "https://www.google.com/maps/search/?api=1&query=Plot+No.+8%2C+Panchtara+Society%2C+Behind+Orivision+Hospital%2C+Narendra+Nagar%2C+Somalwada%2C+Nagpur+%E2%80%93+440015";
+    "https://www.google.com/maps/search/?api=1&query=Plot+No.+8%2C+Panchtara+Society%2C+Behind+Orivision+Hospital%2C+Manish+Nagar%2C+Somalwada%2C+Nagpur+%E2%80%93+440015";
 
   return (
     <div

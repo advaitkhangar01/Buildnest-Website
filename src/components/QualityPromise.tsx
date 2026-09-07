@@ -77,7 +77,7 @@ export default function QualityPromise() {
           </div>
           <div className="lg:col-span-4 flex items-end">
             <p className="text-muted-luxury text-[14px] sm:text-[15px] leading-[1.75] font-light">
-              We stand behind the engineering of our structures. Buildnest offers long-term warranties on structural stability and civil waterproofing.
+              We stand behind the engineering of our structures. Buildnest offers long-term warranties on structural stability, civil waterproofing, and dampage &amp; seepage protection.
             </p>
           </div>
         </div>

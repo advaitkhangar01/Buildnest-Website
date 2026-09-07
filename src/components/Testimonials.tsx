@@ -60,7 +60,7 @@ const testimonials: Testimonial[] = [
     initials: "NS",
     rating: 5,
     tags: ["Minimalist Interiors", "Natural Stone & Wood", "Indirect Lighting"],
-    highlight: "Art Gallery Aesthetic • Bespoke Lighting",
+    highlight: "Art Gallery Aesthetic • Custom Lighting",
   },
   {
     id: "agrawal",
@@ -73,7 +73,7 @@ const testimonials: Testimonial[] = [
     specs: "11,000 sq.ft • Multi-Gen Residence",
     initials: "RA",
     rating: 5,
-    tags: ["Material Authenticity", "3D Building Modelling", "Bespoke Landscape"],
+    tags: ["Material Authenticity", "3D Building Modelling", "Custom Landscape"],
     highlight: "Architectural Glass • Structural Steelwork",
   },
 ];

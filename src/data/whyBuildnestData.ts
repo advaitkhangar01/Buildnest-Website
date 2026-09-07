@@ -13,8 +13,8 @@ export const WHY_BUILDNEST_DATA: ParameterItem[] = [
     desc: "We provide a legally binding possession date in the contract with a daily financial penalty clause if delayed. Your family home will be ready on time.",
   },
   {
-    title: "Original Brand Material Bills",
-    desc: "We only use Tata Tiscon SD Steel, UltraTech 53-Grade Cement, Astral Pipes, and Polycab Wires. You receive original store bills and lab test certificates for every dispatch.",
+    title: "Astrology & Vastu Verified Planning",
+    desc: "Every home layout is verified for 100% Vastu Shastra and family astrological harmony—positioning entryways, puja spaces, kitchens, and master bedrooms for lasting peace and prosperity.",
   },
   {
     title: "No Daily Site Visits Needed",

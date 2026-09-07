@@ -11,7 +11,7 @@ const PILLARS = [
   {
     num: "01",
     title: "Strong Foundation Guarantee",
-    description: "Every house plan undergoes structural engineering checks using Tata Tiscon steel and UltraTech cement to guarantee 50+ year safety.",
+    description: "Every house plan undergoes structural engineering checks using certified ISI Mark steel (Kamdhenu, Fortune) and UltraTech / Ambuja cement to guarantee 50+ year safety.",
   },
   {
     num: "02",
@@ -26,7 +26,7 @@ const PILLARS = [
   {
     num: "04",
     title: "100% Fixed Budget Guarantee",
-    description: "Single-point architect responsibility from NMC municipal sanction drawings to ready-to-move key handover under one locked contract.",
+    description: "Single-point architect responsibility from NMC/NIT/MRDA municipal sanction drawings to ready-to-move key handover under one locked contract.",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function AboutPage() {
                 <div className="relative p-4 bg-white/10 border border-white/20 backdrop-blur-xl rounded-none shadow-2xl space-y-4">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
                     <Image
-                      src="/images/project_2.webp"
+                      src="/images/tiles/p3.webp"
                       alt="Buildnest Agency Heritage"
                       fill
                       className="object-cover opacity-90"
@@ -211,7 +211,7 @@ export default function AboutPage() {
               <div className="lg:col-span-6">
                 <div className="relative aspect-[4/3] bg-text-luxury border border-border-luxury overflow-hidden shadow-xl">
                   <Image
-                    src="/images/project_2.webp"
+                    src="/images/projects/ramdaspeth/property_image.webp"
                     alt="Buildnest House Construction"
                     fill
                     className="object-cover"

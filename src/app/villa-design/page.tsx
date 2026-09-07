@@ -51,7 +51,7 @@ export default function VillaDesignServicePage() {
       "@type": "AdministrativeArea",
       "name": "Nagpur"
     },
-    "description": "Bespoke residential sanctuaries of permanence and spatial harmony in Nagpur. We design luxury bungalows, duplexes, and villas."
+    "description": "Custom residential sanctuaries of permanence and spatial harmony in Nagpur. We design luxury bungalows, duplexes, and villas."
   };
 
   return (

@@ -53,9 +53,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Rohan Shahoo",
       role: "Principal Architect & Founder",
-      avatar: "/images/about_detail.webp",
+      avatar: "/images/blog/about_detail.webp",
     },
-    heroImage: "/images/project_2.webp",
+    heroImage: "/images/blog/project_2.webp",
     tags: ["Summer Cooling", "Nagpur Homes", "Vastu House Plans", "Energy Saving"],
     content: [
       {
@@ -76,7 +76,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageSrc: "/images/project_3.webp",
+        imageSrc: "/images/blog/project_3.webp",
         caption: "A central water courtyard naturally cooling a family bungalow in Nagpur.",
       },
       {
@@ -120,14 +120,14 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Advait Khangar",
       role: "Lead Structural Engineer",
-      avatar: "/images/hero_bg.webp",
+      avatar: "/images/blog/hero_bg.webp",
     },
-    heroImage: "/images/project_3.webp",
-    tags: ["Durable Construction", "Tata Steel", "Teakwood Fittings", "Home Design"],
+    heroImage: "/images/blog/project_3.webp",
+    tags: ["Durable Construction", "Kamdhenu Steel", "Teakwood Fittings", "Home Design"],
     content: [
       {
         type: "paragraph",
-        text: "Concrete is the backbone of any strong family house. When poured with certified UltraTech cement and Tata Tiscon steel, concrete walls provide solid structural safety for generations.",
+        text: "Concrete is the backbone of any strong family house. When poured with certified UltraTech & Ambuja cement and Kamdhenu / Fortune ISI Mark steel, concrete walls provide solid structural safety for generations.",
       },
       {
         type: "heading",
@@ -161,9 +161,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Rohan Shahoo",
       role: "Principal Architect & Founder",
-      avatar: "/images/about_detail.webp",
+      avatar: "/images/blog/about_detail.webp",
     },
-    heroImage: "/images/project_1.webp",
+    heroImage: "/images/blog/project_1.webp",
     tags: ["Home Construction", "Fixed Price Contract", "Zero Overrun", "Nagpur Homes"],
     content: [
       {
@@ -188,7 +188,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Single architect contact from floor plans to key handover.",
           "100% Locked budget contract with 0 hidden escalation fees.",
           "Written possession date with daily delay penalty protection.",
-          "120+ multi-stage quality checks with material test bills provided.",
+          "50+ multi-stage quality checks with material test bills provided.",
         ],
       },
       {
@@ -211,9 +211,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Advait Khangar",
       role: "Interior Design Director",
-      avatar: "/images/about_detail.webp",
+      avatar: "/images/blog/about_detail.webp",
     },
-    heroImage: "/images/project_4.webp",
+    heroImage: "/images/blog/project_4.webp",
     tags: ["Home Interiors", "Warm Lighting", "Italian Marble", "Modular Kitchen"],
     content: [
       {
@@ -248,10 +248,10 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Rohan Shahoo",
       role: "Principal Architect & Founder",
-      avatar: "/images/about_detail.webp",
+      avatar: "/images/blog/about_detail.webp",
     },
-    heroImage: "/images/services/architecture.webp",
-    tags: ["3D Home Design", "Building Plans", "NMC Sanctions", "Quality Check"],
+    heroImage: "/images/blog/architecture.webp",
+    tags: ["3D Home Design", "Building Plans", "NMC/NIT/MRDA Sanctions", "Quality Check"],
     content: [
       {
         type: "paragraph",

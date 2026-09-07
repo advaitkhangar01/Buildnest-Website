@@ -27,7 +27,7 @@ const DELIVERABLES = [
 ];
 
 const PROCESS_STEPS = [
-  { step: "01", title: "Material & Sample Selection", text: "Touch and select real wood, marble, tile, and fabric samples at our Narendra Nagar design agency." },
+  { step: "01", title: "Material & Sample Selection", text: "Touch and select real wood, marble, tile, and fabric samples at our Manish Nagar design agency." },
   { step: "02", title: "Factory Woodwork Cutting", text: "Modular kitchen and wardrobe panels precision-cut in factory workshops for termite-proof fitting." },
   { step: "03", title: "Clean Home Installation", text: "Dust-free on-site assembly and perfect alignment of wardrobes, marble tiles, and lighting." }
 ];

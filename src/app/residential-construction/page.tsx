@@ -7,7 +7,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Residential Home Construction in Nagpur | Buildnest",
-  description: "Buildnest provides complete residential house and bungalow construction in Nagpur. Certified Tata Tiscon steel, UltraTech cement, 100% fixed-price contract, and on-time possession.",
+  description: "Buildnest provides complete residential house and bungalow construction in Nagpur. Certified Kamdhenu & Fortune ISI Mark steel, UltraTech & Ambuja cement, 100% fixed-price contract, and on-time possession.",
   keywords: [
     "residential construction Nagpur",
     "home construction company in Nagpur",
@@ -19,17 +19,17 @@ export const metadata: Metadata = {
 };
 
 const DELIVERABLES = [
-  "Heavy Foundation & Tata Steel Reinforcement Construction",
-  "Clay Brickwork, Smooth Plastering & 48-Hour Slab Waterproofing",
-  "UltraTech Cement Concrete Pours with Lab Strength Test Reports",
+  "Heavy Foundation & ISI Mark Steel Reinforcement Construction",
+  "Clay Brickwork, Smooth Plastering & 14-Day Slab Water Retention Check",
+  "UltraTech & Ambuja Cement Concrete Pours with Lab Strength Test Reports",
   "Concealed Astral Plumbing & Polycab Electrical Cable Laying",
   "Weekly WhatsApp Photo Digests & 24/7 Live Site CCTV Access"
 ];
 
 const PROCESS_STEPS = [
   { step: "01", title: "Excavation & Foundation", text: "Soil testing, deep footings, and anti-termite foundation chemical treatment." },
-  { step: "02", title: "Columns & Concrete Pours", text: "Precision casting of RCC columns and roof slabs using Tata steel and UltraTech cement." },
-  { step: "03", title: "Finishing & Key Handover", text: "Plumbing, plastering, 48-hour waterproofing tests, final 50-point audit, and key handover." }
+  { step: "02", title: "Columns & Concrete Pours", text: "Precision casting of RCC columns and roof slabs using Kamdhenu / Fortune ISI Mark steel and UltraTech / Ambuja cement." },
+  { step: "03", title: "Finishing & Key Handover", text: "Plumbing, plastering, 14-day slab & 2-3 day bathroom water retention checks, final 50-point audit, and key handover." }
 ];
 
 export default function ResidentialConstructionPage() {
@@ -103,7 +103,7 @@ export default function ResidentialConstructionPage() {
                   The biggest worry in home building is contractor delays and budget escalations halfway through. Buildnest eliminates this completely. We act as your single point of responsibility, offering a locked budget contract where cement and steel price increases are absorbed by us—you pay zero extra rupees.
                 </p>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  We use certified materials: Tata Tiscon SD steel, UltraTech 53-grade cement, Astral pipes, and Polycab wires. We perform 48-hour bathroom flood tests and 28-day concrete strength tests to guarantee zero wall dampness or cracks. You receive weekly photo digests and live site CCTV access directly on your phone.
+                  We use certified materials: Kamdhenu &amp; Fortune ISI Mark steel, UltraTech &amp; Ambuja 53-grade cement, Astral pipes, and Polycab wires. We perform 14-day slab and 2-3 day bathroom water retention checks, along with 28-day concrete strength tests to guarantee zero dampage &amp; seepage or cracks. You receive weekly photo digests and live site CCTV access directly on your phone.
                 </p>
               </div>
 

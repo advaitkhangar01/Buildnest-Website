@@ -97,7 +97,7 @@ export default function ProjectsPage() {
                 </h1>
 
                 <p className="text-lg sm:text-xl text-bg-luxury font-medium max-w-2xl leading-relaxed">
-                  Explore our completed family homes, custom bungalows, luxury villas, and bespoke home interior projects built across Nagpur.
+                  Explore our completed family homes, custom bungalows, luxury villas, and custom home interior projects built across Nagpur.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4 text-sm font-mono text-bg-luxury font-semibold">
@@ -126,7 +126,7 @@ export default function ProjectsPage() {
                 <div className="relative group p-4 bg-white/10 border border-white/20 backdrop-blur-xl rounded-none shadow-2xl">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
                     <Image
-                      src="/images/project_1.webp"
+                      src="/images/projects/ramdaspeth/property_image.webp"
                       alt="Featured Architecture - Buildnest"
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -140,16 +140,16 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">Luxury Villa Architecture</span>
-                      <h3 className="text-xl font-bold text-white">The Glass Ribbon Residence</h3>
+                      <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">Luxury Residence</span>
+                      <h3 className="text-xl font-bold text-white">Ramdaspeth Luxury Residence</h3>
                       <p className="text-sm text-white font-mono mt-0.5 font-medium">Nagpur Ramdaspeth • 7,800 sq ft</p>
                     </div>
                   </div>
 
                   <div className="mt-3 p-3 flex items-center justify-between bg-white/10 border border-white/15 text-sm">
-                    <span className="text-bg-luxury font-mono text-xs font-bold">Explore 50+ Completed Works</span>
+                    <span className="text-bg-luxury font-mono text-xs font-bold">Explore Completed Works</span>
                     <Link
-                      href="/projects/the-glass-ribbon-facade"
+                      href="/projects/ramdaspeth"
                       className="text-accent font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1"
                     >
                       View Case Study →

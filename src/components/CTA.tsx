@@ -100,7 +100,7 @@ export default function CTA() {
                   <span className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase block mb-1">
                     Design Agency
                   </span>
-                  <span className="text-white text-xs">Narendra Nagar, Somalwada, Nagpur</span>
+                  <span className="text-white text-xs">Manish Nagar, Somalwada, Nagpur</span>
                   <a href="tel:+919424708016" className="hover:text-accent transition-colors text-xs font-mono mt-0.5">
                     +91 94247 08016
                   </a>

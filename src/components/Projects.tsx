@@ -25,19 +25,19 @@ const projects = [
     span: "lg:col-span-5 aspect-[4/3] sm:aspect-[4/5]",
   },
   {
-    title: "Wardha Road Garden House",
-    slug: "brutalist-pavilion-villa",
-    category: "Luxury Bungalow",
-    image: "/images/project_3.webp",
-    location: "Wardha Road, Nagpur",
+    title: "Ramdaspeth Luxury Residence",
+    slug: "ramdaspeth",
+    category: "Luxury Residence",
+    image: "/images/projects/ramdaspeth/property_image.webp",
+    location: "Ramdaspeth, Nagpur",
     span: "lg:col-span-5 aspect-[4/3] sm:aspect-[4/5]",
   },
   {
-    title: "Ramdaspeth Duplex Apartment",
-    slug: "the-floating-penthouse",
-    category: "Home Interiors",
-    image: "/images/project_4.webp",
-    location: "Ramdaspeth, Nagpur",
+    title: "Dharampeth Contemporary Villa",
+    slug: "dharampeth",
+    category: "Contemporary Villa",
+    image: "/images/projects/dharampeth/property_image.webp",
+    location: "Dharampeth, Nagpur",
     span: "lg:col-span-7 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[3/2.2]",
   },
 ];
@@ -90,10 +90,10 @@ export default function Projects() {
           <div className="flex flex-col gap-5 max-w-[640px]">
             <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3">
               <span className="w-6 h-[1px] bg-accent inline-block" />
-              03 / Selected Works
+              03 / Our Work
             </span>
             <h2 className="section-heading text-[clamp(36px,5vw,56px)] text-text-luxury leading-[1.1] font-bold">
-              Timeless Spaces. Selected Projects.
+              Built Across Nagpur. Real Homes, Real Craft.
             </h2>
           </div>
           <div>
@@ -101,7 +101,7 @@ export default function Projects() {
               href="/projects"
               className="text-xs font-bold tracking-[0.15em] text-text-luxury hover:text-accent uppercase flex items-center gap-3 group transition-colors"
             >
-              View All Commissions
+              Explore All Completed Homes
               <svg
                 className="w-4 h-4 stroke-text-luxury group-hover:stroke-accent transition-colors duration-300 transform group-hover:translate-x-1"
                 fill="none"
