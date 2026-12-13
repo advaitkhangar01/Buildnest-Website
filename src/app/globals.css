@@ -253,3 +253,24 @@ html.lenis body {
 .card-3d-lift:hover {
   transform: translateY(-8px) translateZ(15px);
 }
+
+
+/* Intrinsic-ratio content image frames.
+   Only explicitly marked content media is adapted; full-bleed heroes,
+   avatars, logos and interactive comparison images keep their intentional crop. */
+[data-image-frame="natural"] {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  height: auto !important;
+  min-height: 0;
+  background-color: var(--color-bg-luxury);
+}
+
+[data-image-frame="natural"] img {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+[data-image-frame="natural"]:hover img {
+  transform: none !important;
+}
