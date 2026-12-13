@@ -104,6 +104,7 @@ export const metadata: Metadata = {
 
 import MobileQuickBar from "@/components/MobileQuickBar";
 import Preloader from "@/components/Preloader";
+import AdaptiveImageFrames from "@/components/AdaptiveImageFrames";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -182,6 +183,7 @@ export default function RootLayout({
         />
         <Preloader />
         <LenisProvider>
+          <AdaptiveImageFrames />
           {children}
           <MobileQuickBar />
         </LenisProvider>
