@@ -77,12 +77,12 @@ export default function BlogSection() {
                 <article className="group flex flex-col bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-md specular-border transition-all duration-500 preserve-3d h-full">
                   
                   {/* Article Image Container */}
-                  <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-bg-luxury">
+                  <Link href={`/blog/${post.slug}`} data-image-frame="natural" className="relative block w-full overflow-hidden bg-bg-luxury">
                     <Image
                       src={post.heroImage}
                       alt={post.title}
                       fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-contain"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-text-luxury/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
