@@ -172,12 +172,12 @@ export default function ArchitectureServicePage() {
                   key={project.id}
                   className="bg-white border border-border-luxury shadow-sm overflow-hidden flex flex-col justify-between"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <div data-image-frame="natural" className="relative w-full overflow-hidden bg-bg-luxury">
                     <Image
                       src={project.heroImage}
                       alt={project.title}
                       fill
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      className="object-contain"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   </div>
