@@ -189,13 +189,13 @@ export default async function ProjectDetailPage({
         {/* Hero Image Frame Showcase */}
         <section className="py-10 bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-            <div className={`relative ${project.aspectRatio && project.aspectRatio.includes("3/4") ? "aspect-[4/3] sm:aspect-[16/10] max-h-[700px]" : "aspect-[16/9]"} w-full overflow-hidden border border-white/20 shadow-3d-lg group bg-black/40`}>
+            <div data-image-frame="natural" className="relative w-full overflow-hidden border border-white/20 shadow-3d-lg group bg-black/40">
               <Image
                 src={project.heroImage}
                 alt={project.title}
                 fill
                 priority
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                className="object-contain"
                 sizes="(max-width: 1440px) 100vw, 1440px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
@@ -398,13 +398,13 @@ export default async function ProjectDetailPage({
                   href={`/projects/${prev.slug}`}
                   className="p-6 border border-border-luxury hover:border-accent transition-all duration-300 flex items-center gap-6 group"
                 >
-                  <div className="relative w-24 h-20 shrink-0 overflow-hidden bg-text-luxury">
+                  <div data-image-frame="natural" className="relative w-24 max-h-32 shrink-0 overflow-hidden bg-text-luxury">
                     <Image
                       src={prev.heroImage}
                       alt={prev.title}
                       fill
                       sizes="96px"
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="object-contain"
                     />
                   </div>
                   <div>
@@ -479,12 +479,12 @@ export default async function ProjectDetailPage({
                 {relatedProjects.map((relProj) => (
                   <TiltCard3D key={relProj.id} maxTilt={7} className="h-full">
                     <div className="group flex flex-col bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-md specular-border transition-all duration-500 preserve-3d h-full">
-                      <Link href={`/projects/${relProj.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-bg-luxury">
+                      <Link href={`/projects/${relProj.slug}`} data-image-frame="natural" className="relative block w-full overflow-hidden bg-bg-luxury">
                         <Image
                           src={relProj.heroImage}
                           alt={relProj.title}
                           fill
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="object-contain"
                           sizes="(max-width: 768px) 100vw, 33vw"
                         />
                         <div className="absolute top-3 left-3 bg-text-luxury text-bg-luxury px-3 py-1 text-[11px] font-bold tracking-widest uppercase rounded-sm">
