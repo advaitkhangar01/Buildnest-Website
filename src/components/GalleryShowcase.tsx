@@ -59,15 +59,14 @@ export default function GalleryShowcase({ galleryImages, projectTitle }: Gallery
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.05 }}
                   onClick={() => setActiveGalleryIndex(idx)}
-                  className={`break-inside-avoid cursor-pointer group relative overflow-hidden bg-text-luxury border border-border-luxury shadow-3d-sm rounded-none transition-all duration-500 hover:border-accent hover:shadow-3d-md ${
-                    portrait ? "aspect-[3/4] sm:aspect-[9/14]" : "aspect-[4/3]"
-                  }`}
+                  data-image-frame="natural"
+                  className="break-inside-avoid cursor-pointer group relative w-full overflow-hidden bg-text-luxury border border-border-luxury shadow-3d-sm rounded-none transition-all duration-500 hover:border-accent hover:shadow-3d-md"
                 >
                   <Image
                     src={img}
                     alt={`${projectTitle} - Architectural View ${idx + 1}`}
                     fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-contain"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                   />
                   
@@ -134,7 +133,7 @@ export default function GalleryShowcase({ galleryImages, projectTitle }: Gallery
               className="relative max-h-[78vh] max-w-[90vw] flex items-center justify-center overflow-hidden border border-white/20 bg-black/80 shadow-2xl p-2"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative max-h-[74vh] max-w-[85vw] w-[800px] h-[600px] flex items-center justify-center">
+              <div data-image-frame="natural" className="relative max-h-[74vh] max-w-[85vw] w-[800px] flex items-center justify-center">
                 <Image
                   src={galleryImages[activeGalleryIndex]}
                   alt={`${projectTitle} Gallery Fullview`}
