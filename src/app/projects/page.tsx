@@ -124,12 +124,12 @@ export default function ProjectsPage() {
                 className="lg:col-span-5"
               >
                 <div className="relative group p-4 bg-white/10 border border-white/20 backdrop-blur-xl rounded-none shadow-2xl">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+                  <div data-image-frame="natural" className="relative w-full overflow-hidden bg-black/40">
                     <Image
                       src="/images/projects/ramdaspeth/property_image.webp"
                       alt="Featured Architecture - Buildnest"
                       fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-contain"
                       priority
                       sizes="(max-width: 1024px) 100vw, 35vw"
                     />
@@ -257,12 +257,12 @@ export default function ProjectsPage() {
                       <TiltCard3D maxTilt={7} className="h-full">
                         <div className="group flex flex-col bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-md specular-border transition-all duration-500 preserve-3d h-full">
                           {/* Project Image Box */}
-                          <Link href={`/projects/${proj.slug}`} className={`relative block ${proj.aspectRatio || "aspect-[4/3]"} overflow-hidden bg-bg-luxury`}>
+                          <Link href={`/projects/${proj.slug}`} data-image-frame="natural" className="relative block w-full overflow-hidden bg-bg-luxury">
                             <Image
                               src={proj.heroImage}
                               alt={proj.title}
                               fill
-                              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                              className="object-contain"
                               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-text-luxury/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
