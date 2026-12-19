@@ -14,7 +14,7 @@ const projects = [
     category: "Family House",
     image: "/images/projects/property-1/img_3882.webp",
     location: "Civil Lines, Nagpur",
-    span: "lg:col-span-7 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[3/2.2]",
+    span: "lg:col-span-7",
   },
   {
     title: "MIHAN Modern Estate & Agency",
@@ -22,7 +22,7 @@ const projects = [
     category: "Executive Residence",
     image: "/images/projects/office-site/img_3630.webp",
     location: "Wardha Road / MIHAN, Nagpur",
-    span: "lg:col-span-5 aspect-[4/3] sm:aspect-[4/5]",
+    span: "lg:col-span-5",
   },
   {
     title: "Ramdaspeth Luxury Residence",
@@ -118,7 +118,7 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-6 lg:gap-8">
           {projects.map((project, idx) => (
             <motion.div
               key={project.title}
@@ -128,16 +128,16 @@ export default function Projects() {
               transition={{ duration: 1.2, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
               className={`${project.span}`}
             >
-              <TiltCard3D maxTilt={7} className="h-full">
-                <Link href={`/projects/${project.slug}`} className="block h-full cursor-pointer">
-                  <div className="relative w-full h-full overflow-hidden rounded-[20px] bg-border-luxury group preserve-3d shadow-3d-md specular-border">
-                    <div className="relative w-full h-full overflow-hidden">
+              <TiltCard3D maxTilt={7} className="">
+                <Link href={`/projects/${project.slug}`} className="block cursor-pointer">
+                  <div className="relative w-full overflow-hidden rounded-[20px] bg-border-luxury group preserve-3d shadow-3d-md specular-border">
+                    <div data-image-frame="natural" className="relative w-full overflow-hidden">
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-[2.5s] ease-[0.16, 1, 0.3, 1] group-hover:scale-105"
+                        className="object-contain"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10 opacity-70 group-hover:opacity-90 transition-opacity duration-500 ease-in-out" />
                     </div>
