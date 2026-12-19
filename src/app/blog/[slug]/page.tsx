@@ -140,7 +140,7 @@ export default async function BlogDetailPage({
                     alt={post.author.name}
                     fill
                     sizes="44px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
                 <div>
@@ -168,7 +168,7 @@ export default async function BlogDetailPage({
         {/* Featured Hero Image */}
         <section className="relative -mt-8 sm:-mt-12 z-20">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border-luxury shadow-3d-lg specular-border bg-black">
+            <div data-image-frame="natural" className="relative w-full overflow-hidden rounded-2xl border border-border-luxury shadow-3d-lg specular-border bg-black">
               <Image
                 src={post.heroImage}
                 alt={post.title}
@@ -243,7 +243,7 @@ export default async function BlogDetailPage({
                   if (block.type === "image" && block.imageSrc) {
                     return (
                       <div key={idx} className="my-8 space-y-2">
-                        <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-border-luxury shadow-md">
+                        <div data-image-frame="natural" className="relative w-full rounded-xl overflow-hidden border border-border-luxury shadow-md">
                           <Image
                             src={block.imageSrc}
                             alt={block.caption || "Article visual"}
@@ -356,12 +356,12 @@ export default async function BlogDetailPage({
                 {relatedPosts.map((relPost: BlogPost) => (
                   <TiltCard3D key={relPost.id} maxTilt={6} className="h-full">
                     <article className="group flex flex-col bg-bg-luxury border border-border-luxury rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full">
-                      <Link href={`/blog/${relPost.slug}`} className="relative aspect-[16/10] block overflow-hidden">
+                      <Link href={`/blog/${relPost.slug}`} data-image-frame="natural" className="relative block w-full overflow-hidden">
                         <Image
                           src={relPost.heroImage}
                           alt={relPost.title}
                           fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-contain"
                           sizes="(max-width: 768px) 100vw, 33vw"
                         />
                       </Link>
