@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AdaptiveImage from "@/components/AdaptiveImage";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
 
@@ -30,6 +30,93 @@ const PROCESS_STEPS = [
   { step: "01", title: "Plot & Sun Direction Check", text: "Checking your plot dimensions, Vastu directions, and sun angles to plan cool, bright rooms." },
   { step: "02", title: "2D & 3D House Layouts", text: "Creating easy-to-understand 2D floor plans and 3D elevation designs before work starts." },
   { step: "03", title: "Structural & Engineering Maps", text: "Creating millimeter-accurate structural steel and plumbing drawings for zero site mistakes." }
+];
+
+const CORE_DISCIPLINES = [
+  {
+    id: "architectural-design",
+    label: "Discipline // 01",
+    title: "Architectural Design",
+    image: "/images/services/architecture.webp",
+    alt: "Modern residential architectural design with cantilevered concrete slabs and natural daylighting",
+    description:
+      "Site-responsive residential planning that balances spatial flow, natural cross-ventilation, and climate-ready shading for Nagpur's extreme summers.",
+  },
+  {
+    id: "3d-elevation",
+    label: "Discipline // 02",
+    title: "3D Elevation",
+    image: "/images/tiles/p1.webp",
+    alt: "Photorealistic 3D exterior elevation render of a modern multi-storey residence",
+    description:
+      "Photorealistic 3D exterior elevation renders showing facade massing, cladding textures, balcony railings, and evening lighting before construction begins.",
+  },
+  {
+    id: "structural-design",
+    label: "Discipline // 03",
+    title: "Structural Design",
+    image: "/images/services/construction.webp",
+    alt: "Reinforced concrete column, steel reinforcement bars, and structural steel framing on site",
+    description:
+      "Engineered RCC foundations, column grids, steel reinforcement detailing, and load-tested structural drawings designed for long-term safety.",
+  },
+];
+
+const SPECIALIZED_DISCIPLINES = [
+  {
+    id: "landscape-construction",
+    tag: "Outdoor & Site Integration",
+    title: "Landscape Construction",
+    description:
+      "Thoughtful outdoor site planning and hardscape-softscape execution that extends your living space into shaded courtyards, gardens, and terrace retreats.",
+    scope: [
+      "Perimeter boundary walls, planters, and entrance driveway paving",
+      "Open-to-sky courtyard gardens, lawn grading, and water-feature civil work",
+      "Terrace pergola seating, natural stone pathways, and exterior lighting",
+      "Monsoon-ready slope grading and terrace/yard stormwater drainage",
+    ],
+    benefits: [
+      "Lowers ambient heat around living rooms and ground-floor verandas",
+      "Prevents monsoon waterlogging with engineered surface drainage",
+      "Creates private, usable outdoor spaces for multi-generational families",
+    ],
+  },
+  {
+    id: "vastu-shastra-construction",
+    tag: "Traditional Spatial Harmony",
+    title: "Vastu Shastra Construction",
+    description:
+      "Practical Vastu Shastra alignment integrated directly into 2D floor plans and structural layouts—respecting cardinal directions without sacrificing room proportions or daylight.",
+    scope: [
+      "Plot orientation analysis and cardinal direction zoning",
+      "Vastu-aligned main entrance, foyer, and living room positioning",
+      "Dedicated zoning for kitchen, master bedroom, staircase, and mandir/puja space",
+      "Overhead tank, underground sump, and drainage direction planning",
+    ],
+    benefits: [
+      "Aligns traditional family preferences with sound structural engineering",
+      "Maintains natural cross-ventilation and daylight across all rooms",
+      "Prevents costly mid-construction or post-handover layout changes",
+    ],
+  },
+  {
+    id: "green-building-leed-design",
+    tag: "Licensed Sustainable Architecture",
+    title: "Green Building & LEED Design",
+    description:
+      "Licensed green building and LEED-compliant architectural design tailored for Nagpur's 45°C+ summer climate—combining passive cooling, energy efficiency, and sustainable material selection.",
+    scope: [
+      "LEED-compliant passive solar orientation, deep roof overhangs, and shaded balconies",
+      "Cross-ventilation shafts, open courtyards, and high-thermal-mass AAC block masonry",
+      "Rooftop solar-ready electrical conduits and energy-efficient LED lighting layouts",
+      "Water-conserving plumbing fixtures and terrace rainwater harvesting provisions",
+    ],
+    benefits: [
+      "Reduces daytime indoor heat gain and reliance on mechanical air conditioning",
+      "Supports lower long-term household electricity and water consumption",
+      "Delivers certified, naturally ventilated, healthier living spaces for year-round comfort",
+    ],
+  },
 ];
 
 export default function ArchitectureServicePage() {
@@ -126,6 +213,116 @@ export default function ArchitectureServicePage() {
           </div>
         </section>
 
+        {/* Section 1B: Core Design & Engineering Disciplines */}
+        <section className="py-16 sm:py-24 border-b border-border-luxury/50 bg-white">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+            <div className="max-w-3xl mb-12 sm:mb-16">
+              <span className="text-xs font-mono text-accent uppercase tracking-widest block mb-3 font-bold">
+                Core Capabilities
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-text-luxury">
+                Architectural, 3D Elevation &amp; Structural Design
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {CORE_DISCIPLINES.map((discipline) => (
+                <div
+                  key={discipline.id}
+                  id={discipline.id}
+                  className="scroll-mt-32 bg-bg-luxury border border-border-luxury overflow-hidden flex flex-col group shadow-sm"
+                >
+                  <AdaptiveImage
+                    src={discipline.image}
+                    alt={discipline.alt}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    imgClassName="transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="p-6 sm:p-8 flex-grow flex flex-col justify-between space-y-3">
+                    <div>
+                      <span className="text-xs font-mono text-accent uppercase tracking-widest font-bold block mb-2">
+                        {discipline.label}
+                      </span>
+                      <h3 className="text-xl sm:text-2xl font-bold text-text-luxury mb-2">
+                        {discipline.title}
+                      </h3>
+                      <p className="text-sm text-muted-luxury leading-relaxed">
+                        {discipline.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 1C: Specialized Architecture & Construction Disciplines */}
+        <section className="py-16 sm:py-24 border-b border-border-luxury/50">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+            <div className="max-w-3xl mb-12 sm:mb-16">
+              <span className="text-xs font-mono text-accent uppercase tracking-widest block mb-3 font-bold">
+                Specialized Planning
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-text-luxury">
+                Landscape, Vastu Shastra &amp; Green Building Design
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {SPECIALIZED_DISCIPLINES.map((item) => (
+                <article
+                  key={item.id}
+                  id={item.id}
+                  className="scroll-mt-32 bg-white border border-border-luxury p-8 shadow-sm flex flex-col justify-between space-y-6"
+                >
+                  <div className="space-y-4">
+                    <span className="text-xs font-mono text-accent uppercase tracking-widest font-bold block">
+                      {item.tag}
+                    </span>
+                    <h3 className="text-2xl font-extrabold text-text-luxury tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted-luxury leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="space-y-5 pt-4 border-t border-border-luxury/70">
+                    <div>
+                      <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-text-luxury mb-3">
+                        Scope of Work
+                      </h4>
+                      <ul className="space-y-2.5">
+                        {item.scope.map((point, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5 text-sm text-text-luxury">
+                            <span className="text-accent font-bold shrink-0 mt-0.5">✓</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-text-luxury mb-3">
+                        Key Benefits
+                      </h4>
+                      <ul className="space-y-2.5">
+                        {item.benefits.map((benefit, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5 text-sm text-muted-luxury">
+                            <span className="text-primary font-bold shrink-0 mt-0.5">◆</span>
+                            <span>{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Section 2: Three-Step Process */}
         <section className="py-16 sm:py-24 bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
@@ -166,21 +363,18 @@ export default function ArchitectureServicePage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
               {relatedProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="bg-white border border-border-luxury shadow-sm overflow-hidden flex flex-col justify-between"
+                  className="break-inside-avoid bg-white border border-border-luxury shadow-sm overflow-hidden flex flex-col justify-between group"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
-                    <Image
-                      src={project.heroImage}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-500 hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                  </div>
+                  <AdaptiveImage
+                    src={project.heroImage}
+                    alt={project.title}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    imgClassName="transition-transform duration-500 group-hover:scale-105"
+                  />
                   <div className="p-6 flex-grow flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between text-xs font-mono text-accent mb-3 font-bold">

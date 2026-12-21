@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TiltCard3D from "@/components/TiltCard3D";
+import AdaptiveImage from "@/components/AdaptiveImage";
 
 interface ServiceDetail {
   id: string;
@@ -45,7 +43,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     subtitle: "Foundation to key handover with Kamdhenu / Fortune ISI Mark steel & UltraTech / Ambuja cement.",
     description:
       "Buildnest manages your complete home construction from excavation to key handover. We operate under a single contract with fixed pricing, written completion dates, and certified Kamdhenu / Fortune ISI Mark steel & UltraTech / Ambuja cement quality.",
-    image: "/images/tiles/p3.webp",
+    image: "/images/services/construction.webp",
     deliverables: [
       "Heavy Foundation & ISI Mark Steel Structural Execution",
       "Clay Brickwork, Plastering & 14-Day Water Retention Check (2-3 Days Bathrooms)",
@@ -65,7 +63,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     subtitle: "Termite-proof teakwood, Italian marble & warm lighting.",
     description:
       "Transforming bare brick rooms into beautiful, comfortable living spaces. We specialize in Italian marble flooring, termite-proof modular kitchens, custom teakwood wardrobes, and warm ceiling lights.",
-    image: "/images/tiles/p4.webp",
+    image: "/images/services/interior.webp",
     deliverables: [
       "Termite-Proof Teakwood & Veneer Furniture",
       "Italian Marble Flooring Selection & Mirror Polishing",
@@ -85,7 +83,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     subtitle: "Independent structural checking & material bill verification.",
     description:
       "If you already have a contractor, Buildnest provides third-party quality supervision, store bill verification, structural safety certificates, and budget optimization.",
-    image: "/images/tiles/p5.webp",
+    image: "/images/services/project_management.webp",
     deliverables: [
       "BOQ Cost Auditing to Prevent Contractor Overcharging",
       "Structural Stability Certificates by Licensed Engineers",
@@ -110,48 +108,12 @@ export default function ServicesPage() {
       <Navbar />
       <main className="min-h-screen bg-bg-luxury text-text-luxury pt-28 pb-20">
         
-        {/* Redesigned Hero Section - CAD Blueprint Capabilities Header */}
-        <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10 overflow-hidden">
-          {/* Enhanced Background Layer */}
-          <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-            <div className="absolute inset-0 blueprint-grid opacity-[0.1] animate-pulse-slow" />
-            
-            {/* Ambient Spotlights */}
-            <motion.div
-              animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.35, 0.2] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-30 right-10 w-[500px] h-[500px] bg-primary/30 rounded-full blur-3xl [transform:translateZ(0)]"
-            />
-            <motion.div
-              animate={{ scale: [1.1, 1, 1.1], opacity: [0.25, 0.4, 0.25] }}
-              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute -bottom-20 left-10 w-[450px] h-[450px] bg-accent/30 rounded-full blur-3xl [transform:translateZ(0)]"
-            />
-
-            {/* Horizontal Laser Scanning Line */}
-            <motion.div
-              animate={{ y: ["0%", "100%", "0%"] }}
-              transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-80"
-            />
-
-            {/* Floating Structural Drafting Compass Arc */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
-              className="absolute right-[5%] top-[8%] w-[320px] h-[320px] rounded-full border border-dashed border-primary/30 flex items-center justify-center hidden lg:flex"
-            >
-              <div className="w-[200px] h-[200px] border border-accent/30 rotate-45 flex items-center justify-center">
-                <div className="w-[100px] h-[100px] rounded-full border border-white/20" />
-              </div>
-            </motion.div>
-          </div>
-
+        <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 relative z-10">
             <div className="max-w-4xl space-y-5">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-accent font-mono text-xs uppercase tracking-[0.2em]">
-                <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
-                House Design & Construction Services // 02
+                <span className="w-2 h-2 rounded-full bg-accent" />
+                House Design &amp; Construction Services // 02
               </div>
 
               <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
@@ -207,69 +169,55 @@ export default function ServicesPage() {
         <section id="services-detail-grid" className="py-10 sm:py-14">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             
-            {/* Service Selection Tabs */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {SERVICES_LIST.map((srv) => (
-                <TiltCard3D key={srv.id} maxTilt={6} className="h-full">
-                  <button
-                    onClick={() => setSelectedService(srv.id)}
-                    className={`w-full h-full p-6 text-left border rounded-2xl transition-all duration-300 preserve-3d ${
-                      selectedService === srv.id
-                        ? "bg-text-luxury text-bg-luxury border-text-luxury shadow-3d-md specular-border-dark"
-                        : "bg-white text-text-luxury border-border-luxury hover:border-accent shadow-3d-sm specular-border"
-                    }`}
-                  >
-                    <span className={`text-xs font-mono tracking-widest uppercase block mb-2 font-bold translate-z-10 ${
-                      selectedService === srv.id ? "text-accent" : "text-text-luxury"
-                    }`}>
-                      0{SERVICES_LIST.findIndex((s) => s.id === srv.id) + 1} // Service
-                    </span>
-                    <h3 className="text-lg font-bold leading-snug line-clamp-2 translate-z-20">{srv.title}</h3>
-                  </button>
-                </TiltCard3D>
+                <button
+                  type="button"
+                  key={srv.id}
+                  onClick={() => setSelectedService(srv.id)}
+                  className={`w-full h-full p-6 text-left border rounded-2xl transition-colors duration-200 cursor-pointer ${
+                    selectedService === srv.id
+                      ? "bg-text-luxury text-bg-luxury border-text-luxury shadow-3d-sm"
+                      : "bg-white text-text-luxury border-border-luxury hover:border-accent"
+                  }`}
+                >
+                  <span className={`text-xs font-mono tracking-widest uppercase block mb-2 font-bold ${
+                    selectedService === srv.id ? "text-accent" : "text-text-luxury"
+                  }`}>
+                    0{SERVICES_LIST.findIndex((s) => s.id === srv.id) + 1} // Service
+                  </span>
+                  <h3 className="text-lg font-bold leading-snug line-clamp-2">{srv.title}</h3>
+                </button>
               ))}
             </div>
 
-            {/* Active Service Showcase */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentService.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.4 }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
-              >
-                {/* Left Column: Image & Feature Deliverables */}
-                <div className="lg:col-span-5 space-y-6">
-                  <TiltCard3D maxTilt={5}>
-                    <div className="relative aspect-[4/3] bg-text-luxury border border-border-luxury rounded-2xl overflow-hidden shadow-3d-md specular-border">
-                      <Image
-                        src={currentService.image}
-                        alt={currentService.title}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                      />
-                    </div>
-                  </TiltCard3D>
-
-                  <TiltCard3D maxTilt={5}>
-                    <div className="p-8 bg-white border border-border-luxury rounded-2xl shadow-3d-sm specular-border preserve-3d">
-                      <h4 className="text-sm font-bold tracking-[0.2em] text-accent uppercase mb-4 translate-z-10">
-                        Key Deliverables Included
-                      </h4>
-                      <ul className="space-y-3 translate-z-20">
-                        {currentService.deliverables.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-3 text-sm font-bold text-text-luxury">
-                            <span className="text-accent font-bold">✓</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </TiltCard3D>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-5 space-y-6">
+                <div className="bg-text-luxury border border-border-luxury rounded-2xl overflow-hidden shadow-3d-sm">
+                  <AdaptiveImage
+                    src={currentService.image}
+                    alt={currentService.title}
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    mode="contain-bounded"
+                    className="w-full max-h-[520px]"
+                    imgClassName="max-h-[520px]"
+                  />
                 </div>
+
+                <div className="p-8 bg-white border border-border-luxury rounded-2xl shadow-3d-sm">
+                  <h4 className="text-sm font-bold tracking-[0.2em] text-accent uppercase mb-4">
+                    Key Deliverables Included
+                  </h4>
+                  <ul className="space-y-3">
+                    {currentService.deliverables.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-sm font-bold text-text-luxury">
+                        <span className="text-accent font-bold">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
                 {/* Right Column: Narrative, Subtitle & Step-by-Step Workflow */}
                 <div className="lg:col-span-7 space-y-8">
@@ -322,9 +270,8 @@ export default function ServicesPage() {
                     </Link>
                   </div>
 
-                </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            </div>
 
           </div>
         </section>

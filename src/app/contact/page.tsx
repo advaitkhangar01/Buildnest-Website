@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TiltCard3D from "@/components/TiltCard3D";
 import dynamic from "next/dynamic";
 
 const MapBox = dynamic(() => import("@/components/MapBox"), {
@@ -80,59 +78,15 @@ export default function ContactPage() {
       <Navbar />
       <main className="min-h-screen bg-bg-luxury text-text-luxury pt-28 pb-20">
         
-        {/* Redesigned Hero Section - Active Consultation Hub Header */}
-        <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10 overflow-hidden">
-          {/* Enhanced Background & Depth Layer */}
-          <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-            <div className="absolute inset-0 blueprint-grid opacity-[0.1] animate-pulse-slow" />
-            
-            {/* Soft Emerald & Warm Bronze Ambient Glows */}
-            <motion.div
-              animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
-              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-20 right-1/4 w-[500px] h-[500px] bg-emerald-600/20 rounded-full blur-3xl [transform:translateZ(0)]"
-            />
-            <motion.div
-              animate={{ scale: [1.1, 1, 1.1], opacity: [0.25, 0.4, 0.25] }}
-              transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute -bottom-20 left-10 w-[450px] h-[450px] bg-accent/30 rounded-full blur-3xl [transform:translateZ(0)]"
-            />
-
-            {/* Horizontal Laser Scanning Line */}
-            <motion.div
-              animate={{ y: ["0%", "100%", "0%"] }}
-              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent opacity-80"
-            />
-
-            {/* Radar Wave Concentric Wireframe Rings */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
-              className="absolute left-[3%] top-[10%] w-[240px] h-[240px] rounded-full border border-dashed border-emerald-500/30 flex items-center justify-center hidden lg:flex"
-            >
-              <div className="w-[150px] h-[150px] rounded-full border border-emerald-500/20 flex items-center justify-center">
-                <div className="w-[80px] h-[80px] rounded-full border border-accent/30 flex items-center justify-center">
-                  <div className="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping" />
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
+        <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column: Heading & Live Status */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
-                className="lg:col-span-7 space-y-5"
-              >
-                {/* Live Agency Status Badge */}
-                <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-300 font-mono text-xs uppercase tracking-widest backdrop-blur-md font-bold">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                  Agency Active & Accepting Q3/Q4 Commissions
+              <div className="lg:col-span-7 space-y-5">
+                <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-300 font-mono text-xs uppercase tracking-widest font-bold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  Agency Active &amp; Accepting Q3/Q4 Commissions
                 </div>
 
                 <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
@@ -197,15 +151,10 @@ export default function ContactPage() {
                     Facebook ↗
                   </a>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Right Column: Agency Access Card */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-                className="lg:col-span-5"
-              >
+              <div className="lg:col-span-5">
                 <div className="p-6 sm:p-8 bg-white/10 border border-white/20 backdrop-blur-xl rounded-none shadow-2xl space-y-6">
                   <div className="border-b border-white/20 pb-4">
                     <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">AGENCY DISPATCH</span>
@@ -238,7 +187,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
             </div>
           </div>
@@ -249,23 +198,17 @@ export default function ContactPage() {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               
-              {/* Left Column: Interactive Form with 3D Depth & Maps Box */}
               <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-                <TiltCard3D maxTilt={5} className="w-full">
-                  <div className="bg-white p-6 sm:p-10 border border-border-luxury rounded-3xl shadow-3d-lg specular-border preserve-3d">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight mb-2 text-text-luxury translate-z-20">
-                      Consultation Request
-                    </h2>
-                    <p className="text-xs sm:text-sm font-medium text-text-luxury/80 mb-6 translate-z-10">
-                      Fill in your project details below and our principal team will connect within 24 hours.
-                    </p>
+                <div className="bg-white p-6 sm:p-10 border border-border-luxury rounded-3xl shadow-3d-sm">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight mb-2 text-text-luxury">
+                    Consultation Request
+                  </h2>
+                  <p className="text-xs sm:text-sm font-medium text-text-luxury/80 mb-6">
+                    Fill in your project details below and our principal team will connect within 24 hours.
+                  </p>
 
                 {submitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="p-8 bg-text-luxury text-bg-luxury text-center space-y-4"
-                  >
+                  <div className="p-8 bg-text-luxury text-bg-luxury text-center space-y-4">
                     <div className="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
                       ✓
                     </div>
@@ -274,12 +217,13 @@ export default function ContactPage() {
                       Thank you for contacting Buildnest. Rohan Shahoo and our senior team will review your project requirements and reach out promptly.
                     </p>
                     <button
+                      type="button"
                       onClick={() => setSubmitted(false)}
-                      className="mt-4 px-6 py-2.5 bg-accent text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-text-luxury transition-colors"
+                      className="mt-4 px-6 py-2.5 bg-accent text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-text-luxury transition-colors cursor-pointer"
                     >
                       Send Another Message
                     </button>
-                  </motion.div>
+                  </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -394,8 +338,7 @@ export default function ContactPage() {
                     </button>
                   </form>
                 )}
-                  </div>
-                </TiltCard3D>
+                </div>
 
                 {/* Map Box in Left Column */}
                 <MapBox variant="light" mapHeightClass="h-[210px] sm:h-[230px]" />
@@ -405,8 +348,7 @@ export default function ContactPage() {
               <div className="lg:col-span-6 flex flex-col justify-between gap-6">
                 
                 {/* Office Card */}
-                <TiltCard3D maxTilt={5}>
-                  <div className="p-6 sm:p-8 bg-text-luxury text-bg-luxury space-y-5 rounded-3xl border border-white/10 shadow-3d-dark specular-border-dark preserve-3d">
+                <div className="p-6 sm:p-8 bg-text-luxury text-bg-luxury space-y-5 rounded-3xl border border-white/10 shadow-3d-dark">
                     <div className="translate-z-10">
                       <span className="text-[10px] font-mono tracking-widest text-accent uppercase block mb-1 font-bold">
                         Headquarters // Agency
@@ -476,7 +418,6 @@ export default function ContactPage() {
                       </div>
                     </div>
                   </div>
-                </TiltCard3D>
 
                 {/* Agency Experience & Appointment Box */}
                 <div className="p-6 sm:p-7 bg-white border border-border-luxury rounded-3xl shadow-3d-md space-y-3">

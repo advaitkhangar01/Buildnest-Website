@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AdaptiveImage from "@/components/AdaptiveImage";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
 
@@ -107,20 +107,29 @@ export default function InteriorServicePage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 bg-white border border-border-luxury p-8 shadow-sm h-fit">
-                <h3 className="text-lg font-bold mb-6 font-mono border-b border-border-luxury pb-3 text-text-luxury">
-                  INTERIOR DELIVERABLES
-                </h3>
-                <ul className="space-y-4">
-                  {DELIVERABLES.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-xs font-bold shrink-0 mt-0.5">
-                        ✓
-                      </span>
-                      <span className="text-sm font-medium text-text-luxury">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="lg:col-span-5 space-y-8">
+                <div className="bg-white border border-border-luxury p-3 shadow-sm">
+                  <AdaptiveImage
+                    src="/images/services/interior.webp"
+                    alt="Luxury home interior design with custom wood wall paneling and warm concealed ceiling lighting"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                </div>
+                <div className="bg-white border border-border-luxury p-8 shadow-sm h-fit">
+                  <h3 className="text-lg font-bold mb-6 font-mono border-b border-border-luxury pb-3 text-text-luxury">
+                    INTERIOR DELIVERABLES
+                  </h3>
+                  <ul className="space-y-4">
+                    {DELIVERABLES.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3">
+                        <span className="w-5 h-5 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-xs font-bold shrink-0 mt-0.5">
+                          ✓
+                        </span>
+                        <span className="text-sm font-medium text-text-luxury">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -166,21 +175,18 @@ export default function InteriorServicePage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
               {relatedProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="bg-white border border-border-luxury shadow-sm overflow-hidden flex flex-col justify-between"
+                  className="break-inside-avoid bg-white border border-border-luxury shadow-sm overflow-hidden flex flex-col justify-between group"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
-                    <Image
-                      src={project.heroImage}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-500 hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                  </div>
+                  <AdaptiveImage
+                    src={project.heroImage}
+                    alt={project.title}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    imgClassName="transition-transform duration-500 group-hover:scale-105"
+                  />
                   <div className="p-6 flex-grow flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between text-xs font-mono text-accent mb-3 font-bold">

@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import {
   SOCIAL_LINKS,
@@ -93,9 +92,9 @@ const FooterColumn = React.memo(({ title, links }: { title: string; links: LinkI
         className="w-full flex items-center justify-between py-2 sm:py-0 text-left sm:cursor-default cursor-pointer focus:outline-none"
         aria-expanded={isOpen}
       >
-        <h4 className="text-[11px] font-semibold tracking-[0.2em] text-text-luxury uppercase">
+        <h3 className="text-[11px] font-semibold tracking-[0.2em] text-text-luxury uppercase">
           {title}
-        </h4>
+        </h3>
         <span className="text-sm font-mono text-accent sm:hidden">{isOpen ? "−" : "+"}</span>
       </button>
       
@@ -121,9 +120,9 @@ const InlineLinkList = React.memo(({ title, links }: { title: string; links: Lin
         className="w-full flex items-center justify-between border-b border-border-luxury/60 pb-2 text-left sm:cursor-default cursor-pointer focus:outline-none"
         aria-expanded={isOpen}
       >
-        <h4 className="text-[11px] font-semibold tracking-[0.2em] text-text-luxury uppercase">
+        <h3 className="text-[11px] font-semibold tracking-[0.2em] text-text-luxury uppercase">
           {title}
-        </h4>
+        </h3>
         <span className="text-sm font-mono text-accent sm:hidden">{isOpen ? "−" : "+"}</span>
       </button>
 
@@ -149,18 +148,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-white text-text-luxury border-t border-border-luxury/80 shadow-3d-lg specular-border overflow-hidden z-10">
-      <div className="absolute inset-0 blueprint-grid opacity-[0.012] pointer-events-none" />
-      <div className="absolute bottom-0 right-[5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-0 left-[5%] w-[400px] h-[400px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 pt-16 pb-32 sm:py-20 lg:py-24 flex flex-col gap-16 relative z-10"
-      >
+    <footer className="relative bg-white text-text-luxury border-t border-border-luxury/80 z-10">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 pt-16 pb-32 sm:py-20 lg:py-24 flex flex-col gap-14 relative z-10">
         {/* ROW 1: COMPANY CARD + MAIN COLUMNS */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="md:col-span-4 flex flex-col gap-6 text-left">
@@ -259,7 +248,7 @@ export default function Footer() {
             <Link href="#" className="hover:text-accent transition-colors duration-250 ease-out">Sitemap</Link>
           </div>
         </div>
-      </motion.div>
+      </div>
     </footer>
   );
 }

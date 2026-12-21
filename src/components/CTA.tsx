@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useState, useRef, useCallback } from "react";
-import { motion } from "framer-motion";
-import TiltCard3D from "@/components/TiltCard3D";
+import React, { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
-import { useParallax } from "@/lib/animations/useParallax";
 
 const MapBox = dynamic(() => import("@/components/MapBox"), {
   ssr: false,
   loading: () => (
-    <div className="h-[190px] sm:h-[230px] rounded-3xl bg-white/5 animate-pulse border border-white/10 mt-2" />
+    <div className="h-[190px] sm:h-[230px] rounded-2xl bg-white/5 border border-white/10 mt-2" />
   ),
 });
 
@@ -21,12 +18,6 @@ export default function CTA() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const shape1Ref = useRef<HTMLDivElement>(null);
-  const shape2Ref = useRef<HTMLDivElement>(null);
-
-  useParallax({ triggerRef: sectionRef, targetRef: shape1Ref, yFrom: -80, yTo: 80 });
-  useParallax({ triggerRef: sectionRef, targetRef: shape2Ref, yFrom: -130, yTo: 130 });
 
   const handleSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
@@ -36,36 +27,8 @@ export default function CTA() {
   return (
     <section
       id="contact"
-      ref={sectionRef}
-      className="relative py-12 sm:py-16 lg:py-32 bg-text-luxury text-bg-luxury border-b border-border-luxury/10 overflow-hidden"
+      className="relative py-12 sm:py-16 lg:py-28 bg-text-luxury text-bg-luxury border-b border-border-luxury/10"
     >
-      <div 
-        style={{ background: "radial-gradient(circle at center, rgba(15, 92, 105, 0.15) 0%, transparent 70%)" }}
-        className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none" 
-      />
-      <div 
-        style={{ background: "radial-gradient(circle at center, rgba(166, 107, 61, 0.08) 0%, transparent 70%)" }}
-        className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full pointer-events-none" 
-      />
-      
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 opacity-40">
-        <div className="absolute top-[8%] left-[5%] text-white/20 text-[9px] font-mono tracking-[0.2em] uppercase">
-          SYS_COMM: 08_CTA // NAGPUR_HQ
-        </div>
-
-        <div
-          ref={shape1Ref}
-          className="absolute left-[-10%] top-[40%] w-[120%] h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent rotate-[-15deg] pointer-events-none [will-change:transform]"
-        />
-
-        <div
-          ref={shape2Ref}
-          className="absolute left-[5%] bottom-[10%] w-[400px] h-[400px] rounded-full border border-dashed border-white/10 flex items-center justify-center pointer-events-none [will-change:transform]"
-        >
-          <div className="w-[260px] h-[260px] rounded-full border border-white/5" />
-        </div>
-      </div>
-
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-6 text-left">
@@ -74,16 +37,16 @@ export default function CTA() {
                 <span className="w-6 h-[1px] bg-accent inline-block" />
                 Direct Architect Consultation
               </span>
-              <h2 className="hero-heading text-[clamp(30px,5vw,64px)] text-white font-bold leading-[1.02] uppercase">
+              <h2 className="hero-heading text-[clamp(30px,5vw,60px)] text-white font-bold leading-[1.02] uppercase">
                 Build Your <br />
                 <span className="text-accent">Dream Home.</span>
               </h2>
-              
-              <p className="text-bg-luxury/70 text-[14px] sm:text-[15px] leading-[1.7] font-light max-w-[46ch]">
+
+              <p className="text-bg-luxury/80 text-[14px] sm:text-[15px] leading-[1.7] font-normal max-w-[46ch]">
                 Planning to build your house in Nagpur in the next 3 to 6 months? Get a clear 3D plan and a transparent, fixed-cost estimate before spending a single rupee.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2 text-[13px] font-light">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2 text-[13px]">
                 <a
                   href="https://wa.me/919424708016?text=Hi%20Architect%20Rohan%20Shahoo,%20I%20want%20to%20discuss%20building%20my%20home%20in%20Nagpur."
                   target="_blank"
@@ -94,14 +57,14 @@ export default function CTA() {
                     🟢 Instant WhatsApp
                   </span>
                   <span className="text-white text-xs font-semibold">Click to Chat Direct</span>
-                  <span className="text-white/60 text-[11px] font-mono mt-0.5">+91 94247 08016</span>
+                  <span className="text-white/75 text-[11px] font-mono mt-0.5">+91 94247 08016</span>
                 </a>
-                <div className="bg-white/5 border border-white/10 p-3.5 rounded-2xl flex flex-col">
+                <div className="bg-white/5 border border-white/15 p-3.5 rounded-2xl flex flex-col">
                   <span className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase block mb-1">
                     Design Agency
                   </span>
                   <span className="text-white text-xs">Manish Nagar, Somalwada, Nagpur</span>
-                  <a href="tel:+919424708016" className="hover:text-accent transition-colors text-xs font-mono mt-0.5">
+                  <a href="tel:+919424708016" className="hover:text-accent transition-colors text-xs font-mono mt-0.5 text-white/80">
                     +91 94247 08016
                   </a>
                 </div>
@@ -112,100 +75,94 @@ export default function CTA() {
           </div>
 
           <div className="lg:col-span-6">
-            <TiltCard3D maxTilt={5} className="w-full h-full">
-              <div className="bg-white/5 border border-white/15 rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 backdrop-blur-xl shadow-3d-dark specular-border-dark preserve-3d h-full flex flex-col justify-center">
-                {!submitted ? (
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-6 text-left preserve-3d">
-                    <div className="flex flex-col gap-2 translate-z-10">
-                      <label htmlFor="name" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
-                        Your Name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        required
-                        value={formState.name}
-                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                        className="bg-transparent border-b border-white/20 focus:border-accent outline-none py-3 text-[14px] text-white font-light transition-colors duration-300"
-                        placeholder="E.g. Ashish Deshmukh"
-                      />
-                    </div>
+            <div className="bg-white/5 border border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-3d-dark h-full flex flex-col justify-center">
+              {!submitted ? (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5 text-left">
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="name" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      required
+                      value={formState.name}
+                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                      className="bg-transparent border-b border-white/25 focus:border-accent outline-none py-3 text-[14px] text-white transition-colors duration-200"
+                      placeholder="E.g. Ashish Deshmukh"
+                    />
+                  </div>
 
-                    <div className="flex flex-col gap-2 translate-z-10">
-                      <label htmlFor="email" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
-                        Contact Email / Phone
-                      </label>
-                      <input
-                        type="text"
-                        id="email"
-                        required
-                        value={formState.email}
-                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                        className="bg-transparent border-b border-white/20 focus:border-accent outline-none py-3 text-[14px] text-white font-light transition-colors duration-300"
-                        placeholder="E.g. ashish@example.com"
-                      />
-                    </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="email" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
+                      Contact Email / Phone
+                    </label>
+                    <input
+                      type="text"
+                      id="email"
+                      required
+                      value={formState.email}
+                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                      className="bg-transparent border-b border-white/25 focus:border-accent outline-none py-3 text-[14px] text-white transition-colors duration-200"
+                      placeholder="E.g. ashish@example.com"
+                    />
+                  </div>
 
-                    <div className="flex flex-col gap-2 translate-z-10">
-                      <label htmlFor="service" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
-                        Commission Type
-                      </label>
-                      <select
-                        id="service"
-                        value={formState.service}
-                        onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                        className="bg-text-luxury border-b border-white/20 focus:border-accent outline-none py-3 text-[14px] text-white font-light transition-colors duration-300 cursor-pointer"
-                      >
-                        <option value="Architecture">House Architecture &amp; Vastu</option>
-                        <option value="Construction">Complete Home Construction</option>
-                        <option value="Interior Design">Home Interior Design</option>
-                        <option value="Complete Design & Build">Complete Design &amp; Build</option>
-                      </select>
-                    </div>
-
-                    <div className="flex flex-col gap-2 translate-z-10">
-                      <label htmlFor="message" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
-                        Brief Project Vision
-                      </label>
-                      <textarea
-                        id="message"
-                        rows={4}
-                        required
-                        value={formState.message}
-                        onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                        className="bg-transparent border-b border-white/20 focus:border-accent outline-none py-3 text-[14px] text-white font-light transition-colors duration-300 resize-none"
-                        placeholder="Describe the scale, location, and stylistic preferences of your project."
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="magnetic-button relative overflow-hidden bg-accent hover:bg-accent/95 px-8 py-[18px] text-[11px] font-bold tracking-[0.12em] text-white uppercase text-center mt-6 transition-all duration-300 cursor-pointer card-3d-lift translate-z-30 shadow-3d-dark"
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="service" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
+                      Commission Type
+                    </label>
+                    <select
+                      id="service"
+                      value={formState.service}
+                      onChange={(e) => setFormState({ ...formState, service: e.target.value })}
+                      className="bg-text-luxury border-b border-white/25 focus:border-accent outline-none py-3 text-[14px] text-white transition-colors duration-200 cursor-pointer"
                     >
-                      Submit Inquiry
-                    </button>
-                  </form>
-                ) : (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="flex flex-col items-center justify-center py-20 text-center gap-6 preserve-3d"
+                      <option value="Architecture">House Architecture &amp; Vastu</option>
+                      <option value="Construction">Complete Home Construction</option>
+                      <option value="Interior Design">Home Interior Design</option>
+                      <option value="Complete Design & Build">Complete Design &amp; Build</option>
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="message" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
+                      Brief Project Vision
+                    </label>
+                    <textarea
+                      id="message"
+                      rows={4}
+                      required
+                      value={formState.message}
+                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                      className="bg-transparent border-b border-white/25 focus:border-accent outline-none py-3 text-[14px] text-white transition-colors duration-200 resize-none"
+                      placeholder="Describe the scale, location, and stylistic preferences of your project."
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="bg-accent hover:bg-accent/90 px-8 py-4 text-[11px] font-bold tracking-[0.12em] text-white uppercase text-center mt-4 transition-colors duration-200 cursor-pointer"
                   >
-                    <div className="w-16 h-16 rounded-full border border-accent flex items-center justify-center bg-accent/10 translate-z-20">
-                      <svg className="w-8 h-8 stroke-accent" fill="none" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <h3 className="text-[24px] font-bold text-white font-heading translate-z-30">
-                      Inquiry Received.
-                    </h3>
-                    <p className="text-bg-luxury/70 text-[14px] leading-relaxed max-w-[32ch] translate-z-20">
-                      Our lead architectural consultant will contact you within 24 hours to schedule a concept review session.
-                    </p>
-                  </motion.div>
-                )}
-              </div>
-            </TiltCard3D>
+                    Submit Inquiry
+                  </button>
+                </form>
+              ) : (
+                <div className="flex flex-col items-center justify-center py-20 text-center gap-5">
+                  <div className="w-16 h-16 rounded-full border border-accent flex items-center justify-center bg-accent/10">
+                    <svg className="w-8 h-8 stroke-accent" fill="none" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h3 className="text-[24px] font-bold text-white font-heading">
+                    Inquiry Received.
+                  </h3>
+                  <p className="text-bg-luxury/80 text-[14px] leading-relaxed max-w-[32ch]">
+                    Our lead architectural consultant will contact you within 24 hours to schedule a concept review session.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

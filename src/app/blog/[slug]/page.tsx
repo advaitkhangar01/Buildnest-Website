@@ -3,12 +3,47 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TiltCard3D from "@/components/TiltCard3D";
-import { getBlogPostBySlug, getRelatedPosts, BLOG_POSTS, BlogPost } from "@/data/blogData";
+import AdaptiveImage from "@/components/AdaptiveImage";
+import { getBlogPostBySlug, getRelatedPosts, getPublishedBlogPosts, BlogPost } from "@/data/blogData";
 import { Metadata } from "next";
+import type { ReactNode } from "react";
+
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+
+function renderInlineMarkdown(text: string): ReactNode[] {
+  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  return text.split(tokenRegex).map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isInternal = href.startsWith("/") || href.startsWith("https://www.buildnestnagpur.com") || href.startsWith("https://buildnestnagpur.com");
+      const normalizedHref = href.replace(/^https:\/\/(www\.)?buildnestnagpur\.com/, "") || "/";
+      if (isInternal) {
+        return (
+          <Link key={idx} href={normalizedHref} className="text-accent font-semibold underline underline-offset-4 hover:text-text-luxury transition-colors">
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" className="text-accent font-semibold underline underline-offset-4 hover:text-text-luxury transition-colors">
+          {label}
+        </a>
+      );
+    }
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={idx} className="font-bold text-text-luxury">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return <em key={idx}>{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
 
 export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
+  return getPublishedBlogPosts().map((post) => ({
     slug: post.slug,
   }));
 }
@@ -168,16 +203,16 @@ export default async function BlogDetailPage({
         {/* Featured Hero Image */}
         <section className="relative -mt-8 sm:-mt-12 z-20">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border-luxury shadow-3d-lg specular-border bg-black">
-              <Image
+            <div className="w-full overflow-hidden rounded-2xl border border-border-luxury shadow-3d-lg specular-border bg-black flex justify-center">
+              <AdaptiveImage
                 src={post.heroImage}
                 alt={post.title}
-                fill
-                className="object-cover"
                 priority
+                mode="contain-bounded"
                 sizes="(max-width: 1200px) 100vw, 1200px"
+                className="w-full max-h-[70vh]"
+                imgClassName="max-h-[70vh]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
             </div>
           </div>
         </section>
@@ -190,10 +225,10 @@ export default async function BlogDetailPage({
               {/* Main Article Content */}
               <div className="lg:col-span-8 space-y-8 text-text-luxury">
                 {post.content.map((block, idx) => {
-                  if (block.type === "paragraph") {
+                  if (block.type === "paragraph" && block.text) {
                     return (
                       <p key={idx} className="text-base sm:text-lg text-text-luxury/90 leading-[1.85] font-light">
-                        {block.text}
+                        {renderInlineMarkdown(block.text)}
                       </p>
                     );
                   }
@@ -233,23 +268,53 @@ export default async function BlogDetailPage({
                         {block.items.map((item, i) => (
                           <li key={i} className="flex items-start gap-3 text-base text-text-luxury/90">
                             <span className="w-2 h-2 rounded-full bg-accent mt-2 shrink-0" />
-                            <span>{item}</span>
+                            <span>{renderInlineMarkdown(item)}</span>
                           </li>
                         ))}
                       </ul>
                     );
                   }
 
+                  if (block.type === "table" && block.headers && block.rows) {
+                    return (
+                      <div key={idx} className="my-8 overflow-x-auto rounded-xl border border-border-luxury bg-white shadow-3d-sm">
+                        <table className="w-full text-left border-collapse text-sm">
+                          <thead className="bg-text-luxury text-bg-luxury">
+                            <tr>
+                              {block.headers.map((header, hIdx) => (
+                                <th key={hIdx} className="px-4 py-3 font-bold uppercase tracking-wider text-xs border-b border-white/10">
+                                  {renderInlineMarkdown(header)}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-border-luxury/60">
+                            {block.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className="hover:bg-bg-luxury/60 transition-colors">
+                                {row.map((cell, cIdx) => (
+                                  <td key={cIdx} className="px-4 py-3 text-text-luxury/90 align-top">
+                                    {renderInlineMarkdown(cell)}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  }
+
                   if (block.type === "image" && block.imageSrc) {
                     return (
                       <div key={idx} className="my-8 space-y-2">
-                        <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-border-luxury shadow-md">
-                          <Image
+                        <div className="w-full rounded-xl overflow-hidden border border-border-luxury shadow-md bg-bg-luxury">
+                          <AdaptiveImage
                             src={block.imageSrc}
                             alt={block.caption || "Article visual"}
-                            fill
+                            mode="contain-bounded"
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 720px"
-                            className="object-cover"
+                            className="w-full max-h-[65vh]"
+                            imgClassName="max-h-[65vh]"
                           />
                         </div>
                         {block.caption && (
@@ -354,15 +419,13 @@ export default async function BlogDetailPage({
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {relatedPosts.map((relPost: BlogPost) => (
-                  <TiltCard3D key={relPost.id} maxTilt={6} className="h-full">
-                    <article className="group flex flex-col bg-bg-luxury border border-border-luxury rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full">
-                      <Link href={`/blog/${relPost.slug}`} className="relative aspect-[16/10] block overflow-hidden">
-                        <Image
+                  <article key={relPost.id} className="group flex flex-col bg-bg-luxury border border-border-luxury rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow h-full">
+                      <Link href={`/blog/${relPost.slug}`} className="relative block overflow-hidden bg-bg-luxury">
+                        <AdaptiveImage
                           src={relPost.heroImage}
                           alt={relPost.title}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
                           sizes="(max-width: 768px) 100vw, 33vw"
+                          imgClassName="transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
                       <div className="p-5 flex flex-col flex-grow justify-between space-y-3">
@@ -382,7 +445,6 @@ export default async function BlogDetailPage({
                         </div>
                       </div>
                     </article>
-                  </TiltCard3D>
                 ))}
               </div>
             </div>

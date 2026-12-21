@@ -1,20 +1,8 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { useRef } from "react";
-import TiltCard3D from "@/components/TiltCard3D";
-import { useParallax } from "@/lib/animations/useParallax";
+import ArchitecturalDrawingBg from "@/components/ArchitecturalDrawingBg";
+import HeroConstructionLottie from "@/components/HeroConstructionLottie";
 
 export default function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
-  const cadLinesRef = useRef<HTMLDivElement>(null);
-
-  useParallax({ triggerRef: containerRef, targetRef: bgRef, yFrom: 0, yTo: 80, start: "top top", end: "bottom top" });
-  useParallax({ triggerRef: containerRef, targetRef: cadLinesRef, yFrom: 0, yTo: 140, start: "top top", end: "bottom top" });
-
   const line1 = "BUILD YOUR";
   const line2 = "DREAM HOME";
   const line3 = "ON TIME.";
@@ -22,117 +10,32 @@ export default function Hero() {
   return (
     <section
       id="home"
-      ref={containerRef}
-      className="relative min-h-[100dvh] w-full overflow-hidden bg-black flex flex-col justify-between pt-36 sm:pt-40 lg:pt-36 pb-12 sm:pb-16 perspective-1500 preserve-3d"
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#F4F2ED] text-[#111111] flex flex-col justify-between pt-28 sm:pt-32 lg:pt-32 pb-8 sm:pb-12"
     >
-      <motion.div
-        ref={bgRef}
-        initial={{ scale: 1.15, opacity: 0 }}
-        animate={{ scale: 1.03, opacity: 0.55 }}
-        transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-0 w-full h-[120%] -top-[10%] origin-center pointer-events-none [will-change:transform,opacity]"
-      >
-        <Image
-          src="/images/hero_bg.webp"
-          alt="Luxury Architectural Residence"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent" />
-        <div className="absolute inset-0 bg-radial-gradient(circle at 70% 30%, transparent 20%, rgba(0,0,0,0.85) 90%)" />
-      </motion.div>
+      <ArchitecturalDrawingBg />
 
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-2">
-        <div
-          style={{ background: "radial-gradient(circle at center, rgba(166, 107, 61, 0.18) 0%, rgba(166, 107, 61, 0) 70%)" }}
-          className="absolute -top-32 right-10 w-[650px] h-[650px] rounded-full animate-orb-float [transform:translateZ(0)]"
-        />
-        <div
-          style={{
-            animationDelay: "2s",
-            animationDuration: "12s",
-            background: "radial-gradient(circle at center, rgba(15, 92, 105, 0.22) 0%, rgba(15, 92, 105, 0) 70%)"
-          }}
-          className="absolute -bottom-32 left-10 w-[650px] h-[650px] rounded-full animate-orb-float [transform:translateZ(0)]"
-        />
-      </div>
-
-      <div
-        ref={cadLinesRef}
-        className="absolute inset-0 z-5 pointer-events-none select-none opacity-30 preserve-3d [will-change:transform]"
-      >
-        <div className="absolute top-[38%] left-0 w-full h-[0.5px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-        <div className="absolute top-0 left-[20%] w-[0.5px] h-full bg-gradient-to-b from-transparent via-white/15 to-transparent" />
-        <div className="hidden md:block absolute top-0 left-[68%] w-[0.5px] h-full bg-gradient-to-b from-transparent via-white/10 to-transparent" />
-        
-        <div className="hidden lg:flex absolute top-[42%] left-[76%] -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full border border-dashed border-white/15 items-center justify-center [transform:rotateX(35deg)_rotateY(-20deg)]">
-          <div className="w-[280px] h-[280px] rounded-full border border-white/10" />
-          <div className="w-[140px] h-[140px] rounded-full border border-accent/30" />
-        </div>
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-10 lg:px-16 my-6 lg:my-auto preserve-3d">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center preserve-3d">
-          
-          <div className="lg:col-span-7 text-left preserve-3d">
-            <h1 className="hero-heading text-[clamp(32px,8.2vw,115px)] leading-[0.96] sm:leading-[0.92] text-bg-luxury font-bold tracking-[-0.03em] sm:tracking-[-0.04em] uppercase mb-6 sm:mb-12 lg:translate-z-30">
-              <span className="block overflow-hidden relative py-0.5 px-1.5">
-                <motion.span
-                  initial={{ y: "100%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="block"
-                >
-                  {line1}
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden relative py-0.5 px-1.5">
-                <motion.span
-                  initial={{ y: "100%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.2, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="block text-accent drop-shadow-[0_10px_25px_rgba(166,107,61,0.4)]"
-                >
-                  {line2}
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden relative py-0.5 px-1.5">
-                <motion.span
-                  initial={{ y: "100%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="block"
-                >
-                  {line3}
-                </motion.span>
-              </span>
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-10 lg:px-16 my-6 lg:my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-14 items-center">
+          {/* Left Side: Editorial Headline, Description, CTAs */}
+          <div className="text-left">
+            <h1 className="hero-heading text-[clamp(36px,8.2vw,108px)] leading-[0.95] sm:leading-[0.91] text-[#111111] font-bold tracking-[-0.03em] sm:tracking-[-0.04em] uppercase mb-6 sm:mb-8">
+              <span className="block py-0.5">{line1}</span>
+              <span className="block py-0.5 text-[#B77A43]">{line2}</span>
+              <span className="block py-0.5">{line3}</span>
             </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-white/80 text-[14px] sm:text-[19px] font-normal leading-[1.65] sm:leading-[1.7] tracking-[0.01em] sm:tracking-[0.02em] mb-8 sm:mb-16 max-w-[560px] lg:translate-z-20"
-            >
-              Nagpur’s trusted residential architect & home builder. We design and build custom bungalows and family houses on a 100% fixed budget, written possession timeline, and zero contractor drama.
-            </motion.p>
+            <p className="text-[#444444] text-[15px] sm:text-[18px] font-normal leading-[1.65] sm:leading-[1.7] tracking-[0.01em] mb-8 sm:mb-10 max-w-[560px]">
+              Nagpur’s trusted residential architect &amp; home builder. We design and build custom bungalows and family houses on a 100% fixed budget, written possession timeline, and zero contractor drama.
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 lg:translate-z-40 mb-10 sm:mb-20"
-            >
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-10 sm:mb-14">
               <Link
                 href="#contact"
-                className="magnetic-button group relative overflow-hidden bg-accent hover:bg-accent/90 px-6 sm:px-7 py-3.5 sm:py-[18px] text-[11px] font-bold tracking-[0.14em] text-bg-luxury uppercase text-center transition-all duration-300 shadow-3d-dark card-3d-lift flex items-center justify-center gap-3 rounded-none active:scale-98"
+                className="group bg-[#111111] hover:bg-[#B77A43] px-6 sm:px-7 py-4 sm:py-[18px] text-[11px] font-bold tracking-[0.14em] text-white uppercase text-center transition-colors duration-200 flex items-center justify-center gap-3"
               >
                 <span>Get Fixed Home Estimate</span>
                 <svg
-                  className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -140,121 +43,55 @@ export default function Hero() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
-              
+
               <a
                 href="https://wa.me/919424708016?text=Hi%20Architect%20Rohan%20Shahoo,%20I%20want%20to%20discuss%20building%20my%20home%20in%20Nagpur."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="magnetic-button group relative overflow-hidden specular-border-dark bg-white/5 backdrop-blur-md hover:bg-white/15 px-6 sm:px-7 py-3.5 sm:py-[18px] text-[11px] font-bold tracking-[0.14em] text-white uppercase text-center transition-all duration-300 card-3d-lift flex items-center justify-center gap-3 rounded-none active:scale-98"
+                className="border border-[#111111] bg-[#F4F2ED]/80 hover:bg-[#111111] hover:text-white px-6 sm:px-7 py-4 sm:py-[18px] text-[11px] font-bold tracking-[0.14em] text-[#111111] uppercase text-center transition-colors duration-200 flex items-center justify-center gap-3"
               >
                 <span>Chat on WhatsApp</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-150 transition-transform duration-300" />
+                <span className="w-2 h-2 rounded-full bg-emerald-600" />
               </a>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.1 }}
-              className="grid grid-cols-3 gap-2 min-[390px]:gap-4 pt-5 sm:pt-10 border-t border-white/10 max-w-[560px]"
-            >
+            <div className="grid grid-cols-3 gap-2 min-[390px]:gap-4 pt-5 sm:pt-7 border-t border-[#B9B7B0]/70 max-w-[560px]">
               <div>
-                <div className="text-lg min-[390px]:text-xl sm:text-3xl font-bold font-heading text-white tracking-tight">150+</div>
-                <div className="text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] font-mono uppercase text-white/60 tracking-wider mt-0.5 leading-snug">Homes Built</div>
+                <div className="text-lg min-[390px]:text-xl sm:text-3xl font-bold font-heading text-[#111111] tracking-tight">150+</div>
+                <div className="text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] font-mono uppercase text-[#444444] tracking-wider mt-0.5 leading-snug">Homes Built</div>
               </div>
               <div>
-                <div className="text-lg min-[390px]:text-xl sm:text-3xl font-bold font-heading text-accent tracking-tight">100%</div>
-                <div className="text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] font-mono uppercase text-white/60 tracking-wider mt-0.5 leading-snug">Fixed Budget</div>
+                <div className="text-lg min-[390px]:text-xl sm:text-3xl font-bold font-heading text-[#B77A43] tracking-tight">100%</div>
+                <div className="text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] font-mono uppercase text-[#444444] tracking-wider mt-0.5 leading-snug">Fixed Budget</div>
               </div>
               <div>
-                <div className="text-lg min-[390px]:text-xl sm:text-3xl font-bold font-heading text-white tracking-tight">15+ Yrs</div>
-                <div className="text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] font-mono uppercase text-white/60 tracking-wider mt-0.5 leading-snug">Residential Craft</div>
+                <div className="text-lg min-[390px]:text-xl sm:text-3xl font-bold font-heading text-[#111111] tracking-tight">15+ Yrs</div>
+                <div className="text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] font-mono uppercase text-[#444444] tracking-wider mt-0.5 leading-snug">Residential Craft</div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
-          <div className="lg:col-span-5 relative flex flex-col items-center lg:items-end justify-center preserve-3d mt-2 lg:mt-0">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, x: 40 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-[380px] mb-10 preserve-3d"
-            >
-              <TiltCard3D maxTilt={10} perspective={1200} glare={true}>
-                <div className="relative p-4 rounded-xl bg-black/60 backdrop-blur-xl border border-white/15 shadow-2xl overflow-hidden group">
-                  <div className="relative h-44 w-full rounded-lg overflow-hidden mb-3">
-                    <Image
-                      src="/images/tiles/p3.webp"
-                      alt="Featured Landmark - Ramdaspeth Luxury Residence"
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                    <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded text-[9px] font-mono text-accent uppercase tracking-wider border border-accent/40">
-                      ★ Featured Landmark
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="text-sm font-bold text-white uppercase tracking-wider font-heading">Ramdaspeth Luxury Residence</h4>
-                      <p className="text-[11px] text-white/60 font-mono">Ramdaspeth, Nagpur • 7,800 Sq.Ft</p>
-                    </div>
-                    <Link
-                      href="/projects/ramdaspeth"
-                      className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-accent text-white flex items-center justify-center transition-colors duration-300"
-                      aria-label="View Ramdaspeth Luxury Residence Project"
-                    >
-                      ↗
-                    </Link>
-                  </div>
-                </div>
-              </TiltCard3D>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, x: -30 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 1.2, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-[340px] lg:-mr-6 preserve-3d"
-            >
-              <TiltCard3D maxTilt={12} perspective={1000} glare={true}>
-                <div className="p-4 rounded-xl bg-white/10 backdrop-blur-2xl border border-white/20 shadow-2xl flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-accent/20 border border-accent/40 flex items-center justify-center shrink-0">
-                    <span className="text-accent text-xl font-bold">5.0</span>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1 text-amber-400 text-xs mb-0.5">
-                      ★★★★★
-                    </div>
-                    <p className="text-xs font-semibold text-white tracking-wide">Ranked #1 Luxury Agency</p>
-                    <p className="text-[10px] text-white/60 font-mono uppercase tracking-wider">Residential Architectural Excellence</p>
-                  </div>
-                </div>
-              </TiltCard3D>
-            </motion.div>
+          {/* Right Side: Isometric Construction Lottie Animation */}
+          <div className="relative flex items-center justify-center lg:justify-end mt-2 lg:mt-0">
+            <HeroConstructionLottie />
           </div>
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        className="relative z-10 w-full border-t border-white/10 bg-black/30 backdrop-blur-md py-4 px-5 sm:px-10 lg:px-16"
-      >
+      {/* Bottom Architectural Accreditation Strip */}
+      <div className="relative z-10 w-full border-t border-[#B9B7B0]/60 bg-[#F4F2ED]/85 py-3.5 px-5 sm:px-10 lg:px-16">
         <div className="mx-auto max-w-[1440px] flex items-center justify-center">
-          <div className="flex items-center flex-wrap justify-center gap-x-6 gap-y-2 text-[10px] font-mono text-white/40 uppercase tracking-widest text-center">
+          <div className="flex items-center flex-wrap justify-center gap-x-6 gap-y-2 text-[10px] font-mono text-[#444444] uppercase tracking-widest text-center">
             <span>RIBA MEMBER</span>
-            <span className="text-accent/40">•</span>
+            <span className="text-[#B77A43]">•</span>
             <span>LEED GOLD CERTIFIED</span>
-            <span className="text-accent/40">•</span>
+            <span className="text-[#B77A43]">•</span>
             <span>ARCHITECTURAL DIGEST TOP 100</span>
-            <span className="text-accent/40">•</span>
+            <span className="text-[#B77A43]">•</span>
             <span>IIA ACCREDITED</span>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

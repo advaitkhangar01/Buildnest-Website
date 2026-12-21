@@ -32,7 +32,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     tagline: "Strong civil structure built for generations.",
     description:
       "Civil construction using tested ISI Mark steel (Kamdhenu / Fortune), UltraTech & Ambuja 53 cement, and 50+ quality audits to guarantee zero dampage, seepage, or cracks.",
-    image: "/images/tiles/p3.webp",
+    image: "/images/services/construction.webp",
     highlights: [
       "Certified ISI Mark Steel & UltraTech / Ambuja Cement",
       "14-day slab & 2-3 day bathroom water retention checks (Zero Dampage & Seepage)",
@@ -48,7 +48,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     tagline: "Hafele & Hettich fittings, modular woodwork & marble.",
     description:
       "Complete home interior design featuring durable hardware from Hafele, Hettich, and Godrej, termite-proof modular kitchens, Italian marble flooring, and elegant lighting.",
-    image: "/images/tiles/p4.webp",
+    image: "/images/services/interior.webp",
     highlights: [
       "Premium hardware from Hafele, Hettich & Godrej",
       "Termite-proof & water-resistant woodwork",
@@ -96,7 +96,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     tagline: "Weekly phone updates & live CCTV site access.",
     description:
       "Dedicated architect oversight, multi-point material testing, and weekly video digests sent straight to your phone so you don't have to visit daily.",
-    image: "/images/tiles/p5.webp",
+    image: "/images/services/project_management.webp",
     highlights: [
       "Weekly WhatsApp photo & video digests",
       "Live 24/7 site CCTV stream access",

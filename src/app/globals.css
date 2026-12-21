@@ -12,30 +12,6 @@
   --font-heading: var(--font-proxima-nova);
   --font-heading-excn: var(--font-proxima-nova-excn);
   --font-body: var(--font-avenir);
-
-  --animate-pulse-slow: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-orb-float: orb-float 10s ease-in-out infinite;
-  --animate-line-shimmer: line-shimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-
-  @keyframes orb-float {
-    0%, 100% {
-      transform: scale(1) translateZ(0);
-      opacity: 0.25;
-    }
-    50% {
-      transform: scale(1.2) translateZ(0);
-      opacity: 0.4;
-    }
-  }
-
-  @keyframes line-shimmer {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(200%);
-    }
-  }
 }
 
 @layer base {
@@ -52,6 +28,13 @@
   html {
     max-width: 100vw;
     overflow-x: hidden;
+    scroll-padding-top: 96px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -74,69 +57,21 @@
   }
 }
 
-/* Lenis Smooth Scroll Engine Styles */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
 /* Custom Design System Utilities */
 
-/* 1. Blueprint Grid Lines (1% opacity) */
+/* 1. Subtle Blueprint Grid Lines */
 .blueprint-grid {
-  background-image: 
-    linear-gradient(to right, rgba(15, 92, 105, 0.012) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 92, 105, 0.012) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(15, 92, 105, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 92, 105, 0.015) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: center top;
 }
 
-/* 2. Noise Overlay (Off for GPU performance) */
-.noise-overlay::after {
-  display: none;
-}
-
-/* 3. Frosted Glass (Optimized GPU Blur) */
-.frosted-glass {
-  background-color: rgba(252, 251, 249, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(232, 230, 227, 0.6);
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .frosted-glass {
-    background-color: #FCFBF9;
-  }
-}
-
-/* Reduced Motion, Low Spec & Mobile Performance Safeguards */
+/* 2. Content-Visibility for Below-the-Fold Sections */
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: 1px 800px;
-}
-
-@media (max-width: 1023px) {
-  .animate-orb-float,
-  .animate-pulse-slow {
-    animation: none !important;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -145,10 +80,6 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .animate-orb-float,
-  .animate-pulse-slow {
-    animation: none !important;
   }
 }
 
@@ -167,13 +98,7 @@ html.lenis body {
   background: var(--color-muted-luxury);
 }
 
-/* 5. Custom cursor styling or magnetic indicators */
-.magnetic-button {
-  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
-}
-
-/* 6. Typography Helpers */
+/* 5. Typography Helpers */
 .hero-heading {
   font-family: var(--font-heading-excn);
   font-weight: 700;
@@ -188,68 +113,24 @@ html.lenis body {
   letter-spacing: -0.02em;
 }
 
-/* 7. 3D Perspective & Elevation System */
-.perspective-500 {
-  perspective: 500px;
-}
-.perspective-1000 {
-  perspective: 1000px;
-}
-.perspective-1500 {
-  perspective: 1500px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.translate-z-10 {
-  transform: translateZ(10px);
-}
-.translate-z-20 {
-  transform: translateZ(20px);
-}
-.translate-z-30 {
-  transform: translateZ(30px);
-}
-.translate-z-40 {
-  transform: translateZ(40px);
-}
-.translate-z-50 {
-  transform: translateZ(50px);
-}
-
-/* 3D Elevated Shadow System */
+/* 6. Lightweight Elevation System */
 .shadow-3d-sm {
-  box-shadow: 0 10px 25px -5px rgba(15, 92, 105, 0.07), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px -2px rgba(15, 92, 105, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 .shadow-3d-md {
-  box-shadow: 0 20px 45px -10px rgba(15, 92, 105, 0.1), 0 8px 20px -4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 24px -6px rgba(15, 92, 105, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 .shadow-3d-lg {
-  box-shadow: 0 35px 70px -15px rgba(15, 92, 105, 0.14), 0 16px 30px -6px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 12px 32px -8px rgba(15, 92, 105, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 .shadow-3d-dark {
-  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(166, 107, 61, 0.18);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
 }
 
-/* Specular Light & Metallic Refraction Highlights */
 .specular-border {
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border-luxury);
 }
 
 .specular-border-dark {
   border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
-/* Elevated Hover Transformation */
-.card-3d-lift {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-.card-3d-lift:hover {
-  transform: translateY(-8px) translateZ(15px);
 }

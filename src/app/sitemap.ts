@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { PROJECTS_DATA } from "@/data/projectsData";
-import { BLOG_POSTS } from "@/data/blogData";
+import { getPublishedBlogPosts } from "@/data/blogData";
+
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://buildnestnagpur.com";
@@ -35,10 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Dynamic blogs routes
-  const blogUrls = BLOG_POSTS.map((post) => ({
+  // Dynamic blogs routes (only currently published posts)
+  const blogUrls = getPublishedBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(post.publishDateISO),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

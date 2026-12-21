@@ -1,0 +1,538 @@
+{
+  "/images/about_detail.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/about_detail.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/architecture.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/architecture.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/construction.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/construction.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/hero_bg.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/interior.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/interior.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/liaisoning.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/liaisoning.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/project_1.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/project_2.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/project_3.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/project_4.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/project_management.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/project_management.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/renovation.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/renovation.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/turnkey.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/blog/turnkey.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/hero_bg.webp": {
+    "width": 2560,
+    "height": 1810
+  },
+  "/images/logo.png": {
+    "width": 788,
+    "height": 702
+  },
+  "/images/project_1.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/project_2.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/project_3.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/project_4.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/projects/abhyankar-nagar/bedroom1.webp": {
+    "width": 1536,
+    "height": 830
+  },
+  "/images/projects/abhyankar-nagar/bedroom2.webp": {
+    "width": 1536,
+    "height": 830
+  },
+  "/images/projects/abhyankar-nagar/closet.webp": {
+    "width": 1536,
+    "height": 1167
+  },
+  "/images/projects/abhyankar-nagar/dining1.webp": {
+    "width": 1600,
+    "height": 1165
+  },
+  "/images/projects/abhyankar-nagar/drawing_room1.webp": {
+    "width": 1600,
+    "height": 1165
+  },
+  "/images/projects/abhyankar-nagar/drawing_room2.webp": {
+    "width": 1600,
+    "height": 1165
+  },
+  "/images/projects/abhyankar-nagar/mandir_area.webp": {
+    "width": 1500,
+    "height": 1154
+  },
+  "/images/projects/abhyankar-nagar/property_image.webp": {
+    "width": 1600,
+    "height": 1066
+  },
+  "/images/projects/chatrapati-nagar/p7.webp": {
+    "width": 1500,
+    "height": 1125
+  },
+  "/images/projects/chatrapati-nagar/p7a.webp": {
+    "width": 1280,
+    "height": 853
+  },
+  "/images/projects/chatrapati-nagar/p7b.webp": {
+    "width": 1280,
+    "height": 853
+  },
+  "/images/projects/chatrapati-nagar/p7c.webp": {
+    "width": 1280,
+    "height": 853
+  },
+  "/images/projects/chatrapati-nagar/p7d.webp": {
+    "width": 1280,
+    "height": 853
+  },
+  "/images/projects/chatrapati-nagar/p7e.webp": {
+    "width": 1280,
+    "height": 853
+  },
+  "/images/projects/dharampeth/bar_counter.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/bedroom1.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/bedroom2.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/bedroom3.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/bedroom4.webp": {
+    "width": 1920,
+    "height": 1174
+  },
+  "/images/projects/dharampeth/drawing_room1.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/drawing_room2.webp": {
+    "width": 1920,
+    "height": 979
+  },
+  "/images/projects/dharampeth/drawing_room3.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/mandir_area1.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/mandir_area2.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/dharampeth/property_image.webp": {
+    "width": 1500,
+    "height": 1500
+  },
+  "/images/projects/laxmi-nagar/p14.webp": {
+    "width": 1920,
+    "height": 1391
+  },
+  "/images/projects/laxmi-nagar/p14a.webp": {
+    "width": 1920,
+    "height": 1434
+  },
+  "/images/projects/laxmi-nagar/p14b.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/laxmi-nagar/p14c.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/projects/laxmi-nagar/p14d.webp": {
+    "width": 1920,
+    "height": 1298
+  },
+  "/images/projects/manish-nagar/bedroom1.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/projects/manish-nagar/bedroom2.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/projects/manish-nagar/bedroom3.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/projects/manish-nagar/drawing_room1.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/projects/manish-nagar/drawing_room2.webp": {
+    "width": 1284,
+    "height": 1593
+  },
+  "/images/projects/manish-nagar/drawing_room3.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/projects/manish-nagar/property_image.webp": {
+    "width": 1280,
+    "height": 1163
+  },
+  "/images/projects/office-site/img_3630.webp": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/projects/office-site/img_3631.webp": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/projects/office-site/img_3636.webp": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/projects/office-site/img_3637.webp": {
+    "width": 1440,
+    "height": 1920
+  },
+  "/images/projects/office-site/img_3638.webp": {
+    "width": 1440,
+    "height": 1920
+  },
+  "/images/projects/property-1/img_3882.webp": {
+    "width": 1080,
+    "height": 1920
+  },
+  "/images/projects/property-1/img_3887.webp": {
+    "width": 1080,
+    "height": 1920
+  },
+  "/images/projects/property-1/img_3889.webp": {
+    "width": 1080,
+    "height": 1920
+  },
+  "/images/projects/property-1/img_3893.webp": {
+    "width": 1080,
+    "height": 1920
+  },
+  "/images/projects/ramdaspeth/dining1.webp": {
+    "width": 800,
+    "height": 1000
+  },
+  "/images/projects/ramdaspeth/dining2.webp": {
+    "width": 1000,
+    "height": 1000
+  },
+  "/images/projects/ramdaspeth/drawing_room1.webp": {
+    "width": 900,
+    "height": 675
+  },
+  "/images/projects/ramdaspeth/drawing_room2.webp": {
+    "width": 900,
+    "height": 675
+  },
+  "/images/projects/ramdaspeth/drawing_room3.webp": {
+    "width": 1000,
+    "height": 750
+  },
+  "/images/projects/ramdaspeth/drawing_room4.webp": {
+    "width": 1000,
+    "height": 750
+  },
+  "/images/projects/ramdaspeth/drawing_room5.webp": {
+    "width": 1000,
+    "height": 750
+  },
+  "/images/projects/ramdaspeth/kitchen1.webp": {
+    "width": 1000,
+    "height": 1000
+  },
+  "/images/projects/ramdaspeth/kitchen2.webp": {
+    "width": 1000,
+    "height": 1000
+  },
+  "/images/projects/ramdaspeth/property_image.webp": {
+    "width": 877,
+    "height": 620
+  },
+  "/images/services/architecture.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/architecture.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/construction.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/construction.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/interior.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/interior.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/liaisoning.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/liaisoning.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/project_management.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/project_management.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/renovation.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/renovation.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/turnkey.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/services/turnkey.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/images/tiles/p1.webp": {
+    "width": 1439,
+    "height": 1600
+  },
+  "/images/tiles/p2.webp": {
+    "width": 1920,
+    "height": 1357
+  },
+  "/images/tiles/p3.webp": {
+    "width": 1500,
+    "height": 1125
+  },
+  "/images/tiles/p4.webp": {
+    "width": 1439,
+    "height": 1600
+  },
+  "/images/tiles/p5.webp": {
+    "width": 1206,
+    "height": 1317
+  },
+  "/images/tiles/p6.webp": {
+    "width": 1209,
+    "height": 907
+  },
+  "/images/tiles/p9.webp": {
+    "width": 1439,
+    "height": 1600
+  },
+  "/images/blog/cat-a-architecture-planning.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-a2-spatial-design.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-b-construction-engineering.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-b2-materials-methods.webp": {
+    "width": 1248,
+    "height": 832
+  },
+  "/images/blog/cat-c-interior-design.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-c2-interior-specs.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-d-approvals-property.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-d2-building-services.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-e-renovation-facade.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/cat-e2-sustainability-value.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-01-duplex-exterior.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-02-vastu-foyer.webp": {
+    "width": 1248,
+    "height": 832
+  },
+  "/images/blog/mix-03-staircase-daylight.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-04-bim-studio.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-05-foundation-rebar.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-06-slab-curing.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-07-aac-masonry.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-08-terrace-waterproofing.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-09-master-bedroom.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-10-luxury-bathroom.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-11-walkin-wardrobe.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-12-ceiling-lighting.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/blog/mix-13-plot-survey.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/projects/ashirwad-nagar/elevation.webp": {
+    "width": 1185,
+    "height": 1294
+  },
+  "/images/projects/jaitala/elevation.webp": {
+    "width": 1151,
+    "height": 1280
+  },
+  "/images/projects/govt-press-society-dhaba/elevation.webp": {
+    "width": 1080,
+    "height": 904
+  },
+  "/images/projects/new-amar-nagar/elevation.webp": {
+    "width": 1151,
+    "height": 1280
+  },
+  "/images/projects/koradi/elevation.webp": {
+    "width": 1439,
+    "height": 1600
+  },
+  "/images/projects/manewada-square/elevation.webp": {
+    "width": 1500,
+    "height": 1061
+  },
+  "/images/projects/uday-nagar/elevation.webp": {
+    "width": 1439,
+    "height": 1600
+  }
+}

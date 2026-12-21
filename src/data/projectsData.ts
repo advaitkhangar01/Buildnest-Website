@@ -347,66 +347,6 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
     },
   },
 
-  "corporate-innovation-hq": {
-    id: "proj-6",
-    slug: "corporate-innovation-hq",
-    title: "MIHAN Modern Estate & Agency",
-    subtitle: "An 8,500 sq ft private family residence and architecture agency built with structural steel framing, solar power, and low energy costs.",
-    category: "Executive Residence",
-    categoryTag: "residential",
-    location: "Wardha Road / MIHAN, Nagpur",
-    year: "2024",
-    area: "8,500 sq ft",
-    client: "Deshmukh Family",
-    duration: "14 Months",
-    services: [
-      "Residential Architecture",
-      "Complete House Construction",
-      "Home Interior Design",
-      "NMC, NIT & MRDA Sanctions",
-    ],
-    heroImage: "/images/projects/office-site/img_3630.webp",
-    galleryImages: [
-      "/images/projects/office-site/img_3630.webp",
-      "/images/projects/office-site/img_3631.webp",
-      "/images/projects/office-site/img_3636.webp",
-      "/images/projects/office-site/img_3637.webp",
-      "/images/projects/office-site/img_3638.webp",
-    ],
-    aspectRatio: "aspect-[16/11]",
-    overview:
-      "A custom-built 8,500 sq ft contemporary family residence and private workspace built in the expanding green corridor of Nagpur. Features open double-height family halls, landscaped courtyards, high-speed power backup, and rooftop solar grids.",
-    challenge:
-      "Constructing large open living halls without center pillars while keeping internal room temperatures comfortable during Nagpur summers.",
-    solution:
-      "Integrated composite steel beam grids with high-thermal-mass AAC block masonry and high-performance cross-ventilation shafts.",
-    keyFeatures: [
-      "Modular glass facade with exterior sun louvers",
-      "Open living halls with acoustic noise-canceling wood panels",
-      "15kW rooftop solar power generation grid",
-      "Central family lounge & private home library",
-      "Biometric door security & 24/7 CCTV camera coverage",
-    ],
-    specs: [
-      { label: "Building Class", value: "Luxury Residential Estate" },
-      { label: "Structure", value: "Kamdhenu / Fortune Steel Frame & Heavy Duty RCC" },
-      { label: "Acoustics", value: "Acoustic Noise-Reduction Ceiling" },
-      { label: "Green Rating", value: "Energy-Saving Home Design" },
-      { label: "Power Grid", value: "15kW Rooftop Solar System" },
-    ],
-    architecturalHighlights: [
-      "Double-height entry foyer for natural daylight.",
-      "Exterior bronze aluminum fins creating an eye-catching home elevation.",
-      "Rooftop pergola terrace with shaded seating.",
-    ],
-    testimonial: {
-      quote:
-        "Buildnest completed our family estate ahead of schedule. Their engineering team handled everything from foundation to finishes seamlessly.",
-      author: "Aditya Deshmukh",
-      role: "Homeowner, Nagpur",
-    },
-  },
-
   "chatrapati-nagar": {
     id: "proj-chatrapati",
     slug: "chatrapati-nagar",
@@ -521,6 +461,349 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
       author: "Anand Gokhale",
       role: "Businessman, Laxmi Nagar",
     },
+  },
+
+  "ashirwad-nagar": {
+    id: "proj-ashirwad-nagar",
+    slug: "ashirwad-nagar",
+    title: "Ashirwad Nagar Modern G+2 Residence",
+    subtitle: "A sleek contemporary G+2 elevation featuring curved charcoal slab bands, recessed LED cove lighting, and double-height glazing.",
+    category: "Contemporary Residence",
+    categoryTag: "residential",
+    location: "Ashirwad Nagar, Nagpur",
+    year: "2025",
+    area: "4,200 sq ft",
+    client: "Deshmukh Family",
+    duration: "11 Months",
+    services: [
+      "3D Elevation Design",
+      "Architectural Planning",
+      "Turnkey Civil Construction",
+      "Exterior Lighting Design",
+    ],
+    heroImage: "/images/projects/ashirwad-nagar/elevation.webp",
+    galleryImages: [
+      "/images/projects/ashirwad-nagar/elevation.webp",
+    ],
+    overview:
+      "Designed for an urban residential plot in Ashirwad Nagar, Nagpur, this G+2 residence pairs fluid curved slab profiles with crisp white and charcoal-grey finishes. Warm recessed linear LED coves trace the cantilevered balconies and terrace pergola, creating an unmistakable evening street presence.",
+    challenge:
+      "Maximizing covered parking, natural daylight, and generous balcony sit-outs on a compact urban frontage without feeling boxy.",
+    solution:
+      "Integrated a stone-clad ground-floor parking arch with an exterior staircase, stacked glass-railing balconies, and double-height corner glazing.",
+    keyFeatures: [
+      "Curved cantilevered RCC slab edges with recessed warm LED strip coves",
+      "Double-height vertical glazing bringing daylight into living and stair zones",
+      "Toughened glass balcony balustrades with stainless steel handrails",
+      "Stone-textured ground parking portal and illuminated planter boundary wall",
+      "Covered terrace lounge with wooden soffit ceiling and ambient spotlights",
+    ],
+    specs: [
+      { label: "Elevation Style", value: "Contemporary Curved Modernism" },
+      { label: "Structure", value: "G+2 RCC Frame with Seismic Zone III Compliance" },
+      { label: "Balustrades", value: "12mm Toughened Clear Glass & SS 304 Fittings" },
+      { label: "Exterior Finish", value: "Weather-Shield Elastomeric Paint & Stone Cladding" },
+      { label: "Lighting", value: "IP65 Concealed Linear LED Cove & Spot Fixtures" },
+    ],
+    architecturalHighlights: [
+      "Continuous perimeter LED cove lines accentuating the chamfered slab geometry.",
+      "Sculpted compound wall with recessed stone planter niche and backlit foliage.",
+      "Seamless indoor-outdoor balcony flow with timber-toned soffit ceilings.",
+    ],
+  },
+
+  "jaitala": {
+    id: "proj-jaitala",
+    slug: "jaitala",
+    title: "Jaitala Stilt + 3 Urban Residence",
+    subtitle: "A bold stilt-plus-three residential elevation combining exposed brick masonry, textured concrete frames, and vertical louvers.",
+    category: "Urban Residence",
+    categoryTag: "residential",
+    location: "Jaitala, Nagpur",
+    year: "2025",
+    area: "5,100 sq ft",
+    client: "Thakare Family",
+    duration: "12 Months",
+    services: [
+      "3D Elevation Design",
+      "Structural Engineering",
+      "Civil Construction",
+      "Facade Detailing",
+    ],
+    heroImage: "/images/projects/jaitala/elevation.webp",
+    galleryImages: [
+      "/images/projects/jaitala/elevation.webp",
+    ],
+    overview:
+      "Located in Jaitala, Nagpur, this stilt-plus-three residential building balances raw material warmth with sharp geometric framing. Exposed red-brick accents sit inside a grey textured concrete shell, punctuated by a projecting white portal frame and vertical privacy louvers.",
+    challenge:
+      "Providing full ground-level stilt parking while keeping the upper three residential levels visually cohesive, shaded, and airy.",
+    solution:
+      "Anchored the upper floors with a cantilevered white L-frame across the middle tier, paired with deep recessed balconies and timber-clad ceilings.",
+    keyFeatures: [
+      "Dedicated stilt-level covered parking with wide column-free turning bays",
+      "Exposed clay-brick cladding contrasted against grey textured plaster",
+      "Cantilevered white portal frame with vertical aluminum privacy fins",
+      "Large blue-tinted heat-reflective corner windows across all three floors",
+      "Matching brick-and-concrete compound wall with custom laser-cut gate",
+    ],
+    specs: [
+      { label: "Configuration", value: "Stilt Parking + 3 Residential Floors" },
+      { label: "Facade Cladding", value: "Wire-Cut Clay Brick Tiles & Textured Grit" },
+      { label: "Glazing", value: "Toughened Solar-Control Glass in Charcoal Frames" },
+      { label: "Soffit Finish", value: "Weatherproof WPC Timber-Look Ceilings" },
+      { label: "Waterproofing", value: "14-Day Terrace & Balcony Ponding Tested" },
+    ],
+    architecturalHighlights: [
+      "Asymmetric white framing band unifying the three residential levels.",
+      "Deep recessed balconies protecting interiors from harsh afternoon glare.",
+      "Warm recessed ceiling downlights illuminating each entry lobby.",
+    ],
+  },
+
+  "govt-press-society-dhaba": {
+    id: "proj-govt-press-dhaba",
+    slug: "govt-press-society-dhaba",
+    title: "Govt. Press Society Corner Mixed-Use",
+    subtitle: "A landmark corner commercial-cum-residential building in Dhaba featuring a double-aspect glass showroom and landscaped upper terraces.",
+    category: "Mixed-Use Building",
+    categoryTag: "commercial",
+    location: "Govt. Press Society, Dhaba, Nagpur",
+    year: "2025",
+    area: "7,400 sq ft",
+    client: "Bhandarkar Associates",
+    duration: "14 Months",
+    services: [
+      "Commercial & Residential Architecture",
+      "3D Elevation Design",
+      "Turnkey Construction",
+      "Landscape Terrace Design",
+    ],
+    heroImage: "/images/projects/govt-press-society-dhaba/elevation.webp",
+    galleryImages: [
+      "/images/projects/govt-press-society-dhaba/elevation.webp",
+    ],
+    overview:
+      "Positioned on a prominent corner plot in Government Press Society, Dhaba, Nagpur, this multi-storey building integrates a high-visibility ground-floor retail showroom with spacious residential levels and a pergola-shaded rooftop garden above.",
+    challenge:
+      "Separating commercial storefront footfall on the ground floor from private residential entrances while maximizing corner street appeal.",
+    solution:
+      "Designed a full-height stone-framed glass showroom at the corner junction, flanked by dual gated residential entries and cantilevered upper box balconies.",
+    keyFeatures: [
+      "Corner double-frontage glass retail showroom with travertine stone piers",
+      "Projecting white box balconies with planter beds and warm metal railings",
+      "Perforated geometric jaali screens and vertical fins for passive cooling",
+      "Rooftop terrace garden topped by a modern slatted pergola canopy",
+      "Dual street-side gates separating service and residential access",
+    ],
+    specs: [
+      { label: "Building Type", value: "Ground Commercial + 2 Residential Floors + Terrace" },
+      { label: "Showroom Glazing", value: "12mm Toughened Frameless Spider/Patch Glass" },
+      { label: "Exterior Cladding", value: "Natural Travertine Stone & Textured Grey Coat" },
+      { label: "Shading Elements", value: "CNC Jaali Panels & Louvered Pergola" },
+      { label: "Approvals", value: "NMC & NIT Compliant Corner Setbacks" },
+    ],
+    architecturalHighlights: [
+      "Interlocking volumetric boxes creating deep shaded sit-outs on both facades.",
+      "Integrated planter troughs bringing greenery to every upper level.",
+      "Warm timber soffits softening the crisp grey architectural massing.",
+    ],
+  },
+
+  "new-amar-nagar": {
+    id: "proj-new-amar-nagar",
+    slug: "new-amar-nagar",
+    title: "New Amar Nagar Sculptural Villa",
+    subtitle: "An iconic geometric residence with angled trapezoidal frames, slatted timber ceilings, and a cantilevered exterior staircase.",
+    category: "Luxury Villa",
+    categoryTag: "bungalow",
+    location: "New Amar Nagar, Nagpur",
+    year: "2025",
+    area: "4,600 sq ft",
+    client: "Raut Family",
+    duration: "11 Months",
+    services: [
+      "Bespoke Elevation Design",
+      "Architectural Blueprints",
+      "Structural Engineering",
+      "Turnkey Construction",
+    ],
+    heroImage: "/images/projects/new-amar-nagar/elevation.webp",
+    galleryImages: [
+      "/images/projects/new-amar-nagar/elevation.webp",
+    ],
+    overview:
+      "A showstopping modern residence in New Amar Nagar, Nagpur, defined by bold trapezoidal portal frames that wrap the first-floor balcony and rooftop terrace. Slatted cedar-toned ceilings with concealed LED perimeter lighting glow warmly against crisp white plaster and natural stone cladding.",
+    challenge:
+      "Executing dramatic angled cantilevers and a floating exterior staircase without compromising structural rigidity or waterproofing.",
+    solution:
+      "Engineered post-tensioned edge beams and concealed steel-reinforced cantilevers, paired with precision WPC timber ceiling battens.",
+    keyFeatures: [
+      "Signature angled white & charcoal trapezoidal facade frames",
+      "Slatted timber-batten soffit ceilings with warm perimeter LED strips",
+      "Floating cantilevered exterior staircase with stainless steel railings",
+      "Full-width glass balcony with integrated cascading planter box",
+      "Coordinated geometric boundary wall and custom vertical-bar gate",
+    ],
+    specs: [
+      { label: "Design Language", value: "Sculptural Neo-Modernist Geometry" },
+      { label: "Cantilever System", value: "High-Grade Fe-550D Reinforced RCC" },
+      { label: "Ceiling Battens", value: "UV-Resistant Exterior WPC Timber Louvers" },
+      { label: "Wall Cladding", value: "Natural Beige Stone & Matte Charcoal Coat" },
+      { label: "Lighting", value: "Warm 3000K Architectural Up/Down Washers" },
+    ],
+    architecturalHighlights: [
+      "Trapezoidal terrace canopy framing sky views with recessed strip lighting.",
+      "Floating stair treads creating a light, sculptural side profile.",
+      "Matching angled motif carried seamlessly into the front compound wall.",
+    ],
+  },
+
+  "koradi": {
+    id: "proj-koradi",
+    slug: "koradi",
+    title: "Koradi Corner Commercial & Residences",
+    subtitle: "A curved corner mixed-use development in Koradi pairing a ground-floor retail arcade with rounded wood-soffit balconies.",
+    category: "Mixed-Use Building",
+    categoryTag: "commercial",
+    location: "Koradi, Nagpur",
+    year: "2025",
+    area: "8,100 sq ft",
+    client: "Meshram Developers",
+    duration: "15 Months",
+    services: [
+      "Commercial & Residential Planning",
+      "3D Elevation Design",
+      "Turnkey Construction",
+      "Exterior Cladding & Lighting",
+    ],
+    heroImage: "/images/projects/koradi/elevation.webp",
+    galleryImages: [
+      "/images/projects/koradi/elevation.webp",
+    ],
+    overview:
+      "Strategically designed for a two-road corner site in Koradi, Nagpur, this mixed-use building pairs a vibrant ground-floor retail frontage with two spacious residential floors and a curved rooftop terrace lounge. Smooth rounded slab corners and a full-height wood-clad vertical spine tie the entire facade together.",
+    challenge:
+      "Creating a unified architectural identity for a corner plot housing both high-street retail storefronts and private family apartments.",
+    solution:
+      "Anchored the building with a sweeping vertical timber-and-jaali tower element while wrapping upper floors in continuous curved balconies with glass railings.",
+    keyFeatures: [
+      "Triple-bay ground-floor commercial showroom with illuminated signage fascia",
+      "Smoothly curved white balcony slabs with embedded horizontal LED strips",
+      "Full-height wood-textured vertical spine with laser-cut CNC jaali insert",
+      "Slatted timber balcony ceilings with recessed linear cove lighting",
+      "Rooftop pergola terrace with glass balustrades and side parking entry",
+    ],
+    specs: [
+      { label: "Configuration", value: "Ground Retail + 2 Residential Floors + Terrace" },
+      { label: "Vertical Spine", value: "HPL Wood-Grain Cladding & Laser-Cut Metal Jaali" },
+      { label: "Balcony Railings", value: "12mm Toughened Clear Glass with SS Spigots" },
+      { label: "Storefront", value: "Anodized Aluminum & Toughened Display Glass" },
+      { label: "Boundary Wall", value: "Curved Niche Wall with Architectural Uplighting" },
+    ],
+    architecturalHighlights: [
+      "Rounded corner geometry softening the building mass from both approach roads.",
+      "Warm timber soffits and linear LED coves creating a hospitality-grade evening glow.",
+      "Dedicated side-street vehicular entry keeping the retail frontage pedestrian-friendly.",
+    ],
+  },
+
+  "manewada-square": {
+    id: "proj-manewada-square",
+    slug: "manewada-square",
+    title: "Manewada Square Curved Facade Home",
+    subtitle: "A distinctive rounded-corner residential elevation featuring sweeping cylindrical balconies, warm stone piers, and CNC-cut screens.",
+    category: "Contemporary Villa",
+    categoryTag: "bungalow",
+    location: "Manewada Square, Nagpur",
+    year: "2025",
+    area: "4,400 sq ft",
+    client: "Wankhede Family",
+    duration: "11 Months",
+    services: [
+      "3D Elevation Design",
+      "Architectural Planning",
+      "Civil Construction",
+      "Custom Metalwork & Cladding",
+    ],
+    heroImage: "/images/projects/manewada-square/elevation.webp",
+    galleryImages: [
+      "/images/projects/manewada-square/elevation.webp",
+    ],
+    overview:
+      "Standing out in Manewada Square, Nagpur, this contemporary family home embraces organic curved geometry. Sweeping cylindrical balcony slabs, horizontal timber cladding, and a natural split-stone central pier are balanced by an artistic white CNC-cut side screen.",
+    challenge:
+      "Forming smooth, accurate curved RCC slabs and matching custom-bent railings on a mid-sized residential plot.",
+    solution:
+      "Used CNC-cut plywood formwork templates for the curved beams and paired them with custom-fabricated radial metal balustrades.",
+    keyFeatures: [
+      "Sweeping curved RCC balcony and roof parapet with earth-toned band",
+      "Natural split-face stone cladding on central structural pier with warm sconces",
+      "Curved horizontal timber-plank window surrounds and soffit ceilings",
+      "Artistic white laser-cut CNC privacy screen framing the side terrace",
+      "Circular rooftop terrace lounge with vertical architectural fins",
+    ],
+    specs: [
+      { label: "Elevation Form", value: "Curvilinear Contemporary Residence" },
+      { label: "Stonework", value: "Natural Split-Face Quartzite Wall Cladding" },
+      { label: "Privacy Screen", value: "Powder-Coated CNC Laser-Cut MS Jali" },
+      { label: "Wood Accents", value: "Exterior-Grade Teak-Tone HPL & WPC Planks" },
+      { label: "Compound Wall", value: "Arched White Wall with Integrated Planter Box" },
+    ],
+    architecturalHighlights: [
+      "Graceful curved facade profile maximizing panoramic street views.",
+      "Balanced interplay of white plaster, warm wood tones, and textured stone.",
+      "Custom radial railing design echoing the arched boundary wall cutout.",
+    ],
+  },
+
+  "uday-nagar": {
+    id: "proj-uday-nagar",
+    slug: "uday-nagar",
+    title: "Uday Nagar Jaali Tower Residence",
+    subtitle: "A stilt-plus-three modern home anchored by a central 3D geometric jaali tower, cantilevered wood frame, and vertical metal fins.",
+    category: "Modern Residence",
+    categoryTag: "residential",
+    location: "Uday Nagar, Nagpur",
+    year: "2025",
+    area: "5,300 sq ft",
+    client: "Gadkari Family",
+    duration: "12 Months",
+    services: [
+      "3D Elevation Design",
+      "Structural Engineering",
+      "Turnkey Construction",
+      "Custom Facade Fabrication",
+    ],
+    heroImage: "/images/projects/uday-nagar/elevation.webp",
+    galleryImages: [
+      "/images/projects/uday-nagar/elevation.webp",
+    ],
+    overview:
+      "Located in Uday Nagar, Nagpur, this stilt-plus-three residence makes a commanding architectural statement with its central charcoal-grey tower housing an intricate 3D geometric copper-terracotta jaali screen. Flanking glass balconies, vertical metal fins, and a cantilevered wood-clad L-frame complete the composition.",
+    challenge:
+      "Integrating natural stair-core ventilation and privacy at the center of the facade while creating a signature modern identity.",
+    solution:
+      "Framed the central stairwell in a backlit 3D geometric jaali screen that filters harsh sunlight into patterned shadows while keeping the interior cool.",
+    keyFeatures: [
+      "Central 3D geometric copper-terracotta jaali tower with perimeter backlighting",
+      "Cantilevered wood-textured L-shaped frame wrapping the first-floor balcony",
+      "Full-height vertical charcoal metal fins adding rhythm and solar shading",
+      "Stilt-level covered parking with travertine-clad entry lobby",
+      "Slatted timber soffit ceilings with crisp linear LED cove strips",
+    ],
+    specs: [
+      { label: "Configuration", value: "Stilt Parking + 3 Residential Levels" },
+      { label: "Feature Screen", value: "3D Cast-Aluminum / GRC Geometric Jaali" },
+      { label: "Wood Cladding", value: "Exterior High-Pressure Laminate (HPL) Panels" },
+      { label: "Balcony Railings", value: "12mm Toughened Glass with Integrated Planters" },
+      { label: "Waterproofing", value: "14-Day Ponding Tested Terrace & Wet Areas" },
+    ],
+    architecturalHighlights: [
+      "3D geometric jaali centerpiece acting as both passive ventilator and focal art.",
+      "Warm wood-clad L-frame contrasting cleanly against charcoal and white massing.",
+      "Integrated balcony planter box bringing lush greenery to the facade.",
+    ],
   },
 };
 

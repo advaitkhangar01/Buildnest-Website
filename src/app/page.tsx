@@ -8,6 +8,9 @@ import WhyBuildnest from "@/components/WhyBuildnest";
 import QualityPromise from "@/components/QualityPromise";
 import Testimonials from "@/components/Testimonials";
 import BlogSection from "@/components/BlogSection";
+import { getPublishedBlogSummaries } from "@/data/blogData";
+
+export const revalidate = 3600;
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 
@@ -51,7 +54,7 @@ export default function Home() {
 
         {/* 08 / Editorial & Journal Insights */}
         <div className="cv-auto">
-          <BlogSection />
+          <BlogSection posts={getPublishedBlogSummaries().slice(0, 3)} />
         </div>
 
         {/* 09 / Dark luxury contact CTA block */}

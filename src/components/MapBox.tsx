@@ -73,9 +73,9 @@ export default function MapBox({
             >
               Interactive Map
             </span>
-            <h4 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
+            <h3 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
               {title}
-            </h4>
+            </h3>
             <p
               className={`text-[11px] sm:text-xs font-medium line-clamp-1 ${
                 isDark ? "text-white/70" : "text-text-luxury/70"

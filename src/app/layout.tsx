@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import LenisProvider from "@/components/LenisProvider";
 
 const avenir = localFont({
   src: [
@@ -103,7 +102,6 @@ export const metadata: Metadata = {
 };
 
 import MobileQuickBar from "@/components/MobileQuickBar";
-import Preloader from "@/components/Preloader";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -180,11 +178,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
-        <Preloader />
-        <LenisProvider>
-          {children}
-          <MobileQuickBar />
-        </LenisProvider>
+        {children}
+        <MobileQuickBar />
       </body>
     </html>
   );

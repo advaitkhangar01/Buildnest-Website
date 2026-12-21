@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TiltCard3D from "@/components/TiltCard3D";
 import GalleryShowcase from "@/components/GalleryShowcase";
+import AdaptiveImage from "@/components/AdaptiveImage";
 import {
   getProjectBySlug,
   getRelatedProjects,
@@ -189,18 +188,17 @@ export default async function ProjectDetailPage({
         {/* Hero Image Frame Showcase */}
         <section className="py-10 bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-            <div className={`relative ${project.aspectRatio && project.aspectRatio.includes("3/4") ? "aspect-[4/3] sm:aspect-[16/10] max-h-[700px]" : "aspect-[16/9]"} w-full overflow-hidden border border-white/20 shadow-3d-lg group bg-black/40`}>
-              <Image
+            <div className="relative w-full overflow-hidden border border-white/20 shadow-3d-lg group bg-black/50">
+              <AdaptiveImage
                 src={project.heroImage}
                 alt={project.title}
-                fill
                 priority
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                mode="contain-bounded"
                 sizes="(max-width: 1440px) 100vw, 1440px"
+                className="w-full max-h-[75vh]"
+                imgClassName="max-h-[75vh] transition-transform duration-1000 group-hover:scale-[1.02]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
-              
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs font-mono text-white/80">
+              <div className="px-5 py-3 border-t border-white/10 bg-black/60 flex items-center justify-between text-xs font-mono text-white/80">
                 <span>[CASE STUDY DISPLAY // BUILDNEST ARCHITECTURAL ARCHIVE]</span>
                 <span className="hidden sm:inline">HIGH-RESOLUTION ELEVATION VIEW</span>
               </div>
@@ -398,13 +396,14 @@ export default async function ProjectDetailPage({
                   href={`/projects/${prev.slug}`}
                   className="p-6 border border-border-luxury hover:border-accent transition-all duration-300 flex items-center gap-6 group"
                 >
-                  <div className="relative w-24 h-20 shrink-0 overflow-hidden bg-text-luxury">
-                    <Image
+                  <div className="relative w-24 h-20 shrink-0 overflow-hidden bg-text-luxury/10 flex items-center justify-center">
+                    <AdaptiveImage
                       src={prev.heroImage}
                       alt={prev.title}
-                      fill
+                      mode="contain-bounded"
                       sizes="96px"
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full"
+                      imgClassName="group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <div>
@@ -435,13 +434,14 @@ export default async function ProjectDetailPage({
                     </h4>
                     <span className="text-xs text-text-luxury/60 font-mono mt-0.5 block">{next.category}</span>
                   </div>
-                  <div className="relative w-24 h-20 shrink-0 overflow-hidden bg-text-luxury">
-                    <Image
+                  <div className="relative w-24 h-20 shrink-0 overflow-hidden bg-text-luxury/10 flex items-center justify-center">
+                    <AdaptiveImage
                       src={next.heroImage}
                       alt={next.title}
-                      fill
+                      mode="contain-bounded"
                       sizes="96px"
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full"
+                      imgClassName="group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                 </Link>
@@ -475,45 +475,45 @@ export default async function ProjectDetailPage({
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="columns-1 md:columns-3 gap-8 space-y-8">
                 {relatedProjects.map((relProj) => (
-                  <TiltCard3D key={relProj.id} maxTilt={7} className="h-full">
-                    <div className="group flex flex-col bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-md specular-border transition-all duration-500 preserve-3d h-full">
-                      <Link href={`/projects/${relProj.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-bg-luxury">
-                        <Image
-                          src={relProj.heroImage}
-                          alt={relProj.title}
-                          fill
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                        />
-                        <div className="absolute top-3 left-3 bg-text-luxury text-bg-luxury px-3 py-1 text-[11px] font-bold tracking-widest uppercase rounded-sm">
-                          {relProj.category}
-                        </div>
-                      </Link>
+                  <div key={relProj.id} className="break-inside-avoid">
+                      <div className="group flex flex-col bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-sm hover:shadow-3d-md transition-shadow duration-200">
+                        <Link href={`/projects/${relProj.slug}`} className="relative block overflow-hidden bg-bg-luxury">
+                          <AdaptiveImage
+                            src={relProj.heroImage}
+                            alt={relProj.title}
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                          >
+                            <div className="absolute top-3 left-3 bg-text-luxury text-bg-luxury px-3 py-1 text-[11px] font-bold tracking-widest uppercase rounded-sm">
+                              {relProj.category}
+                            </div>
+                          </AdaptiveImage>
+                        </Link>
 
-                      <div className="p-6 flex flex-col justify-between flex-grow">
-                        <div>
-                          <span className="text-xs font-mono font-bold text-accent">{relProj.location}</span>
-                          <Link href={`/projects/${relProj.slug}`}>
-                            <h3 className="text-xl font-extrabold text-text-luxury group-hover:text-accent transition-colors line-clamp-1 mt-1">
-                              {relProj.title}
-                            </h3>
-                          </Link>
-                          <p className="mt-2 text-xs text-text-luxury/80 line-clamp-2">
-                            {relProj.subtitle}
-                          </p>
-                        </div>
-                        
-                        <div className="pt-4 mt-4 border-t border-border-luxury flex items-center justify-between text-xs font-bold">
-                          <span className="font-mono">{relProj.area}</span>
-                          <Link href={`/projects/${relProj.slug}`} className="text-accent uppercase">
-                            View Case Study →
-                          </Link>
+                        <div className="p-6 flex flex-col justify-between">
+                          <div>
+                            <span className="text-xs font-mono font-bold text-accent">{relProj.location}</span>
+                            <Link href={`/projects/${relProj.slug}`}>
+                              <h3 className="text-xl font-extrabold text-text-luxury group-hover:text-accent transition-colors line-clamp-1 mt-1">
+                                {relProj.title}
+                              </h3>
+                            </Link>
+                            <p className="mt-2 text-xs text-text-luxury/80 line-clamp-2">
+                              {relProj.subtitle}
+                            </p>
+                          </div>
+                          
+                          <div className="pt-4 mt-4 border-t border-border-luxury flex items-center justify-between text-xs font-bold">
+                            <span className="font-mono">{relProj.area}</span>
+                            <Link href={`/projects/${relProj.slug}`} className="text-accent uppercase">
+                              View Case Study →
+                            </Link>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </TiltCard3D>
+                  </div>
                 ))}
               </div>
             </div>

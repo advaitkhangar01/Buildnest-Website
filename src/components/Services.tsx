@@ -1,10 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useRef, useState, memo, useCallback } from "react";
-import Image from "next/image";
-import TiltCard3D from "@/components/TiltCard3D";
-import { useParallax } from "@/lib/animations/useParallax";
+import { useState, memo, useCallback } from "react";
+import AdaptiveImage from "@/components/AdaptiveImage";
 import { SERVICES_DATA, ServiceItem } from "@/data/servicesData";
 
 const ServiceIcon = memo(({ type }: { type: ServiceItem["iconType"] }) => {
@@ -59,15 +56,8 @@ const ServiceIcon = memo(({ type }: { type: ServiceItem["iconType"] }) => {
 ServiceIcon.displayName = "ServiceIcon";
 
 export default function Services() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const shape1Ref = useRef<HTMLDivElement>(null);
-  const shape2Ref = useRef<HTMLDivElement>(null);
-
   const [activeIdx, setActiveIdx] = useState(0);
   const [expandedIdx, setExpandedIdx] = useState<number | null>(0);
-
-  useParallax({ triggerRef: sectionRef, targetRef: shape1Ref, yFrom: -140, yTo: 140 });
-  useParallax({ triggerRef: sectionRef, targetRef: shape2Ref, yFrom: -80, yTo: 80 });
 
   const handleMouseEnterItem = useCallback((idx: number) => {
     if (typeof window !== "undefined" && window.innerWidth >= 1024) {
@@ -84,216 +74,140 @@ export default function Services() {
   return (
     <section
       id="services"
-      ref={sectionRef}
-      className="relative py-12 sm:py-16 lg:py-32 bg-white border-b border-border-luxury/50 overflow-hidden"
+      className="relative py-12 sm:py-16 lg:py-28 bg-white border-b border-border-luxury/60"
     >
-      <div className="absolute inset-0 blueprint-grid opacity-[0.2]" />
-
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-        <div 
-          style={{ background: "radial-gradient(circle at center, rgba(166, 107, 61, 0.05) 0%, transparent 70%)" }}
-          className="absolute top-1/2 left-[-10%] w-[500px] h-[500px] rounded-full pointer-events-none" 
-        />
-        <div 
-          style={{ background: "radial-gradient(circle at center, rgba(15, 92, 105, 0.05) 0%, transparent 70%)" }}
-          className="absolute bottom-[10%] right-[-10%] w-[450px] h-[450px] rounded-full pointer-events-none" 
-        />
-
-        <div className="hidden sm:block absolute top-[8%] left-[5%] text-text-luxury/10 text-[9px] font-mono tracking-[0.2em] uppercase">
-          SYS_BLOCK: 02_SERVICES // MATRIX_LIAISON
-        </div>
-
-        <div
-          ref={shape1Ref}
-          className="absolute right-[-15%] top-[15%] w-[700px] h-[700px] rounded-full border border-primary/5 flex items-center justify-center opacity-60 pointer-events-none [will-change:transform]"
-        >
-          <div className="w-[500px] h-[500px] rounded-full border border-dashed border-primary/5 flex items-center justify-center">
-            <div className="w-[300px] h-[300px] rounded-full border border-primary/5" />
-          </div>
-        </div>
-
-        <div
-          ref={shape2Ref}
-          className="absolute left-[8%] bottom-[8%] w-[220px] h-[220px] border border-accent/10 rounded-[50px] opacity-70 pointer-events-none [will-change:transform]"
-        />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="flex flex-col gap-6 mb-6 lg:mb-8 max-w-[700px]">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+        <div className="flex flex-col gap-5 mb-8 lg:mb-12 max-w-[700px]">
           <span className="text-[11px] font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3">
             <span className="w-6 h-[1px] bg-accent inline-block" />
             02 / Core Offerings
           </span>
-          <h2 className="section-heading text-[clamp(36px,5vw,56px)] text-text-luxury leading-[1.1] font-bold">
+          <h2 className="section-heading text-[clamp(32px,4.5vw,52px)] text-text-luxury leading-[1.1] font-bold">
             Custom Residential Architecture <span className="font-body font-light">&amp;</span> Construction.
           </h2>
         </div>
 
-        <div className="lg:grid lg:grid-cols-12 lg:gap-16 items-start">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-14 items-start">
           <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 h-fit">
-            <TiltCard3D maxTilt={6} className="w-full">
-              <div className="relative w-full aspect-[4/5] rounded-[24px] border border-border-luxury bg-bg-luxury p-4 flex flex-col justify-between overflow-hidden shadow-3d-lg specular-border preserve-3d">
-                <div className="absolute top-4 left-4 w-4 h-4 border-t border-l border-accent/40 translate-z-20" />
-                <div className="absolute top-4 right-4 w-4 h-4 border-t border-r border-accent/40 translate-z-20" />
-                <div className="absolute bottom-4 left-4 w-4 h-4 border-b border-l border-accent/40 translate-z-20" />
-                <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-accent/40 translate-z-20" />
+            <div className="relative w-full rounded-2xl border border-border-luxury bg-bg-luxury p-4 pt-10 flex flex-col justify-between gap-4 overflow-hidden shadow-3d-md">
+              <div className="absolute top-4 left-6 text-[9px] font-mono tracking-wider text-muted-luxury uppercase">
+                LAT_LON: 21.14° N, 79.08° E
+              </div>
+              <div className="absolute top-4 right-6 text-[9px] font-mono tracking-wider text-muted-luxury uppercase">
+                SCALE: 1:50
+              </div>
 
-                <div className="absolute top-6 left-6 text-[9px] font-mono tracking-wider text-muted-luxury/50 uppercase translate-z-10">
-                  LAT_LON: 21.14° N, 79.08° E
+              <div className="w-full relative rounded-xl overflow-hidden border border-border-luxury bg-white">
+                <AdaptiveImage
+                  src={SERVICES_DATA[activeIdx].image}
+                  alt={SERVICES_DATA[activeIdx].title}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+              </div>
+
+              <div className="flex justify-between items-end mt-1">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-[10px] font-mono text-muted-luxury uppercase">System block ID</span>
+                  <span className="text-[12px] font-mono font-medium text-text-luxury">
+                    SYS_ID: BN_CORE_0{activeIdx + 1}
+                  </span>
                 </div>
-                <div className="absolute top-6 right-6 text-[9px] font-mono tracking-wider text-muted-luxury/50 uppercase translate-z-10">
-                  SCALE: 1:50
-                </div>
-
-                <div className="w-full h-[82%] relative rounded-xl overflow-hidden mt-6 border border-border-luxury/50 bg-white translate-z-20 shadow-md">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeIdx}
-                      initial={{ opacity: 0, scale: 1.05 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 w-full h-full"
-                    >
-                      <Image
-                        src={SERVICES_DATA[activeIdx].image}
-                        alt={SERVICES_DATA[activeIdx].title}
-                        fill
-                        priority
-                        className="object-cover transition-transform duration-75"
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent pointer-events-none mix-blend-multiply" />
-                    </motion.div>
-                  </AnimatePresence>
-
-                  <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-[30px] h-[0.5px] bg-white/30" />
-                    <div className="h-[30px] w-[0.5px] bg-white/30 absolute" />
-                  </div>
-                </div>
-
-                <div className="flex justify-between items-end mt-2 z-10 translate-z-30">
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[10px] font-mono text-muted-luxury/40 uppercase">System block ID</span>
-                    <span className="text-[12px] font-mono font-medium text-text-luxury">
-                      SYS_ID: BN_CORE_0{activeIdx + 1}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-end gap-0.5">
-                    <span className="text-[10px] font-mono text-muted-luxury/40 uppercase">Engineering spec</span>
-                    <span className="text-[12px] font-mono font-medium text-accent">
-                      {SERVICES_DATA[activeIdx].technicalSpecs.label}: {SERVICES_DATA[activeIdx].technicalSpecs.value}
-                    </span>
-                  </div>
+                <div className="flex flex-col items-end gap-0.5">
+                  <span className="text-[10px] font-mono text-muted-luxury uppercase">Engineering spec</span>
+                  <span className="text-[12px] font-mono font-medium text-accent">
+                    {SERVICES_DATA[activeIdx].technicalSpecs.label}: {SERVICES_DATA[activeIdx].technicalSpecs.value}
+                  </span>
                 </div>
               </div>
-            </TiltCard3D>
+            </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-0 border-t border-border-luxury/50 mt-10 lg:mt-0">
+          <div className="lg:col-span-7 flex flex-col gap-0 border-t border-border-luxury/60 mt-8 lg:mt-0">
             {SERVICES_DATA.map((service, idx) => {
               const isExpanded = idx === expandedIdx;
               return (
                 <div
                   key={service.title}
                   onMouseEnter={() => handleMouseEnterItem(idx)}
-                  className={`group border-b border-border-luxury/50 transition-colors duration-500 ${
-                    isExpanded ? "bg-bg-luxury/30" : "hover:bg-bg-luxury/10"
+                  className={`group border-b border-border-luxury/60 transition-colors duration-200 ${
+                    isExpanded ? "bg-bg-luxury/40" : "hover:bg-bg-luxury/20"
                   }`}
                 >
                   <button
+                    type="button"
                     onClick={() => handleToggleItem(idx)}
-                    className="w-full flex items-center justify-between py-5 sm:py-6 text-left cursor-pointer focus:outline-none focus-visible:bg-bg-luxury/40 px-2 gap-3"
+                    className="w-full flex items-center justify-between py-5 sm:py-6 text-left cursor-pointer px-2 gap-3"
                     aria-expanded={isExpanded}
                   >
-                    <div className="flex items-center gap-3 sm:gap-8 min-w-0 flex-1">
+                    <div className="flex items-center gap-3 sm:gap-6 min-w-0 flex-1">
                       <span className="text-[11px] sm:text-[12px] font-mono text-accent font-bold tracking-wider shrink-0">
                         {service.index} /
                       </span>
 
-                      <div className="p-2 sm:p-2.5 bg-bg-luxury rounded-lg border border-border-luxury group-hover:border-accent/30 transition-colors duration-300 shrink-0">
+                      <div className="p-2 sm:p-2.5 bg-bg-luxury rounded-lg border border-border-luxury shrink-0">
                         <ServiceIcon type={service.iconType} />
                       </div>
 
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-4 min-w-0 flex-1">
-                        <h3 className="text-[17px] sm:text-[22px] font-bold tracking-tight text-text-luxury font-heading group-hover:text-primary transition-colors duration-300 truncate">
+                        <h3 className="text-[17px] sm:text-[21px] font-bold tracking-tight text-text-luxury font-heading group-hover:text-primary transition-colors duration-200 truncate">
                           {service.title}
                         </h3>
-                        <span className="text-[12px] text-muted-luxury/60 font-light hidden md:inline-block">
+                        <span className="text-[12px] text-muted-luxury font-normal hidden md:inline-block">
                           — &nbsp; {service.tagline}
                         </span>
                       </div>
                     </div>
 
-                    <motion.div
-                      animate={{ rotate: isExpanded ? 45 : 0 }}
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-colors duration-300 shrink-0 ${
+                    <div
+                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 shrink-0 ${
                         isExpanded
-                          ? "bg-accent border-accent text-white"
+                          ? "bg-accent border-accent text-white rotate-45"
                           : "border-border-luxury group-hover:border-accent text-muted-luxury group-hover:text-accent"
                       }`}
                     >
                       <svg className="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 4v16m8-8H4" />
                       </svg>
-                    </motion.div>
+                    </div>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pb-8 pl-2 sm:pl-28 pr-2 flex flex-col gap-6">
-                          <span className="text-[12px] text-accent font-semibold md:hidden uppercase tracking-wider font-mono">
-                            {service.tagline}
-                          </span>
+                  {isExpanded && (
+                    <div className="pb-7 pl-2 sm:pl-24 pr-2 flex flex-col gap-5">
+                      <span className="text-[12px] text-accent font-semibold md:hidden uppercase tracking-wider font-mono">
+                        {service.tagline}
+                      </span>
 
-                          <p className="text-muted-luxury text-[14px] sm:text-[15px] leading-[1.7] font-light max-w-[50ch]">
-                            {service.description}
-                          </p>
+                      <p className="text-muted-luxury text-[14px] sm:text-[15px] leading-[1.7] font-normal max-w-[52ch]">
+                        {service.description}
+                      </p>
 
-                          <div className="flex flex-col gap-3">
-                            <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-luxury/55">
-                              Deliverables &amp; Focus Areas
-                            </span>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 mt-1">
-                              {service.highlights.map((highlight, hIdx) => (
-                                <div key={hIdx} className="flex items-center gap-3 text-[13px] text-muted-luxury">
-                                  <span className="w-1.5 h-1.5 rotate-45 bg-accent/70 flex-shrink-0" />
-                                  <span>{highlight}</span>
-                                </div>
-                              ))}
+                      <div className="flex flex-col gap-2.5">
+                        <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-luxury">
+                          Deliverables &amp; Focus Areas
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                          {service.highlights.map((highlight, hIdx) => (
+                            <div key={hIdx} className="flex items-center gap-2.5 text-[13px] text-text-luxury/85">
+                              <span className="w-1.5 h-1.5 rotate-45 bg-accent flex-shrink-0" />
+                              <span>{highlight}</span>
                             </div>
-                          </div>
-
-                          <div className="mt-4 lg:hidden relative w-full aspect-[16/10] rounded-[18px] overflow-hidden border border-border-luxury/50 bg-bg-luxury">
-                            <Image
-                              src={service.image}
-                              alt={service.title}
-                              fill
-                              sizes="(max-width: 1024px) 100vw, 40vw"
-                              className="object-cover"
-                            />
-                            <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                              <div className="w-[30px] h-[0.5px] bg-white/20" />
-                              <div className="h-[30px] w-[0.5px] bg-white/20 absolute" />
-                            </div>
-                            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-col min-[390px]:flex-row justify-between items-start min-[390px]:items-center gap-1 text-[9.5px] font-mono text-white/80 bg-primary/85 backdrop-blur-md px-2.5 py-1.5 rounded-lg border border-white/10">
-                              <span className="truncate max-w-full">COORD: 21.14° N, 79.08° E</span>
-                              <span className="text-accent font-semibold truncate max-w-full">{service.technicalSpecs.label}: {service.technicalSpecs.value}</span>
-                            </div>
-                          </div>
+                          ))}
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      </div>
+
+                      <div className="mt-2 lg:hidden rounded-xl overflow-hidden border border-border-luxury bg-bg-luxury">
+                        <AdaptiveImage
+                          src={service.image}
+                          alt={service.title}
+                          sizes="(max-width: 1024px) 100vw, 40vw"
+                        />
+                        <div className="flex flex-col min-[390px]:flex-row justify-between items-start min-[390px]:items-center gap-1 text-[9.5px] font-mono text-white/90 bg-primary px-3.5 py-2">
+                          <span className="truncate max-w-full">COORD: 21.14° N, 79.08° E</span>
+                          <span className="text-white font-semibold truncate max-w-full">{service.technicalSpecs.label}: {service.technicalSpecs.value}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
