@@ -20,8 +20,8 @@ const QUALITY_PILLARS = [
 
 export default function QualityStandardSection() {
   return (
-    <section className="py-14 sm:py-16 bg-text-luxury text-bg-luxury">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+    <section className="section-shell bg-text-luxury text-bg-luxury">
+      <div className="container-shell">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-bold tracking-[0.2em] text-accent uppercase block mb-2">
             Our Guarantee

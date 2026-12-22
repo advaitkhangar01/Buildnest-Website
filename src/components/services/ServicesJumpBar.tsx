@@ -36,7 +36,7 @@ export default function ServicesJumpBar() {
       aria-label="Service Disciplines"
       className="sticky top-[76px] sm:top-[84px] z-30 bg-bg-luxury/95 backdrop-blur-md border-b border-border-luxury shadow-sm"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-16">
+      <div className="container-shell">
         <div className="flex items-center gap-2 sm:gap-3 py-3 overflow-x-auto no-scrollbar">
           <span className="hidden lg:inline-block text-[11px] font-mono uppercase tracking-[0.18em] text-muted-luxury mr-2 shrink-0">
             Disciplines:

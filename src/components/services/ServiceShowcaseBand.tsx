@@ -18,11 +18,11 @@ export default function ServiceShowcaseBand({ service, index }: ServiceShowcaseB
   return (
     <section
       id={`service-${service.id}`}
-      className={`py-12 sm:py-16 lg:py-20 border-b border-border-luxury/70 ${
+      className={`section-shell border-b border-border-luxury/70 ${
         isReversed ? "bg-white" : "bg-bg-luxury"
       }`}
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+      <div className="container-shell">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Visual Column: Main Project Photo + Interactive Thumbnail Strip */}
           <div

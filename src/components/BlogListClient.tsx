@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AdaptiveImage from "@/components/AdaptiveImage";
 import { BLOG_CATEGORIES, BlogPostSummary } from "@/data/blogConstants";
 
 interface BlogListClientProps {
@@ -40,106 +39,54 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
     <>
       <Navbar />
       <main className="min-h-screen bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px] pb-16 sm:pb-20">
-        <section className="relative py-10 lg:py-14 bg-text-luxury text-bg-luxury border-b border-white/10">
-          <div className="container-shell relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-accent font-mono text-xs uppercase tracking-[0.2em]">
-                  <span className="w-2 h-2 rounded-full bg-accent" />
-                  Editorial Journal // Buildnest
-                </div>
+        <section className="relative overflow-hidden bg-text-luxury text-bg-luxury border-b border-white/15 py-10 sm:py-12 lg:py-14">
+          {/* Background Image & Dark Editorial Overlay */}
+          <Image
+            src="/images/blog/hero_bg.webp"
+            alt="Buildnest architectural journal banner"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/72 to-black/55 pointer-events-none" />
 
-                <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                  House Building <br />
-                  <span className="text-accent">Tips &amp; Guides.</span>
-                </h1>
+          <div className="container-shell relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-accent font-mono text-[11px] uppercase tracking-[0.2em]">
+                <span className="w-2 h-2 rounded-full bg-accent" />
+                Editorial Journal // Buildnest
+              </div>
 
-                <p className="text-lg sm:text-xl text-bg-luxury/90 font-normal max-w-2xl leading-relaxed">
-                  Practical guides on summer cooling in Nagpur, fixed-cost house building, Vastu plans, and durable home interiors.
-                </p>
+              <h1 className="section-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.08] text-white">
+                House Building <span className="text-accent">Tips &amp; Guides.</span>
+              </h1>
 
-                <div className="pt-2 flex flex-wrap items-center gap-4 text-sm font-mono text-bg-luxury font-semibold">
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Passive Cooling
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Exposed Concrete
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Fixed BOQ
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> BIM 3D Specs
-                  </span>
-                </div>
+              <p className="text-sm sm:text-base text-white/85 font-normal max-w-xl leading-relaxed">
+                Practical guides on summer cooling in Nagpur, fixed-cost house building, Vastu plans, and durable home interiors.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-white/90 bg-black/45 backdrop-blur-md border border-white/15 px-4 py-2">
+                <span>
+                  <strong className="text-accent">{posts.length}</strong> Published Guides
+                </span>
+                <span className="text-white/30">•</span>
+                <span>15+ Yrs Field Experience</span>
+                <span className="text-white/30">•</span>
+                <span>New Post Every 5 Days</span>
               </div>
 
               {featuredPost && (
-                <div className="lg:col-span-5">
-                  <div className="relative group p-4 bg-white/10 border border-white/20 shadow-lg">
-                    <AdaptiveImage
-                      src={featuredPost.heroImage}
-                      alt={featuredPost.title}
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 35vw"
-                      className="bg-black/40"
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
-
-                      <div className="absolute top-3 left-3 px-3.5 py-1 bg-accent text-white text-xs font-bold tracking-widest uppercase">
-                        Spotlight Feature
-                      </div>
-
-                      <div className="absolute bottom-4 left-4 right-4 text-white">
-                        <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">
-                          {featuredPost.category}
-                        </span>
-                        <h2 className="text-xl font-bold text-white line-clamp-2">{featuredPost.title}</h2>
-                        <p className="text-xs text-white/80 font-mono mt-1">
-                          {featuredPost.readTime} • {featuredPost.publishDate}
-                        </p>
-                      </div>
-                    </AdaptiveImage>
-
-                    <div className="mt-3 p-3 flex items-center justify-between bg-white/10 border border-white/15 text-sm">
-                      <span className="text-bg-luxury font-mono text-xs font-bold">Read Editorial Essay</span>
-                      <Link
-                        href={`/blog/${featuredPost.slug}`}
-                        className="text-accent font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1"
-                      >
-                        Read Article →
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                <Link
+                  href={`/blog/${featuredPost.slug}`}
+                  className="inline-flex items-center gap-2.5 px-4 py-2 bg-accent text-white text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-text-luxury transition-colors"
+                >
+                  <span className="truncate max-w-[240px] sm:max-w-[300px]">Latest: {featuredPost.title}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
               )}
-            </div>
-
-            <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-white/20">
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-accent font-mono">{posts.length}</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  Published Guides
-                </span>
-              </div>
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-white font-mono">15+ Yrs</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  Field Case Studies
-                </span>
-              </div>
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-primary font-mono">Bioclimatic</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  Design Focus
-                </span>
-              </div>
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-white font-mono">Every 5 Days</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  New Publications
-                </span>
-              </div>
             </div>
           </div>
         </section>

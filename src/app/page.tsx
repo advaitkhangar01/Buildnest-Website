@@ -54,7 +54,7 @@ export default function Home() {
 
         {/* 08 / Editorial & Journal Insights */}
         <div className="cv-auto">
-          <BlogSection posts={getPublishedBlogSummaries()} />
+          <BlogSection posts={getPublishedBlogSummaries().slice(0, 4)} />
         </div>
 
         {/* 09 / Dark luxury contact CTA block */}

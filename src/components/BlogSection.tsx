@@ -38,12 +38,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
           </Link>
         </div>
 
-        <div className="mb-4 flex items-center justify-between text-xs font-mono text-muted-luxury">
-          <span>Showing all {posts.length} published articles (latest first)</span>
-          <span>Scroll to explore ↓</span>
-        </div>
-
-        <div className="max-h-[820px] overflow-y-auto pr-2 pb-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {posts.map((post) => (
             <article
               key={post.id}
@@ -54,7 +49,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                   src={post.heroImage}
                   alt={post.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="absolute top-3.5 left-3.5 bg-text-luxury text-bg-luxury px-3 py-1 text-[10px] font-bold tracking-widest uppercase rounded-md z-10">
@@ -74,7 +69,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                   </div>
 
                   <Link href={`/blog/${post.slug}`}>
-                    <h3 className="text-xl font-bold text-text-luxury group-hover:text-accent transition-colors leading-snug">
+                    <h3 className="text-lg xl:text-[19px] font-bold text-text-luxury group-hover:text-accent transition-colors leading-snug line-clamp-2">
                       {post.title}
                     </h3>
                   </Link>
