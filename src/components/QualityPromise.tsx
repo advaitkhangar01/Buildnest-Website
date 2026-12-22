@@ -13,33 +13,33 @@ export default function QualityPromise() {
   return (
     <section
       id="quality"
-      className="relative py-12 sm:py-16 lg:py-24 bg-white border-b border-border-luxury/60"
+      className="relative section-shell bg-white border-b border-border-luxury/60"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10 lg:mb-14">
-          <div className="lg:col-span-8">
-            <span className="text-[11px] font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3 mb-4">
+      <div className="container-shell">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 mb-7 lg:mb-10">
+          <div className="lg:col-span-7">
+            <span className="text-[11px] font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3 mb-3">
               <span className="w-6 h-[1px] bg-accent inline-block" />
               06 / Standards
             </span>
-            <h2 className="section-heading text-[clamp(32px,4.5vw,52px)] text-text-luxury leading-[1.1] font-bold">
+            <h2 className="section-heading text-[clamp(28px,3.6vw,48px)] text-text-luxury leading-[1.1] font-bold">
               The Quality Promise. Guaranteed.
             </h2>
           </div>
-          <div className="lg:col-span-4 flex items-end">
-            <p className="text-muted-luxury text-[14px] sm:text-[15px] leading-[1.75] font-normal">
+          <div className="lg:col-span-5 flex items-end">
+            <p className="text-muted-luxury text-[14px] sm:text-[15px] leading-[1.68] font-normal">
               We stand behind the engineering of our structures. Buildnest offers long-term warranties on structural stability, civil waterproofing, and dampage &amp; seepage protection.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
           {QUALITY_PROMISES_DATA.map((promise, idx) => {
             const isExpanded = expandedCard === idx;
             return (
               <div
                 key={promise.title}
-                className="border border-border-luxury rounded-2xl p-6 sm:p-8 bg-bg-luxury/50 shadow-3d-sm flex flex-col gap-5 h-full"
+                className="border border-border-luxury rounded-2xl p-5 sm:p-6 bg-bg-luxury/50 shadow-3d-sm flex flex-col gap-4 h-full"
               >
                 <div className="flex items-center gap-4">
                   <span className="w-2 h-2 rounded-full bg-accent" />

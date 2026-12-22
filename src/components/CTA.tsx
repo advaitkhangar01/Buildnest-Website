@@ -27,17 +27,17 @@ export default function CTA() {
   return (
     <section
       id="contact"
-      className="relative py-12 sm:py-16 lg:py-28 bg-text-luxury text-bg-luxury border-b border-border-luxury/10"
+      className="relative section-shell bg-text-luxury text-bg-luxury border-b border-border-luxury/10"
     >
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between gap-6 text-left">
-            <div className="space-y-4">
+      <div className="relative z-10 container-shell">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between gap-5 text-left">
+            <div className="space-y-3">
               <span className="text-[11px] font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3">
                 <span className="w-6 h-[1px] bg-accent inline-block" />
                 Direct Architect Consultation
               </span>
-              <h2 className="hero-heading text-[clamp(30px,5vw,60px)] text-white font-bold leading-[1.02] uppercase">
+              <h2 className="hero-heading text-[clamp(28px,4vw,52px)] text-white font-bold leading-[1.02] uppercase">
                 Build Your <br />
                 <span className="text-accent">Dream Home.</span>
               </h2>
@@ -71,13 +71,13 @@ export default function CTA() {
               </div>
             </div>
 
-            <MapBox variant="dark" mapHeightClass="h-[190px] sm:h-[230px]" className="mt-2" />
+            <MapBox variant="dark" mapHeightClass="h-[175px] sm:h-[210px]" className="mt-1" />
           </div>
 
           <div className="lg:col-span-6">
-            <div className="bg-white/5 border border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-3d-dark h-full flex flex-col justify-center">
+            <div className="bg-white/5 border border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-3d-dark h-full flex flex-col justify-center">
               {!submitted ? (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5 text-left">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="name" className="text-[10px] font-bold tracking-[0.15em] text-accent uppercase">
                       Your Name
@@ -131,7 +131,7 @@ export default function CTA() {
                     </label>
                     <textarea
                       id="message"
-                      rows={4}
+                      rows={3}
                       required
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}

@@ -1,280 +1,299 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdaptiveImage from "@/components/AdaptiveImage";
-import { getAllProjects } from "@/data/projectsData";
+import { getAllProjects, type ProjectData } from "@/data/projectsData";
 
-const CATEGORIES = [
+const CATEGORIES: { label: string; value: "all" | ProjectData["categoryTag"] }[] = [
   { label: "All Projects", value: "all" },
-  { label: "Bungalows & Villas", value: "bungalow" },
   { label: "Family Homes", value: "residential" },
+  { label: "Bungalows & Villas", value: "bungalow" },
   { label: "Mixed-Use & Commercial", value: "commercial" },
-  { label: "Home Interiors", value: "interiors" },
 ];
 
 export default function ProjectsPage() {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState<"all" | ProjectData["categoryTag"]>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const allProjects = getAllProjects();
+  const allProjects = useMemo(() => getAllProjects(), []);
 
-  const filteredProjects = allProjects.filter((proj) => {
-    const matchesCategory = activeCategory === "all" || proj.categoryTag === activeCategory;
-    const matchesSearch =
-      proj.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      proj.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      proj.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: allProjects.length };
+    for (const proj of allProjects) {
+      counts[proj.categoryTag] = (counts[proj.categoryTag] ?? 0) + 1;
+    }
+    return counts;
+  }, [allProjects]);
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allProjects.filter((proj) => {
+      const matchesCategory = activeCategory === "all" || proj.categoryTag === activeCategory;
+      const matchesSearch =
+        !q ||
+        proj.title.toLowerCase().includes(q) ||
+        proj.location.toLowerCase().includes(q) ||
+        proj.category.toLowerCase().includes(q) ||
+        proj.subtitle.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }, [allProjects, activeCategory, searchQuery]);
+
+  const hasActiveFilters = activeCategory !== "all" || searchQuery.trim().length > 0;
 
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-28 pb-20">
-        
-        <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              {/* Left Column: Heading & Narrative */}
-              <div className="lg:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-accent font-mono text-xs uppercase tracking-[0.2em]">
-                  <span className="w-2 h-2 rounded-full bg-accent" />
-                  Portfolio Showcase // 03
-                </div>
-
-                <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                  Our Completed Homes <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                    & Luxury Residences in Nagpur.
-                  </span>
+      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px]">
+        {/* Compact Editorial Header */}
+        <section className="relative py-10 sm:py-14 border-b border-border-luxury/70 overflow-hidden">
+          <div className="absolute inset-0 blueprint-grid pointer-events-none" />
+          <div className="container-shell relative z-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+              <div className="max-w-2xl space-y-3">
+                <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3">
+                  <span className="w-6 h-[1px] bg-accent inline-block" />
+                  03 / Portfolio
+                </span>
+                <h1 className="section-heading text-[clamp(2rem,4vw,3.5rem)] font-bold tracking-tight leading-[1.08] text-text-luxury">
+                  Completed Homes &amp; Residences in Nagpur
                 </h1>
-
-                <p className="text-lg sm:text-xl text-bg-luxury font-medium max-w-2xl leading-relaxed">
-                  Explore our completed family homes, custom bungalows, luxury villas, and custom home interior projects built across Nagpur.
+                <p className="text-sm sm:text-base text-muted-luxury leading-relaxed">
+                  Explore our family homes, custom bungalows, luxury villas, and mixed-use elevations engineered and built across Nagpur.
                 </p>
+              </div>
 
-                <div className="pt-2 flex flex-wrap items-center gap-4 text-sm font-mono text-bg-luxury font-semibold">
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Family Homes
+              {/* Compact Trust Metrics */}
+              <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-border-luxury lg:pl-8 shrink-0">
+                <div>
+                  <span className="block text-2xl sm:text-3xl font-bold text-text-luxury font-heading">
+                    50+
                   </span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Luxury Bungalows
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-luxury">
+                    Completed Homes
                   </span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Complete Construction
+                </div>
+                <div>
+                  <span className="block text-2xl sm:text-3xl font-bold text-accent font-heading">
+                    100%
                   </span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">◆</span> Home Interiors
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-luxury">
+                    On-Time Handover
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-2xl sm:text-3xl font-bold text-text-luxury font-heading">
+                    15+ Yrs
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-luxury">
+                    Engineering Craft
                   </span>
                 </div>
               </div>
-
-              {/* Right Column: Featured Showcase Floating Card */}
-              <div className="lg:col-span-5">
-                <div className="relative group p-4 bg-white/10 border border-white/20 backdrop-blur-xl rounded-none shadow-2xl">
-                  <AdaptiveImage
-                    src="/images/projects/ramdaspeth/property_image.webp"
-                    alt="Featured Architecture - Buildnest"
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 35vw"
-                    className="bg-black/40"
-                    imgClassName="transition-transform duration-700 group-hover:scale-105"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
-                    
-                    <div className="absolute top-3 left-3 px-3.5 py-1 bg-accent text-white text-xs font-bold tracking-widest uppercase backdrop-blur-md">
-                      Featured Spotlight
-                    </div>
-
-                    <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">Luxury Residence</span>
-                      <h3 className="text-xl font-bold text-white">Ramdaspeth Luxury Residence</h3>
-                      <p className="text-sm text-white font-mono mt-0.5 font-medium">Nagpur Ramdaspeth • 7,800 sq ft</p>
-                    </div>
-                  </AdaptiveImage>
-
-                  <div className="mt-3 p-3 flex items-center justify-between bg-white/10 border border-white/15 text-sm">
-                    <span className="text-bg-luxury font-mono text-xs font-bold">Explore Completed Works</span>
-                    <Link
-                      href="/projects/ramdaspeth"
-                      className="text-accent font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1"
-                    >
-                      View Case Study →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
             </div>
-
-            {/* Quick Metrics Bar */}
-            <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-white/20">
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-accent font-mono">50+</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  Completed Projects
-                </span>
-              </div>
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-white font-mono">100%</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  On-Time Delivery
-                </span>
-              </div>
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-primary font-mono">12+</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  Design Awards
-                </span>
-              </div>
-              <div className="p-4 bg-white/10 border border-white/10">
-                <span className="block text-3xl sm:text-5xl font-extrabold text-white font-mono">15+ Yrs</span>
-                <span className="text-xs uppercase tracking-widest text-bg-luxury font-bold mt-1 block">
-                  Engineering Mastery
-                </span>
-              </div>
-            </div>
-
           </div>
         </section>
 
-        {/* Filter Controls & Search */}
-        <section className="py-6 border-b border-border-luxury/60 bg-bg-luxury/95 sticky top-[88px] z-30 backdrop-blur-md">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            
-            {/* Category Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat.value}
-                  onClick={() => setActiveCategory(cat.value)}
-                  className={`px-5 py-2.5 text-xs font-bold tracking-[0.1em] uppercase transition-all duration-300 rounded-none border ${
-                    activeCategory === cat.value
-                      ? "bg-text-luxury text-bg-luxury border-text-luxury shadow-md"
-                      : "bg-white text-text-luxury border-border-luxury hover:border-text-luxury"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
+        {/* Sticky Filter & Search Bar */}
+        <section className="py-4 border-b border-border-luxury/70 bg-bg-luxury/95 sticky top-[76px] sm:top-[84px] z-30 backdrop-blur-md">
+          <div className="container-shell flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+            {/* Category Pills */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
+              {CATEGORIES.map((cat) => {
+                const count = categoryCounts[cat.value] ?? 0;
+                const isActive = activeCategory === cat.value;
+                return (
+                  <button
+                    key={cat.value}
+                    type="button"
+                    onClick={() => setActiveCategory(cat.value)}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-[0.06em] uppercase whitespace-nowrap transition-all duration-200 border cursor-pointer ${
+                      isActive
+                        ? "bg-text-luxury text-bg-luxury border-text-luxury shadow-sm"
+                        : "bg-white text-text-luxury border-border-luxury hover:border-text-luxury/50"
+                    }`}
+                  >
+                    <span>{cat.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                        isActive ? "bg-white/20 text-white" : "bg-bg-luxury text-muted-luxury"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Search Input */}
-            <div className="relative w-full md:w-80">
-              <input
-                type="text"
-                placeholder="Search projects..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white border border-border-luxury px-4 py-2.5 text-sm font-semibold text-text-luxury focus:outline-none focus:border-accent transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-text-luxury font-bold hover:text-accent"
+            {/* Search & Count */}
+            <div className="flex items-center gap-3 w-full lg:w-auto">
+              <div className="relative flex-1 lg:w-72">
+                <svg
+                  className="w-4 h-4 text-muted-luxury absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
                 >
-                  ✕
-                </button>
-              )}
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                  />
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search by location or style..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search projects"
+                  className="w-full bg-white border border-border-luxury rounded-full pl-10 pr-9 py-2 text-sm font-medium text-text-luxury placeholder:text-muted-luxury/70 focus:outline-none focus:border-accent transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-luxury hover:text-accent font-bold cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              <span className="hidden sm:inline-block text-xs font-semibold text-muted-luxury whitespace-nowrap">
+                {filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"}
+              </span>
             </div>
           </div>
         </section>
 
         {/* Projects Grid */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+        <section className="py-10 sm:py-12">
+          <div className="container-shell">
             {filteredProjects.length > 0 ? (
-              <div className="columns-1 md:columns-2 lg:columns-3 gap-8 sm:gap-10 space-y-8 sm:space-y-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredProjects.map((proj) => (
-                  <div key={proj.id} className="break-inside-avoid">
-                    <div className="group flex flex-col bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-sm hover:shadow-3d-md transition-shadow duration-200">
-                      <Link href={`/projects/${proj.slug}`} className="relative block overflow-hidden bg-bg-luxury">
-                        <AdaptiveImage
-                          src={proj.heroImage}
-                          alt={proj.title}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                        >
-                          <div className="absolute top-4 left-4 bg-text-luxury text-bg-luxury px-3.5 py-1 text-xs font-bold tracking-widest uppercase rounded-md">
-                            {proj.category}
-                          </div>
-                        </AdaptiveImage>
-                      </Link>
+                  <Link
+                    key={proj.id}
+                    href={`/projects/${proj.slug}`}
+                    className="group flex flex-col h-full bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-sm hover:shadow-3d-md hover:border-accent/40 transition-all duration-300"
+                  >
+                    {/* Uncropped Adaptive Frame */}
+                    <div className="relative w-full h-[260px] sm:h-[280px] bg-[#F5F2ED] border-b border-border-luxury/60 p-2 overflow-hidden">
+                      <AdaptiveImage
+                        src={proj.heroImage}
+                        alt={proj.title}
+                        mode="contain-bounded"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="w-full h-full"
+                        imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
 
-                      <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                          <div className="flex items-center justify-between text-xs font-bold text-accent font-mono tracking-wider mb-2">
-                            <span>{proj.location}</span>
-                            <span>{proj.year}</span>
-                          </div>
-                          <Link href={`/projects/${proj.slug}`}>
-                            <h3 className="text-2xl font-extrabold text-text-luxury group-hover:text-accent transition-colors line-clamp-1">
-                              {proj.title}
-                            </h3>
-                          </Link>
-                          <p className="mt-3 text-sm font-medium text-text-luxury/90 leading-relaxed line-clamp-2">
-                            {proj.subtitle}
-                          </p>
+                      <span className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-text-luxury border border-border-luxury/80 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] uppercase rounded-full shadow-xs">
+                        {proj.category}
+                      </span>
+
+                      {proj.galleryImages.length > 1 && (
+                        <span className="absolute top-3.5 right-3.5 bg-text-luxury/85 backdrop-blur-sm text-white px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase rounded-full">
+                          {proj.galleryImages.length} Photos
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Card Details */}
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                          <span className="text-accent truncate">{proj.location}</span>
+                          <span className="text-muted-luxury shrink-0">{proj.year}</span>
                         </div>
 
-                        <div className="pt-4 border-t border-border-luxury flex items-center justify-between">
-                          <span className="text-xs font-bold font-mono text-text-luxury">{proj.area}</span>
-                          <Link
-                            href={`/projects/${proj.slug}`}
-                            className="text-xs font-extrabold tracking-widest text-accent uppercase flex items-center gap-2"
+                        <h2 className="text-lg sm:text-xl font-bold font-heading text-text-luxury group-hover:text-accent transition-colors leading-snug line-clamp-1">
+                          {proj.title}
+                        </h2>
+
+                        <p className="text-sm text-muted-luxury leading-relaxed line-clamp-2">
+                          {proj.subtitle}
+                        </p>
+                      </div>
+
+                      <div className="pt-3 border-t border-border-luxury/70 flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-text-luxury">
+                          {proj.area}
+                        </span>
+                        <span className="text-[11px] font-bold tracking-[0.14em] text-text-luxury group-hover:text-accent uppercase flex items-center gap-1.5 transition-colors">
+                          View Case Study
+                          <svg
+                            className="w-3.5 h-3.5 stroke-current transition-transform duration-200 group-hover:translate-x-1"
+                            fill="none"
+                            viewBox="0 0 24 24"
                           >
-                            View Case Study
-                            <span className="text-sm">→</span>
-                          </Link>
-                        </div>
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="1.8"
+                              d="M14 5l7 7m0 0l-7 7m7-7H3"
+                            />
+                          </svg>
+                        </span>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             ) : (
-              <div className="py-16 text-center border border-dashed border-border-luxury">
-                <p className="text-xl text-text-luxury font-bold">No projects match your search query.</p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory("all");
-                    setSearchQuery("");
-                  }}
-                  className="mt-4 px-6 py-2.5 bg-text-luxury text-bg-luxury text-xs uppercase tracking-widest font-bold hover:bg-accent transition-colors cursor-pointer"
-                >
-                  Reset Filters
-                </button>
+              <div className="py-16 px-6 text-center rounded-2xl bg-white border border-dashed border-border-luxury">
+                <p className="text-lg font-bold text-text-luxury">
+                  No projects match{searchQuery ? ` “${searchQuery}”` : " your selected filter"}.
+                </p>
+                <p className="mt-1.5 text-sm text-muted-luxury">
+                  Try clearing your search or switching back to all project categories.
+                </p>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory("all");
+                      setSearchQuery("");
+                    }}
+                    className="mt-5 px-6 py-2.5 rounded-full bg-text-luxury text-bg-luxury text-xs uppercase tracking-[0.14em] font-bold hover:bg-accent transition-colors cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                )}
               </div>
             )}
           </div>
         </section>
 
-        {/* CTA Banner */}
-        <section className="py-12 bg-text-luxury text-bg-luxury relative overflow-hidden">
+        {/* Bottom Consultation CTA */}
+        <section className="py-12 sm:py-16 bg-text-luxury text-bg-luxury relative overflow-hidden">
           <div className="absolute inset-0 blueprint-grid opacity-10 pointer-events-none" />
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 text-center relative z-10">
-            <h2 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight font-heading text-white">
-              Have a Landmark Vision in Mind?
+          <div className="container-shell text-center relative z-10 max-w-3xl">
+            <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase">
+              Start Your Project
+            </span>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight font-heading text-white">
+              Have a Landmark Home in Mind?
             </h2>
-            <p className="mt-4 text-bg-luxury max-w-xl mx-auto text-base sm:text-lg font-medium">
-              Let Buildnest engineer your next luxury residence or custom bungalow in Nagpur with precision & craftsmanship.
+            <p className="mt-3 text-bg-luxury/85 text-sm sm:text-base leading-relaxed">
+              Let Buildnest engineer your next residence or custom bungalow in Nagpur with transparent costing and precision craftsmanship.
             </p>
             <div className="mt-6 flex justify-center">
               <Link
                 href="/contact"
-                className="px-8 py-4 bg-accent text-white font-bold text-xs uppercase tracking-[0.2em] hover:bg-white hover:text-text-luxury transition-all duration-300"
+                className="px-7 py-3.5 rounded-full bg-accent text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-white hover:text-text-luxury transition-all duration-300"
               >
-                Schedule Private Consultation
+                Schedule Consultation
               </Link>
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </>

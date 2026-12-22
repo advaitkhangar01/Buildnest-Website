@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import dynamic from "next/dynamic";
-
-const MapBox = dynamic(() => import("@/components/MapBox"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-[210px] sm:h-[230px] rounded-3xl bg-black/5 animate-pulse border border-black/10" />
-  ),
-});
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ArrowUpRight,
+  ArrowRight,
+  MessageCircle,
+  CheckCircle2,
+  ShieldCheck,
+} from "lucide-react";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -35,24 +37,14 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const FAQS = [
-  {
-    q: "How does the initial consultation process work?",
-    a: "Our first meeting involves a comprehensive site evaluation and architectural requirements session. We discuss your spatial vision, budget boundaries, and timeline expectations.",
-  },
-  {
-    q: "Do you handle municipal building sanctions in Nagpur?",
-    a: "Yes. Buildnest manages end-to-end municipal sanctioning, structural safety certifications, and NMC/NIT/MRDA compliance drawings.",
-  },
-  {
-    q: "What is your pricing structure for turnkey construction?",
-    a: "We operate on a transparent fixed-rate per square foot or itemized BOQ model. Once agreed upon, there are zero surprise price inflations during execution.",
-  },
-  {
-    q: "Can you work with our existing architectural drawings?",
-    a: "Absoluty. We offer standalone Turnkey Construction and Project Management Consultancy (PMC) for projects designed by external architects.",
-  },
-];
+const DIRECTIONS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Plot+No.+8%2C+Panchtara+Society%2C+Behind+Orivision+Hospital%2C+Manish+Nagar%2C+Somalwada%2C+Nagpur+%E2%80%93+440015";
+
+const MAP_EMBED_URL =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.3697871031604!2d79.0767496!3d21.097818600000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4bf3184056f17%3A0xeb6219b123061129!2sBuildnest%20-%20Nagpur!5e0!3m2!1sen!2sin!4v1797866107778!5m2!1sen!2sin";
+
+const WHATSAPP_URL =
+  "https://wa.me/919424708016?text=Hello%20Buildnest%20Team,%20I%20would%20like%20to%20inquire%20about%20a%20new%20project.";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -66,7 +58,6 @@ export default function ContactPage() {
   });
 
   const [submitted, setSubmitted] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,223 +67,300 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-28 pb-20">
-        
-        <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              {/* Left Column: Heading & Live Status */}
-              <div className="lg:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-300 font-mono text-xs uppercase tracking-widest font-bold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  Agency Active &amp; Accepting Q3/Q4 Commissions
+      <main className="bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px] blueprint-grid">
+        <section className="py-10 sm:py-14 lg:py-16">
+          <div className="container-shell">
+            {/* Compact Editorial Header */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-border-luxury">
+              <div className="space-y-2.5 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-[11px] font-bold tracking-[0.18em] text-accent uppercase flex items-center gap-2.5">
+                    <span className="w-6 h-[1px] bg-accent inline-block" />
+                    Direct Consultation — Nagpur HQ
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-600/20 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    Accepting Commissions
+                  </span>
                 </div>
 
-                <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
-                  Commission a Landmark. <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
-                    Initiate Consultation.
-                  </span>
+                <h1 className="section-heading text-[clamp(2rem,3.8vw,3.25rem)] font-bold tracking-tight text-text-luxury">
+                  Commission Your <span className="text-accent">Landmark.</span>
                 </h1>
 
-                <p className="text-lg sm:text-xl text-bg-luxury font-medium max-w-2xl leading-relaxed">
-                  Partner directly with Rohan Shahoo and the Buildnest principal design team for your upcoming private villa, commercial elevation, or turnkey interior project in Nagpur.
+                <p className="text-sm sm:text-base text-muted-luxury leading-relaxed">
+                  Partner with Rohan Shahoo and the Buildnest principal team for bespoke villas, interiors, and turnkey residential construction in Nagpur.
                 </p>
-
-                {/* Direct Channel Quick Pills */}
-                <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono font-bold">
-                  <a
-                    href="https://wa.me/919424708016?text=Hello%20Buildnest%20Team,%20I%20would%20like%20to%20inquire%20about%20a%20new%20project."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 bg-emerald-600 border border-emerald-500 text-white hover:bg-white hover:text-text-luxury transition-all flex items-center gap-2"
-                  >
-                    <span>💬</span> WhatsApp Direct
-                  </a>
-                  <a
-                    href="tel:+919424708016"
-                    className="px-4 py-2 bg-white/10 border border-white/20 text-white hover:bg-white hover:text-text-luxury transition-all flex items-center gap-2"
-                  >
-                    <span>📞</span> Call +91 94247 08016
-                  </a>
-                  <span className="px-4 py-2 bg-white/10 border border-white/20 text-bg-luxury flex items-center gap-2 font-bold">
-                    <span>⚡</span> 24-Hr Response Guarantee
-                  </span>
-                </div>
-
-                {/* Social Channels Row */}
-                <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-white/60">
-                  <span className="uppercase tracking-widest text-[10px] text-accent font-bold">Social Handles:</span>
-                  <a
-                    href="https://www.linkedin.com/in/rohan-shahoo-880068423/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#0A66C2] transition-colors"
-                  >
-                    LinkedIn ↗
-                  </a>
-                  <span className="text-white/25">•</span>
-                  <a
-                    href="https://www.instagram.com/buildnest_nagpur/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#ee2a7b] transition-colors"
-                  >
-                    Instagram ↗
-                  </a>
-                  <span className="text-white/25">•</span>
-                  <a
-                    href="https://www.facebook.com/profile.php?id=61591824793874"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#1877F2] transition-colors"
-                  >
-                    Facebook ↗
-                  </a>
-                </div>
               </div>
 
-              {/* Right Column: Agency Access Card */}
-              <div className="lg:col-span-5">
-                <div className="p-6 sm:p-8 bg-white/10 border border-white/20 backdrop-blur-xl rounded-none shadow-2xl space-y-6">
-                  <div className="border-b border-white/20 pb-4">
-                    <span className="text-xs font-mono tracking-widest text-accent uppercase block font-bold">AGENCY DISPATCH</span>
-                    <h3 className="text-2xl font-extrabold text-white mt-1">Nagpur Design HQ</h3>
-                  </div>
-
-                  <div className="space-y-4 text-sm font-mono text-bg-luxury font-medium">
-                    <div className="flex items-start gap-3">
-                      <span className="text-accent font-bold text-base">📍</span>
-                      <div>
-                        <span className="block text-white font-bold uppercase text-xs">Location</span>
-                        <span>Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada, Nagpur – 440015</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <span className="text-accent font-bold text-base">⏱</span>
-                      <div>
-                        <span className="block text-white font-bold uppercase text-xs">Consultation Hours</span>
-                        <span>Mon - Sat: 09:00 AM - 09:00 PM IST</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <span className="text-accent font-bold text-base">✉</span>
-                      <div>
-                        <span className="block text-white font-bold uppercase text-xs">Direct Inbox</span>
-                        <span>contact@buildnestnagpur.com</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-muted-luxury shrink-0">
+                <ShieldCheck className="w-4 h-4 text-primary" />
+                <span>24-Hour Principal Response Guarantee</span>
               </div>
-
             </div>
-          </div>
-        </section>
 
-        {/* Contact Form & Agency Info Grid */}
-        <section className="py-10 sm:py-14">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-              
-              <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-                <div className="bg-white p-6 sm:p-10 border border-border-luxury rounded-3xl shadow-3d-sm">
-                  <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight mb-2 text-text-luxury">
-                    Consultation Request
-                  </h2>
-                  <p className="text-xs sm:text-sm font-medium text-text-luxury/80 mb-6">
-                    Fill in your project details below and our principal team will connect within 24 hours.
-                  </p>
+            {/* Single Unified Contact Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch pt-8">
+              {/* Left Column: Studio Concierge & Direct Channels */}
+              <div className="lg:col-span-5 bg-text-luxury text-bg-luxury rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-white/10 shadow-3d-dark flex flex-col justify-between gap-6">
+                <div className="space-y-6">
+                  <div>
+                    <span className="text-[10px] font-mono tracking-[0.2em] text-accent uppercase font-bold block">
+                      Studio Headquarters
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
+                      Buildnest Design HQ
+                    </h2>
+                  </div>
 
-                {submitted ? (
-                  <div className="p-8 bg-text-luxury text-bg-luxury text-center space-y-4">
-                    <div className="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
-                      ✓
+                  <div className="space-y-5 text-sm">
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent shrink-0 mt-0.5">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block text-[10px] font-bold uppercase tracking-widest text-white/60">
+                          Address
+                        </span>
+                        <p className="text-xs sm:text-sm text-bg-luxury/90 leading-relaxed">
+                          Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada, Nagpur – 440015
+                        </p>
+                        <a
+                          href={DIRECTIONS_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-white transition-colors pt-0.5"
+                        >
+                          <span>View on Google Maps</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
                     </div>
-                    <h3 className="text-2xl font-bold text-white">Inquiry Received</h3>
-                    <p className="text-base text-bg-luxury font-medium max-w-md mx-auto leading-relaxed">
-                      Thank you for contacting Buildnest. Rohan Shahoo and our senior team will review your project requirements and reach out promptly.
+
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent shrink-0 mt-0.5">
+                        <Phone className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-widest text-white/60 mb-0.5">
+                          Direct Lines
+                        </span>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs sm:text-sm font-semibold">
+                          <a href="tel:+919424708016" className="text-white hover:text-accent transition-colors">
+                            +91 94247 08016
+                          </a>
+                          <span className="text-white/25">/</span>
+                          <a href="tel:+917122500000" className="text-white/80 hover:text-accent transition-colors">
+                            +91 712 2500000
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent shrink-0 mt-0.5">
+                        <Mail className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-widest text-white/60 mb-0.5">
+                          Email
+                        </span>
+                        <a
+                          href="mailto:contact@buildnestnagpur.com"
+                          className="font-mono text-xs sm:text-sm font-semibold text-white hover:text-accent transition-colors"
+                        >
+                          contact@buildnestnagpur.com
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent shrink-0 mt-0.5">
+                        <Clock className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-widest text-white/60 mb-0.5">
+                          Consultation Hours
+                        </span>
+                        <p className="text-xs sm:text-sm text-bg-luxury/90">
+                          Mon – Sat: 09:00 AM – 09:00 PM IST
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Embedded Map Box */}
+                <div className="relative flex-1 min-h-[180px] w-full p-[1.5px] rounded-2xl bg-gradient-to-br from-accent via-primary to-emerald-500/80 shadow-[0_10px_30px_-8px_rgba(15,92,105,0.45)] group">
+                  <div className="relative w-full h-full min-h-[177px] rounded-[14px] overflow-hidden bg-text-luxury">
+                    <iframe
+                      title="Buildnest - Nagpur Location Map"
+                      src={MAP_EMBED_URL}
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="w-full h-full min-h-[177px] border-0 saturate-[1.35] contrast-[1.06] brightness-[1.02] transition-transform duration-500 group-hover:scale-[1.015]"
+                    />
+                    <div className="pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-text-luxury/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-white shadow-md">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>Buildnest • Nagpur</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Action & Social Bar */}
+                <div className="pt-5 border-t border-white/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-widest transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp Direct</span>
+                  </a>
+
+                  <div className="flex items-center justify-center gap-2">
+                    <a
+                      href="https://www.instagram.com/buildnest_nagpur/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white/80 hover:text-white hover:border-[#ee2a7b] hover:bg-[#ee2a7b]/20 transition-all"
+                      aria-label="Instagram"
+                    >
+                      <InstagramIcon className="w-4 h-4" />
+                    </a>
+                    <a
+                      href="https://www.facebook.com/profile.php?id=61591824793874"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white/80 hover:text-white hover:border-[#1877F2] hover:bg-[#1877F2]/20 transition-all"
+                      aria-label="Facebook"
+                    >
+                      <FacebookIcon className="w-4 h-4" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/rohan-shahoo-880068423/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white/80 hover:text-white hover:border-[#0A66C2] hover:bg-[#0A66C2]/20 transition-all"
+                      aria-label="LinkedIn"
+                    >
+                      <LinkedinIcon className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Consultation Request Form */}
+              <div className="lg:col-span-7 bg-white border border-border-luxury rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-3d-sm flex flex-col justify-center">
+                {submitted ? (
+                  <div className="py-10 px-4 text-center space-y-4">
+                    <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 flex items-center justify-center mx-auto">
+                      <CheckCircle2 className="w-7 h-7" />
+                    </div>
+                    <h2 className="text-2xl font-bold text-text-luxury">
+                      Inquiry Received
+                    </h2>
+                    <p className="text-sm sm:text-base text-muted-luxury max-w-md mx-auto leading-relaxed">
+                      Thank you for reaching out to Buildnest. Rohan Shahoo and our senior design team will review your project brief and respond within 24 hours.
                     </p>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="mt-4 px-6 py-2.5 bg-accent text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-text-luxury transition-colors cursor-pointer"
+                      className="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-text-luxury text-bg-luxury text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors cursor-pointer"
                     >
-                      Send Another Message
+                      Send Another Inquiry
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="pb-1">
+                      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-text-luxury">
+                        Consultation Request
+                      </h2>
+                      <p className="text-xs sm:text-sm text-muted-luxury mt-1">
+                        Share your plot details, scope, and timeline for a tailored architectural brief.
+                      </p>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-text-luxury mb-1.5">
-                          Your Full Name *
+                        <label htmlFor="contact-name" className="block text-[11px] font-bold uppercase tracking-wider text-text-luxury mb-1.5">
+                          Full Name *
                         </label>
                         <input
+                          id="contact-name"
                           type="text"
                           required
                           placeholder="e.g. Rajesh Sharma"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-xs font-semibold text-text-luxury focus:outline-none focus:border-accent"
+                          className="w-full rounded-xl bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-sm text-text-luxury placeholder:text-muted-luxury/60 focus:outline-none focus:border-accent transition-colors"
                         />
                       </div>
+
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-text-luxury mb-1.5">
+                        <label htmlFor="contact-phone" className="block text-[11px] font-bold uppercase tracking-wider text-text-luxury mb-1.5">
                           Phone Number *
                         </label>
                         <input
+                          id="contact-phone"
                           type="tel"
                           required
                           placeholder="+91 94247 08016"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-xs font-semibold text-text-luxury focus:outline-none focus:border-accent"
+                          className="w-full rounded-xl bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-sm text-text-luxury placeholder:text-muted-luxury/60 focus:outline-none focus:border-accent transition-colors"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-text-luxury mb-1.5">
+                        <label htmlFor="contact-email" className="block text-[11px] font-bold uppercase tracking-wider text-text-luxury mb-1.5">
                           Email Address
                         </label>
                         <input
+                          id="contact-email"
                           type="email"
                           placeholder="name@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-xs font-semibold text-text-luxury focus:outline-none focus:border-accent"
+                          className="w-full rounded-xl bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-sm text-text-luxury placeholder:text-muted-luxury/60 focus:outline-none focus:border-accent transition-colors"
                         />
                       </div>
+
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-text-luxury mb-1.5">
+                        <label htmlFor="contact-location" className="block text-[11px] font-bold uppercase tracking-wider text-text-luxury mb-1.5">
                           Project Location
                         </label>
                         <input
+                          id="contact-location"
                           type="text"
                           placeholder="e.g. Civil Lines, Nagpur"
                           value={formData.location}
                           onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                          className="w-full bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-xs font-semibold text-text-luxury focus:outline-none focus:border-accent"
+                          className="w-full rounded-xl bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-sm text-text-luxury placeholder:text-muted-luxury/60 focus:outline-none focus:border-accent transition-colors"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-text-luxury mb-1.5">
+                        <label htmlFor="contact-service" className="block text-[11px] font-bold uppercase tracking-wider text-text-luxury mb-1.5">
                           Service Required
                         </label>
                         <select
+                          id="contact-service"
                           value={formData.serviceType}
                           onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                          className="w-full bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-xs font-semibold text-text-luxury focus:outline-none focus:border-accent"
+                          className="w-full rounded-xl bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-sm text-text-luxury focus:outline-none focus:border-accent transition-colors cursor-pointer"
                         >
-                          <option>Architectural Design & Build</option>
+                          <option>Architectural Design &amp; Build</option>
                           <option>Turnkey Civil Construction</option>
                           <option>Custom Interior Design</option>
                           <option>Commercial Tower / Elevation</option>
@@ -301,13 +369,14 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-text-luxury mb-1.5">
+                        <label htmlFor="contact-budget" className="block text-[11px] font-bold uppercase tracking-wider text-text-luxury mb-1.5">
                           Investment Budget
                         </label>
                         <select
+                          id="contact-budget"
                           value={formData.budgetRange}
                           onChange={(e) => setFormData({ ...formData, budgetRange: e.target.value })}
-                          className="w-full bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-xs font-semibold text-text-luxury focus:outline-none focus:border-accent"
+                          className="w-full rounded-xl bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-sm text-text-luxury focus:outline-none focus:border-accent transition-colors cursor-pointer"
                         >
                           <option>₹50 Lakhs - ₹1 Crore</option>
                           <option>₹1 Crore - ₹2.5 Crores</option>
@@ -318,177 +387,38 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-text-luxury mb-1.5">
-                        Project Overview & Timeline
+                      <label htmlFor="contact-message" className="block text-[11px] font-bold uppercase tracking-wider text-text-luxury mb-1.5">
+                        Project Overview &amp; Timeline
                       </label>
                       <textarea
+                        id="contact-message"
                         rows={3}
-                        placeholder="Tell us about your plot area, architectural style preference, or target completion date..."
+                        placeholder="Plot dimensions, architectural style, or target possession timeline..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-xs font-semibold text-text-luxury focus:outline-none focus:border-accent"
+                        className="w-full rounded-xl bg-bg-luxury border border-border-luxury px-3.5 py-2.5 text-sm text-text-luxury placeholder:text-muted-luxury/60 focus:outline-none focus:border-accent transition-colors resize-none"
                       />
                     </div>
 
-                    <button
-                      type="submit"
-                      className="w-full py-3.5 bg-text-luxury text-bg-luxury font-bold text-xs uppercase tracking-[0.2em] hover:bg-accent hover:text-white transition-all duration-300 shadow-md card-3d-lift translate-z-30"
-                    >
-                      Submit Consultation Inquiry
-                    </button>
+                    <div className="pt-1 space-y-3">
+                      <button
+                        type="submit"
+                        className="w-full py-3.5 px-6 rounded-xl bg-text-luxury text-bg-luxury font-bold text-xs uppercase tracking-[0.18em] hover:bg-accent hover:text-white transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <span>Submit Consultation Request</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+
+                      <p className="text-[11px] text-center text-muted-luxury font-medium">
+                        100% Fixed BOQ Cost Guarantee • End-to-End NMC / NIT / MRDA Sanctions
+                      </p>
+                    </div>
                   </form>
                 )}
-                </div>
-
-                {/* Map Box in Left Column */}
-                <MapBox variant="light" mapHeightClass="h-[210px] sm:h-[230px]" />
               </div>
-
-              {/* Right Column: Agency Info Cards & WhatsApp */}
-              <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-                
-                {/* Office Card */}
-                <div className="p-6 sm:p-8 bg-text-luxury text-bg-luxury space-y-5 rounded-3xl border border-white/10 shadow-3d-dark">
-                    <div className="translate-z-10">
-                      <span className="text-[10px] font-mono tracking-widest text-accent uppercase block mb-1 font-bold">
-                        Headquarters // Agency
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-white">Buildnest Nagpur</h3>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-bg-luxury font-medium">
-                      <div>
-                        <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Agency Address</span>
-                        <p>Plot No. 8, Panchtara Society, Behind Orivision Hospital, Manish Nagar, Somalwada, Nagpur – 440015</p>
-                      </div>
-
-                      <div>
-                        <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Direct Lines</span>
-                        <p className="font-mono font-bold text-accent">+91 94247 08016 / +91 712 2500000</p>
-                      </div>
-
-                      <div>
-                        <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Email Inquiries</span>
-                        <p className="font-mono text-bg-luxury font-bold">contact@buildnestnagpur.com</p>
-                      </div>
-
-                      <div>
-                        <span className="block font-bold text-white uppercase tracking-wider text-[10px] mb-1">Working Hours</span>
-                        <p>Mon - Sat: 09:00 AM - 09:00 PM IST</p>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-white/20 flex flex-col sm:flex-row items-center gap-4">
-                      <a
-                        href="https://wa.me/919424708016?text=Hello%20Buildnest%20Team,%20I%20would%20like%20to%20inquire%20about%20a%20new%20project."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto flex-grow text-center py-3 bg-accent text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-text-luxury transition-all rounded-xl"
-                      >
-                        Chat Directly on WhatsApp
-                      </a>
-                      <div className="flex gap-2.5 shrink-0 w-full sm:w-auto justify-center">
-                        <a
-                          href="https://www.instagram.com/buildnest_nagpur/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-10 h-10 rounded-xl border border-[#e1306c]/30 flex items-center justify-center text-[#e1306c] hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] hover:text-white hover:border-transparent hover:shadow-[0_0_15px_rgba(238,42,123,0.4)] transition-all duration-300 ease-out"
-                          aria-label="Instagram"
-                        >
-                          <InstagramIcon className="w-4 h-4" />
-                        </a>
-                        <a
-                          href="https://www.facebook.com/profile.php?id=61591824793874"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-10 h-10 rounded-xl border border-[#1877F2]/30 flex items-center justify-center text-[#1877F2] hover:bg-[#1877F2] hover:text-white hover:border-transparent hover:shadow-[0_0_15px_rgba(24,119,242,0.4)] transition-all duration-300 ease-out"
-                          aria-label="Facebook"
-                        >
-                          <FacebookIcon className="w-4 h-4" />
-                        </a>
-                        <a
-                          href="https://www.linkedin.com/in/rohan-shahoo-880068423/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-10 h-10 rounded-xl border border-[#0A66C2]/30 flex items-center justify-center text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:border-transparent hover:shadow-[0_0_15px_rgba(10,102,194,0.4)] transition-all duration-300 ease-out"
-                          aria-label="LinkedIn"
-                        >
-                          <LinkedinIcon className="w-4 h-4" />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                {/* Agency Experience & Appointment Box */}
-                <div className="p-6 sm:p-7 bg-white border border-border-luxury rounded-3xl shadow-3d-md space-y-3">
-                  <div className="flex items-center gap-2 text-accent">
-                    <span className="text-base">🏛</span>
-                    <span className="text-xs font-bold tracking-widest uppercase block">
-                      Agency Client Experience
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-medium text-text-luxury leading-relaxed">
-                    Our flagship Nagpur design agency features tactile material display walls, stone sample boards, lighting mockups, and private client meeting suites. Prior appointment is recommended for dedicated architect consultation time.
-                  </p>
-                </div>
-
-                {/* Turnkey Assurance Card */}
-                <div className="p-6 sm:p-7 bg-white border border-border-luxury rounded-3xl shadow-3d-md space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-600">
-                    <span className="text-base">🛡</span>
-                    <span className="text-xs font-bold tracking-widest uppercase block">
-                      Commitment & Standards
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 text-xs font-mono font-bold text-text-luxury">
-                    <div className="p-2.5 bg-bg-luxury/60 border border-border-luxury/50 rounded-xl">
-                      <span className="text-accent block text-[10px]">100% FIXED</span>
-                      <span>BOQ Cost Guarantee</span>
-                    </div>
-                    <div className="p-2.5 bg-bg-luxury/60 border border-border-luxury/50 rounded-xl">
-                      <span className="text-emerald-600 block text-[10px]">END-TO-END</span>
-                      <span>NMC/NIT/MRDA Sanctions</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-
             </div>
           </div>
         </section>
-
-        {/* FAQs Accordion */}
-        <section className="py-12 bg-white border-t border-border-luxury">
-          <div className="mx-auto max-w-4xl px-5 sm:px-10">
-            <div className="text-center mb-10">
-              <span className="text-xs font-bold tracking-[0.2em] text-accent uppercase block mb-2">
-                Frequently Asked Questions
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-text-luxury">Everything You Need To Know</h2>
-            </div>
-
-            <div className="space-y-4">
-              {FAQS.map((faq, idx) => (
-                <div key={idx} className="border border-border-luxury">
-                  <button
-                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full p-6 text-left flex items-center justify-between font-bold text-base sm:text-lg text-text-luxury hover:text-accent transition-colors"
-                  >
-                    <span>{faq.q}</span>
-                    <span className="text-2xl font-mono ml-4 text-accent">{openFaq === idx ? "−" : "+"}</span>
-                  </button>
-                  {openFaq === idx && (
-                    <div className="px-6 pb-6 text-base font-medium text-text-luxury leading-relaxed border-t border-border-luxury pt-4">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
       </main>
       <Footer />
     </>

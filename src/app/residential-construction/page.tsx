@@ -62,9 +62,9 @@ export default function ResidentialConstructionPage() {
       />
       <Navbar />
 
-      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-28 pb-20">
+      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px] pb-16 sm:pb-20">
         {/* Service Hero Header */}
-        <section className="relative py-16 lg:py-24 bg-text-luxury text-bg-luxury border-b border-white/10 overflow-hidden">
+        <section className="relative py-10 sm:py-14 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
             <div className="absolute inset-0 blueprint-grid opacity-[0.08]" />
             <div className="absolute -top-30 right-10 w-[500px] h-[500px] bg-primary/20 rounded-full blur-3xl" />
@@ -75,7 +75,7 @@ export default function ResidentialConstructionPage() {
               <span className="px-4 py-1.5 bg-white/10 border border-white/20 text-accent font-mono text-xs uppercase tracking-widest">
                 Residential Services // 02
               </span>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
+              <h1 className="text-[clamp(2rem,4.5vw,4rem)] font-extrabold tracking-tight leading-[1.02] text-white">
                 Complete Home <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
                   Construction.
@@ -89,7 +89,7 @@ export default function ResidentialConstructionPage() {
         </section>
 
         {/* Section 1: Detailed Overview */}
-        <section className="py-16 sm:py-24 border-b border-border-luxury/50">
+        <section className="section-shell border-b border-border-luxury/50">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-7 space-y-6">
@@ -127,7 +127,7 @@ export default function ResidentialConstructionPage() {
         </section>
 
         {/* Section 2: Process */}
-        <section className="py-16 sm:py-24 bg-text-luxury text-bg-luxury border-b border-white/10">
+        <section className="section-shell bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="max-w-2xl mb-12 sm:mb-16">
               <span className="text-xs font-mono text-accent uppercase tracking-widest block mb-3 font-bold">
@@ -155,7 +155,7 @@ export default function ResidentialConstructionPage() {
         </section>
 
         {/* Section 3: Related Projects */}
-        <section className="py-16 sm:py-24">
+        <section className="section-shell">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="max-w-3xl mb-12 sm:mb-16">
               <span className="text-xs font-mono text-accent uppercase tracking-widest block mb-3 font-bold">

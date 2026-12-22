@@ -31,8 +31,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-[84px] sm:h-[92px] bg-[#080808] border-b border-white/10">
-        <div className="mx-auto h-full max-w-[1440px] px-4 sm:px-10 lg:px-16 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 z-50 h-[76px] sm:h-[84px] bg-[#080808] border-b border-white/10">
+        <div className="container-shell h-full flex items-center justify-between">
           <Link
             href="/"
             className="relative z-50 flex items-center gap-2.5 min-[390px]:gap-3.5 sm:gap-5 group/logo"
@@ -44,7 +44,7 @@ export default function Navbar() {
                 alt="Buildnest Logo"
                 width={112}
                 height={100}
-                className="h-8.5 min-[390px]:h-10.5 sm:h-12 md:h-14 w-auto object-contain"
+                className="h-8 min-[390px]:h-9.5 sm:h-11 md:h-12 w-auto object-contain"
                 priority
               />
             </div>
@@ -59,7 +59,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -87,7 +87,7 @@ export default function Navbar() {
             <div className="hidden sm:flex">
               <Link
                 href="/contact"
-                className="border border-[#B77A43] bg-[#B77A43] px-6 py-3 text-[11px] font-bold tracking-[0.14em] uppercase text-white transition-colors duration-200 hover:bg-transparent hover:text-[#B77A43]"
+                className="border border-[#B77A43] bg-[#B77A43] px-4 xl:px-6 py-2.5 xl:py-3 text-[11px] font-bold tracking-[0.12em] xl:tracking-[0.14em] uppercase text-white whitespace-nowrap transition-colors duration-200 hover:bg-transparent hover:text-[#B77A43]"
               >
                 Start Your Project
               </Link>
@@ -127,7 +127,7 @@ export default function Navbar() {
       </header>
 
       {isOpen && (
-        <div className="fixed inset-0 z-40 flex flex-col justify-between bg-[#080808] text-white px-5 sm:px-10 pt-24 pb-6 lg:hidden overflow-y-auto">
+        <div className="fixed inset-0 z-40 flex flex-col justify-between bg-[#080808] text-white px-5 sm:px-10 pt-22 pb-6 lg:hidden overflow-y-auto">
           <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />

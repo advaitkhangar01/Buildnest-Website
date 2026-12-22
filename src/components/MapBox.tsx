@@ -77,7 +77,7 @@ export default function MapBox({
               {title}
             </h3>
             <p
-              className={`text-[11px] sm:text-xs font-medium line-clamp-1 ${
+              className={`text-[11px] sm:text-xs font-medium leading-snug ${
                 isDark ? "text-white/70" : "text-text-luxury/70"
               }`}
             >

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PROCESS_STEPS, ProcessStep } from "@/data/processData";
 
 function ProcessStepIcon({ type }: { type: ProcessStep["iconType"] }) {
@@ -60,32 +61,57 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="relative bg-white border-b border-border-luxury/60 py-14 sm:py-20 lg:py-28"
+      className="relative bg-white border-b border-border-luxury/60 section-shell"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
+      <div className="container-shell">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 lg:mb-10">
           <div className="max-w-[640px]">
-            <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3 mb-3">
+            <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3 mb-2.5">
               <span className="w-6 h-[1px] bg-accent inline-block" />
               04 / How We Work
             </span>
-            <h2 className="section-heading text-[clamp(32px,4.5vw,48px)] text-text-luxury leading-[1.1] font-bold">
+            <h2 className="section-heading text-[clamp(28px,3.6vw,46px)] text-text-luxury leading-[1.1] font-bold">
               From Plot to Key Handover.
             </h2>
           </div>
 
           <p className="text-muted-luxury text-sm sm:text-base font-light max-w-[42ch] leading-relaxed">
-            Six structured engineering and execution phases with fixed milestones and transparent deliverables.
+            Five structured engineering and execution phases with fixed milestones and transparent deliverables.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {PROCESS_STEPS.map((step) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 lg:gap-6">
+          {PROCESS_STEPS.map((step, idx) => (
             <div
               key={step.num}
-              className="p-6 sm:p-8 rounded-2xl border border-border-luxury bg-bg-luxury/40 hover:bg-white hover:shadow-3d-md transition-all duration-200 flex flex-col gap-5 text-left relative"
+              className={`group p-5 sm:p-6 rounded-2xl border border-border-luxury bg-bg-luxury hover:bg-white hover:shadow-3d-md transition-all duration-200 flex flex-col gap-3.5 text-left relative overflow-hidden ${
+                idx < 3 ? "lg:col-span-2" : "lg:col-span-3"
+              } ${idx === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}
             >
-              <div className="flex items-center justify-between">
+              {/* Monochrome comic-style tile background with tint and fade overlay */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-0 z-0"
+              >
+                <Image
+                  src={step.bgImage}
+                  alt=""
+                  fill
+                  sizes={
+                    idx < 3
+                      ? "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      : "(max-width: 768px) 100vw, 50vw"
+                  }
+                  className="object-cover object-center grayscale contrast-125 opacity-[0.18] group-hover:opacity-[0.24] group-hover:scale-[1.03] transition-all duration-500"
+                />
+                {/* Warm architectural tint overlay */}
+                <div className="absolute inset-0 bg-accent/[0.08] mix-blend-multiply" />
+                {/* Directional fade overlay to preserve text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-br from-bg-luxury/95 via-bg-luxury/80 to-bg-luxury/40 group-hover:from-white/95 group-hover:via-white/80 group-hover:to-white/40 transition-colors duration-200" />
+                <div className="absolute inset-0 bg-gradient-to-t from-bg-luxury/90 via-transparent to-bg-luxury/60 group-hover:from-white/90 group-hover:to-white/60 transition-colors duration-200" />
+              </div>
+
+              <div className="relative z-10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="w-9 h-9 rounded-full border border-border-luxury bg-white flex items-center justify-center text-xs font-mono font-bold text-text-luxury">
                     {step.num}
@@ -99,7 +125,7 @@ export default function Process() {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-2">
+              <div className="relative z-10 flex flex-col gap-2">
                 <h3 className="text-[20px] sm:text-[22px] font-bold tracking-tight text-text-luxury font-heading leading-tight">
                   {step.title}
                 </h3>
@@ -108,8 +134,8 @@ export default function Process() {
                 </p>
               </div>
 
-              <div className="h-[1px] bg-border-luxury mt-auto" />
-              <div className="flex flex-col gap-2">
+              <div className="relative z-10 h-[1px] bg-border-luxury mt-auto" />
+              <div className="relative z-10 flex flex-col gap-2">
                 <span className="text-[11px] font-bold tracking-[0.14em] text-accent uppercase">
                   Key Deliverables
                 </span>

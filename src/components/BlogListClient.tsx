@@ -12,12 +12,9 @@ interface BlogListClientProps {
   posts: BlogPostSummary[];
 }
 
-const PAGE_SIZE = 12;
-
 export default function BlogListClient({ posts }: BlogListClientProps) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const featuredPost = posts.find((p) => p.featured) || posts[0];
 
@@ -35,20 +32,16 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
     });
   }, [posts, activeCategory, searchQuery]);
 
-  const visiblePosts = filteredPosts.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredPosts.length;
-
   const handleCategoryChange = (value: string) => {
     setActiveCategory(value);
-    setVisibleCount(PAGE_SIZE);
   };
 
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-24 pb-20">
-        <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 relative z-10">
+      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px] pb-16 sm:pb-20">
+        <section className="relative py-10 lg:py-14 bg-text-luxury text-bg-luxury border-b border-white/10">
+          <div className="container-shell relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-accent font-mono text-xs uppercase tracking-[0.2em]">
@@ -151,8 +144,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           </div>
         </section>
 
-        <section className="py-5 border-b border-border-luxury/60 bg-bg-luxury sticky top-[88px] z-30">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <section className="py-4 border-b border-border-luxury/60 bg-bg-luxury sticky top-[76px] sm:top-[84px] z-30">
+          <div className="container-shell flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
               {BLOG_CATEGORIES.map((cat) => (
                 <button
@@ -177,7 +170,6 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  setVisibleCount(PAGE_SIZE);
                 }}
                 className="w-full bg-white border border-border-luxury px-4 py-2.5 text-sm font-medium text-text-luxury focus:outline-none focus:border-accent transition-colors"
               />
@@ -195,31 +187,30 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           </div>
         </section>
 
-        <section className="py-12 sm:py-16">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-            {visiblePosts.length > 0 ? (
-              <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                  {visiblePosts.map((post) => (
+        <section className="section-shell-compact">
+          <div className="container-shell">
+            {filteredPosts.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                {filteredPosts.map((post) => (
                     <article
                       key={post.id}
                       className="group flex flex-col bg-white border border-border-luxury rounded-2xl overflow-hidden shadow-3d-sm hover:shadow-3d-md transition-shadow duration-200 h-full"
                     >
-                      <Link href={`/blog/${post.slug}`} className="relative block overflow-hidden bg-bg-luxury">
-                        <AdaptiveImage
+                      <Link href={`/blog/${post.slug}`} className="relative block w-full aspect-[16/10] overflow-hidden bg-bg-luxury shrink-0">
+                        <Image
                           src={post.heroImage}
                           alt={post.title}
+                          fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                        >
-                          <div className="absolute top-4 left-4 bg-text-luxury text-bg-luxury px-3 py-1 text-xs font-bold tracking-widest uppercase rounded-md">
-                            {post.category}
-                          </div>
+                          className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute top-3.5 left-3.5 bg-text-luxury text-bg-luxury px-3 py-1 text-xs font-bold tracking-widest uppercase rounded-md z-10">
+                          {post.category}
+                        </div>
 
-                          <div className="absolute bottom-4 right-4 bg-black/75 text-white px-2.5 py-0.5 text-[10px] font-mono tracking-wider rounded">
-                            {post.readTime}
-                          </div>
-                        </AdaptiveImage>
+                        <div className="absolute bottom-3.5 right-3.5 bg-black/75 text-white px-2.5 py-0.5 text-[10px] font-mono tracking-wider rounded z-10">
+                          {post.readTime}
+                        </div>
                       </Link>
 
                       <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
@@ -231,7 +222,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                           </div>
 
                           <Link href={`/blog/${post.slug}`}>
-                            <h3 className="text-xl font-extrabold text-text-luxury group-hover:text-accent transition-colors line-clamp-2 leading-snug">
+                            <h3 className="text-xl font-extrabold text-text-luxury group-hover:text-accent transition-colors leading-snug">
                               {post.title}
                             </h3>
                           </Link>
@@ -269,20 +260,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                       </div>
                     </article>
                   ))}
-                </div>
-
-                {hasMore && (
-                  <div className="mt-12 flex justify-center">
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                      className="px-8 py-3.5 bg-text-luxury text-bg-luxury text-xs font-bold tracking-[0.14em] uppercase hover:bg-accent transition-colors cursor-pointer"
-                    >
-                      Load More Articles ({filteredPosts.length - visibleCount} remaining)
-                    </button>
-                  </div>
-                )}
-              </>
+              </div>
             ) : (
               <div className="py-16 text-center border border-dashed border-border-luxury">
                 <p className="text-xl text-text-luxury font-bold">No blog posts match your criteria.</p>
@@ -291,7 +269,6 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   onClick={() => {
                     setActiveCategory("all");
                     setSearchQuery("");
-                    setVisibleCount(PAGE_SIZE);
                   }}
                   className="mt-4 px-6 py-2.5 bg-text-luxury text-bg-luxury text-xs uppercase tracking-widest font-bold hover:bg-accent transition-colors cursor-pointer"
                 >

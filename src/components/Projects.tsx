@@ -1,110 +1,85 @@
 import Link from "next/link";
 import AdaptiveImage from "@/components/AdaptiveImage";
+import { PROJECTS_DATA, type ProjectData } from "@/data/projectsData";
 
-const projects = [
+const ROW_ONE_PROJECTS = [
   {
-    title: "Ashirwad Nagar Modern G+2 Residence",
     slug: "ashirwad-nagar",
-    category: "Contemporary Residence",
-    image: "/images/projects/ashirwad-nagar/elevation.webp",
-    location: "Ashirwad Nagar, Nagpur",
+    colClass: "sm:col-span-1 lg:col-span-3",
+    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
   },
   {
-    title: "Govt. Press Society Corner Mixed-Use",
     slug: "govt-press-society-dhaba",
-    category: "Mixed-Use Building",
-    image: "/images/projects/govt-press-society-dhaba/elevation.webp",
-    location: "Dhaba, Nagpur",
+    colClass: "sm:col-span-1 lg:col-span-4",
+    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
   },
   {
-    title: "Jaitala Stilt + 3 Urban Residence",
-    slug: "jaitala",
-    category: "Urban Residence",
-    image: "/images/projects/jaitala/elevation.webp",
-    location: "Jaitala, Nagpur",
-  },
-  {
-    title: "New Amar Nagar Sculptural Villa",
-    slug: "new-amar-nagar",
-    category: "Luxury Villa",
-    image: "/images/projects/new-amar-nagar/elevation.webp",
-    location: "New Amar Nagar, Nagpur",
-  },
-  {
-    title: "Koradi Corner Commercial & Residences",
-    slug: "koradi",
-    category: "Mixed-Use Building",
-    image: "/images/projects/koradi/elevation.webp",
-    location: "Koradi, Nagpur",
-  },
-  {
-    title: "Manewada Square Curved Facade Home",
     slug: "manewada-square",
-    category: "Contemporary Villa",
-    image: "/images/projects/manewada-square/elevation.webp",
-    location: "Manewada Square, Nagpur",
+    colClass: "sm:col-span-2 lg:col-span-5",
+    sizes: "(max-width: 1024px) 100vw, 42vw",
   },
-  {
-    title: "Uday Nagar Jaali Tower Residence",
-    slug: "uday-nagar",
-    category: "Modern Residence",
-    image: "/images/projects/uday-nagar/elevation.webp",
-    location: "Uday Nagar, Nagpur",
-  },
-];
+] as const;
 
-type ProjectCardItem = (typeof projects)[number];
+const ROW_TWO_SLUGS = ["jaitala", "new-amar-nagar", "koradi", "uday-nagar"] as const;
 
-function ProjectShowcaseCard({
+function getProject(slug: string): ProjectData {
+  const project = PROJECTS_DATA[slug];
+  if (!project) {
+    throw new Error(`Missing project data for slug: ${slug}`);
+  }
+  return project;
+}
+
+function ProjectGalleryCard({
   project,
   sizes,
-  compact = false,
+  className = "",
 }: {
-  project: ProjectCardItem;
+  project: ProjectData;
   sizes: string;
-  compact?: boolean;
+  className?: string;
 }) {
   return (
-    <Link href={`/projects/${project.slug}`} className="block cursor-pointer h-full">
-      <div className="relative w-full overflow-hidden rounded-2xl bg-border-luxury group shadow-3d-md border border-border-luxury">
+    <Link
+      href={`/projects/${project.slug}`}
+      className={`group flex flex-col h-full rounded-2xl overflow-hidden bg-white border border-border-luxury shadow-3d-sm hover:shadow-3d-md hover:border-accent/40 transition-all duration-300 ${className}`}
+    >
+      <div className="w-full bg-bg-luxury overflow-hidden border-b border-border-luxury/60">
         <AdaptiveImage
-          src={project.image}
+          src={project.heroImage}
           alt={project.title}
           sizes={sizes}
-          imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-        >
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
-        </AdaptiveImage>
+          imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        />
+      </div>
 
-        <div
-          className={`absolute bottom-0 left-0 right-0 flex flex-col justify-end text-bg-luxury z-10 ${
-            compact ? "p-4 sm:p-6" : "p-5 sm:p-8"
-          }`}
-        >
-          <span className="text-[11px] sm:text-xs font-bold tracking-[0.15em] text-accent uppercase mb-1">
-            {project.category}
-          </span>
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2 text-[10.5px] font-bold tracking-[0.14em] uppercase">
+            <span className="text-accent">{project.category}</span>
+            <span className="text-muted-luxury">{project.area}</span>
+          </div>
 
-          <h3
-            className={`font-bold tracking-tight text-white font-heading mb-1.5 ${
-              compact ? "text-[18px] sm:text-[22px]" : "text-[20px] sm:text-[26px]"
-            }`}
-          >
+          <h3 className="text-[17px] sm:text-[18px] font-bold tracking-tight text-text-luxury font-heading leading-snug group-hover:text-accent transition-colors">
             {project.title}
           </h3>
+        </div>
 
-          <div className="flex items-center justify-between text-bg-luxury/90">
-            <span className="text-xs sm:text-sm font-medium tracking-wide">
-              {project.location}
-            </span>
+        <div className="pt-2.5 border-t border-border-luxury/70 flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-muted-luxury truncate">
+            {project.location}
+          </span>
 
-            <span className="text-[11px] font-bold tracking-[0.15em] text-white uppercase flex items-center gap-1.5">
-              Explore
-              <svg className="w-3.5 h-3.5 stroke-white" fill="none" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </span>
-          </div>
+          <span className="text-[11px] font-bold tracking-[0.14em] text-text-luxury group-hover:text-accent uppercase flex items-center gap-1.5 shrink-0 transition-colors">
+            Explore
+            <svg
+              className="w-3.5 h-3.5 stroke-current transition-transform duration-200 group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
         </div>
       </div>
     </Link>
@@ -115,16 +90,16 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-12 sm:py-16 lg:py-28 bg-bg-luxury border-b border-border-luxury/60"
+      className="relative section-shell bg-bg-luxury border-b border-border-luxury/60"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-12">
-          <div className="flex flex-col gap-4 max-w-[640px]">
+      <div className="container-shell">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 lg:mb-10">
+          <div className="flex flex-col gap-3 max-w-[640px]">
             <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3">
               <span className="w-6 h-[1px] bg-accent inline-block" />
               03 / Our Work
             </span>
-            <h2 className="section-heading text-[clamp(32px,4.5vw,52px)] text-text-luxury leading-[1.1] font-bold">
+            <h2 className="section-heading text-[clamp(28px,3.6vw,48px)] text-text-luxury leading-[1.1] font-bold">
               Built Across Nagpur. Real Homes, Real Craft.
             </h2>
           </div>
@@ -145,51 +120,27 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <div className="lg:col-span-5">
-            <ProjectShowcaseCard
-              project={projects[0]}
-              sizes="(max-width: 1024px) 100vw, 42vw"
-            />
+        <div className="space-y-5 sm:space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+            {ROW_ONE_PROJECTS.map(({ slug, colClass, sizes }) => (
+              <ProjectGalleryCard
+                key={slug}
+                project={getProject(slug)}
+                sizes={sizes}
+                className={colClass}
+              />
+            ))}
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-6 lg:gap-8">
-            <ProjectShowcaseCard
-              project={projects[1]}
-              sizes="(max-width: 1024px) 100vw, 58vw"
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 items-start">
-              <ProjectShowcaseCard
-                project={projects[2]}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 29vw"
-                compact
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+            {ROW_TWO_SLUGS.map((slug) => (
+              <ProjectGalleryCard
+                key={slug}
+                project={getProject(slug)}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
-              <ProjectShowcaseCard
-                project={projects[3]}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 29vw"
-                compact
-              />
-            </div>
+            ))}
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-6 lg:mt-8 items-start">
-          <ProjectShowcaseCard
-            project={projects[4]}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            compact
-          />
-          <ProjectShowcaseCard
-            project={projects[5]}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            compact
-          />
-          <ProjectShowcaseCard
-            project={projects[6]}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            compact
-          />
         </div>
       </div>
     </section>

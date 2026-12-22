@@ -28,21 +28,21 @@ export default function MobileQuickBar() {
           href="https://wa.me/919424708016?text=Hello%20Buildnest%20Team,%20I%20would%20like%20to%20inquire%20about%20a%20new%20project."
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 py-2.5 px-2 min-[375px]:px-3 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-white text-[10px] min-[375px]:text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+          className="flex-1 py-2.5 px-2 min-[375px]:px-2.5 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-white text-[10px] min-[375px]:text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1 whitespace-nowrap transition-colors"
         >
           <span>💬</span> WhatsApp
         </a>
 
         <a
           href="tel:+919424708016"
-          className="flex-1 py-2.5 px-2 min-[375px]:px-3 bg-white/10 hover:bg-white/20 rounded-xl text-white text-[10px] min-[375px]:text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors border border-white/10"
+          className="flex-1 py-2.5 px-2 min-[375px]:px-2.5 bg-white/10 hover:bg-white/20 rounded-xl text-white text-[10px] min-[375px]:text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1 whitespace-nowrap transition-colors border border-white/10"
         >
-          <span>📞</span> Call Agency
+          <span>📞</span> Call Us
         </a>
 
         <Link
           href="/contact"
-          className="py-2.5 px-2.5 min-[375px]:px-3.5 bg-accent hover:bg-accent/90 rounded-xl text-white text-[10px] min-[375px]:text-[11px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors shrink-0"
+          className="py-2.5 px-2.5 min-[375px]:px-3 bg-accent hover:bg-accent/90 rounded-xl text-white text-[10px] min-[375px]:text-[11px] font-bold tracking-wider uppercase flex items-center justify-center whitespace-nowrap transition-colors shrink-0"
         >
           Inquire ↗
         </Link>

@@ -121,7 +121,7 @@ export default async function BlogDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
       <Navbar />
-      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-28 pb-20">
+      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px] pb-16 sm:pb-20">
         
         {/* Article Hero Theater */}
         <section className="relative bg-text-luxury text-bg-luxury border-b border-white/10 pt-16 pb-20 overflow-hidden">

@@ -86,7 +86,7 @@ const FooterColumn = React.memo(({ title, links }: { title: string; links: LinkI
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex flex-col text-left border-b sm:border-b-0 border-border-luxury/40 pb-4 sm:pb-0">
+    <div className="flex flex-col text-left border-b sm:border-b-0 border-border-luxury/40 pb-3 sm:pb-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between py-2 sm:py-0 text-left sm:cursor-default cursor-pointer focus:outline-none"
@@ -98,7 +98,7 @@ const FooterColumn = React.memo(({ title, links }: { title: string; links: LinkI
         <span className="text-sm font-mono text-accent sm:hidden">{isOpen ? "−" : "+"}</span>
       </button>
       
-      <ul className={`flex-col gap-2.5 mt-3 sm:mt-4 ${isOpen ? "flex" : "hidden sm:flex"}`}>
+      <ul className={`flex-col gap-2 mt-2.5 sm:mt-3 ${isOpen ? "flex" : "hidden sm:flex"}`}>
         {links.map((link) => (
           <li key={link.name} className="leading-none">
             <UnderlineLink href={link.href}>{link.name}</UnderlineLink>
@@ -114,10 +114,10 @@ const InlineLinkList = React.memo(({ title, links }: { title: string; links: Lin
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex flex-col text-left border-b sm:border-b-0 border-border-luxury/40 pb-4 sm:pb-0">
+    <div className="flex flex-col text-left border-b sm:border-b-0 border-border-luxury/40 pb-3 sm:pb-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between border-b border-border-luxury/60 pb-2 text-left sm:cursor-default cursor-pointer focus:outline-none"
+        className="w-full flex items-center justify-between sm:border-b sm:border-border-luxury/60 py-2 sm:pt-0 sm:pb-2 text-left sm:cursor-default cursor-pointer focus:outline-none"
         aria-expanded={isOpen}
       >
         <h3 className="text-[11px] font-semibold tracking-[0.2em] text-text-luxury uppercase">
@@ -149,9 +149,9 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-white text-text-luxury border-t border-border-luxury/80 z-10">
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 pt-16 pb-32 sm:py-20 lg:py-24 flex flex-col gap-14 relative z-10">
+      <div className="container-shell pt-10 pb-28 sm:py-12 lg:py-14 flex flex-col gap-6 sm:gap-8 lg:gap-10 relative z-10">
         {/* ROW 1: COMPANY CARD + MAIN COLUMNS */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
           <div className="md:col-span-4 flex flex-col gap-6 text-left">
             <Link href="#home" className="flex items-center gap-4 sm:gap-5 group/logo w-fit">
               <Image
@@ -212,7 +212,7 @@ export default function Footer() {
             <FooterColumn title="Quick Links" links={QUICK_LINKS} />
           </div>
 
-          <div className="md:col-span-5 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-10">
+          <div className="md:col-span-5 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
             {SERVICE_GROUPS.map((group) => (
               <FooterColumn key={group.title} title={group.title} links={group.items} />
             ))}
@@ -220,20 +220,20 @@ export default function Footer() {
         </div>
 
         {/* ROW 2: REGIONAL DIRECTORY SEO COLUMNS */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 pt-12 border-t border-border-luxury/40">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8 pt-6 sm:pt-8 border-t border-border-luxury/40">
           <FooterColumn title="Architects Near You" links={ARCHITECTS_NEAR_YOU} />
           <FooterColumn title="Construction Services" links={CONSTRUCTION_SERVICES} />
           <FooterColumn title="Interior Services" links={INTERIOR_SERVICES} />
         </div>
 
         {/* ROW 3: POPULAR AREAS & POPULAR SEARCHES */}
-        <div className="flex flex-col gap-12 pt-12 border-t border-border-luxury/40">
+        <div className="flex flex-col gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-border-luxury/40">
           <InlineLinkList title="Popular Areas" links={POPULAR_AREAS} />
           <InlineLinkList title="Popular Searches" links={POPULAR_SEARCHES} />
         </div>
 
         {/* ROW 4: BOTTOM BAR */}
-        <div className="pt-8 border-t border-border-luxury/60 flex flex-col sm:flex-row items-center justify-between gap-6 text-[11.5px] text-muted-luxury/60 font-light">
+        <div className="pt-6 border-t border-border-luxury/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11.5px] text-muted-luxury/60 font-light">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-center sm:text-left">
             <span>&copy; {currentYear} Buildnest. All Rights Reserved.</span>
             <span className="hidden sm:inline text-muted-luxury/20">|</span>

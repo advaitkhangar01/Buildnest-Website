@@ -146,9 +146,9 @@ export default function ArchitectsInNagpurPage() {
 
       <Navbar />
 
-      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-28 pb-20">
+      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px] pb-16 sm:pb-20">
         {/* Local Landing Hero Section */}
-        <section className="relative py-16 lg:py-24 bg-text-luxury text-bg-luxury border-b border-white/10 overflow-hidden">
+        <section className="relative py-10 sm:py-14 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
             <div className="absolute inset-0 blueprint-grid opacity-[0.08]" />
             <div className="absolute -top-30 right-10 w-[500px] h-[500px] bg-primary/20 rounded-full blur-3xl" />
@@ -162,7 +162,7 @@ export default function ArchitectsInNagpurPage() {
                 Nagpur Agency Portfolio & Services
               </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white">
+              <h1 className="text-[clamp(2rem,4.5vw,4rem)] font-extrabold tracking-tight leading-[1.05] text-white">
                 Architects in Nagpur — Buildnest
               </h1>
 
@@ -189,7 +189,7 @@ export default function ArchitectsInNagpurPage() {
         </section>
 
         {/* Brand Value Proposition */}
-        <section className="py-16 sm:py-24 border-b border-border-luxury/50">
+        <section className="section-shell border-b border-border-luxury/50">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6 space-y-6">
@@ -236,7 +236,7 @@ export default function ArchitectsInNagpurPage() {
         </section>
 
         {/* Real Nagpur Projects Showcase */}
-        <section id="projects" className="py-16 sm:py-24 bg-text-luxury text-bg-luxury border-b border-white/10">
+        <section id="projects" className="section-shell bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="max-w-3xl mb-12 sm:mb-16">
               <span className="text-xs font-mono text-accent uppercase tracking-widest block mb-3 font-bold">
@@ -297,7 +297,7 @@ export default function ArchitectsInNagpurPage() {
         </section>
 
         {/* Local Testimonials Section */}
-        <section className="py-16 sm:py-24 border-b border-border-luxury/50">
+        <section className="section-shell border-b border-border-luxury/50">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="max-w-3xl mb-12 sm:mb-16">
               <span className="text-xs font-mono text-accent uppercase tracking-widest block mb-3 font-bold">
@@ -339,7 +339,7 @@ export default function ArchitectsInNagpurPage() {
         </section>
 
         {/* Local SEO Nagpur FAQ Section */}
-        <section className="py-16 sm:py-24 bg-bg-luxury border-b border-border-luxury/50">
+        <section className="section-shell bg-bg-luxury border-b border-border-luxury/50">
           <div className="mx-auto max-w-[1000px] px-5 sm:px-10">
             <div className="text-center mb-12 sm:mb-16">
               <span className="text-xs font-mono text-accent uppercase tracking-widest block mb-3 font-bold">
@@ -375,7 +375,7 @@ export default function ArchitectsInNagpurPage() {
         </section>
 
         {/* Agency Coordinates & Contact Section */}
-        <section className="py-16 sm:py-24">
+        <section className="section-shell">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-5 space-y-6">

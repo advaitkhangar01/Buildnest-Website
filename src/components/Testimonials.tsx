@@ -100,26 +100,26 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative py-12 sm:py-16 lg:py-28 bg-bg-luxury border-b border-border-luxury/60"
+      className="relative section-shell bg-bg-luxury border-b border-border-luxury/60"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
-          <div className="flex flex-col gap-3 max-w-[700px]">
+      <div className="container-shell">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9">
+          <div className="flex flex-col gap-2.5 max-w-[700px]">
             <div className="flex items-center gap-3">
               <span className="w-8 h-[1px] bg-accent inline-block" />
               <span className="text-[11px] font-bold tracking-[0.2em] text-accent uppercase font-mono">
                 07 // Client Commissions
               </span>
             </div>
-            <h2 className="section-heading text-[clamp(32px,4.5vw,56px)] text-text-luxury leading-[1.08] font-bold tracking-tight">
+            <h2 className="section-heading text-[clamp(28px,3.6vw,48px)] text-text-luxury leading-[1.08] font-bold tracking-tight">
               Client Stories.
             </h2>
-            <p className="text-[15px] sm:text-[17px] text-muted-luxury font-normal leading-relaxed">
+            <p className="text-[14.5px] sm:text-[16px] text-muted-luxury font-normal leading-relaxed">
               Perspectives from homeowners, doctors, and visionaries who experienced our end-to-end architectural execution.
             </p>
           </div>
 
-          <div className="flex items-center gap-6 p-4 sm:p-5 rounded-2xl bg-white border border-border-luxury shadow-3d-sm shrink-0 self-start lg:self-auto">
+          <div className="flex items-center gap-5 p-3.5 sm:p-4 rounded-2xl bg-white border border-border-luxury shadow-3d-sm shrink-0 self-start lg:self-auto">
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5 text-amber-600 text-sm font-bold">
                 <span>★ 4.98</span>
@@ -141,13 +141,13 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-4 flex flex-col gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div className="lg:col-span-4 flex flex-col gap-2.5">
             <span className="text-[10px] font-bold tracking-[0.2em] text-muted-luxury uppercase font-mono px-1">
               Select Client Story ({String(activeIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")})
             </span>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 sm:gap-2.5">
               {testimonials.map((item, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -156,7 +156,7 @@ export default function Testimonials() {
                     key={item.id}
                     onClick={() => setActiveIndex(index)}
                     aria-pressed={isActive}
-                    className={`w-full text-left p-4 sm:p-5 rounded-2xl transition-colors duration-200 relative group cursor-pointer border ${
+                    className={`w-full text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl transition-colors duration-200 relative group cursor-pointer border ${
                       isActive
                         ? "bg-white border-accent shadow-3d-sm"
                         : "bg-white/60 border-border-luxury hover:bg-white"
@@ -166,9 +166,9 @@ export default function Testimonials() {
                       <div className="absolute left-0 top-3 bottom-3 w-[3.5px] bg-accent rounded-r-full" />
                     )}
 
-                    <div className="flex items-center gap-3.5">
+                    <div className="flex items-center gap-2.5 sm:gap-3.5">
                       <div
-                        className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs shrink-0 transition-colors duration-200 ${
+                        className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-[11px] sm:text-xs shrink-0 transition-colors duration-200 ${
                           isActive
                             ? "bg-accent text-white"
                             : "bg-bg-luxury border border-border-luxury text-text-luxury"
@@ -178,16 +178,16 @@ export default function Testimonials() {
                       </div>
 
                       <div className="flex flex-col overflow-hidden min-w-0 flex-1">
-                        <span className="text-sm font-bold truncate text-text-luxury">
+                        <span className="text-xs sm:text-sm font-bold truncate text-text-luxury">
                           {item.author}
                         </span>
-                        <span className="text-[12px] text-muted-luxury truncate font-medium">
+                        <span className="text-[11px] sm:text-[12px] text-muted-luxury truncate font-medium">
                           {item.project} • <span className="text-accent">{item.location}</span>
                         </span>
                       </div>
 
                       <svg
-                        className={`w-4 h-4 shrink-0 ${
+                        className={`w-4 h-4 shrink-0 hidden sm:block ${
                           isActive ? "stroke-accent" : "stroke-text-luxury/40"
                         }`}
                         fill="none"
@@ -236,9 +236,9 @@ export default function Testimonials() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="p-6 sm:p-10 bg-white rounded-3xl border border-border-luxury shadow-3d-md relative">
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-border-luxury/60">
+            <div className="p-5 sm:p-8 bg-white rounded-2xl sm:rounded-3xl border border-border-luxury shadow-3d-md relative">
+              <div className="flex flex-col gap-4 sm:gap-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border-luxury/60">
                   <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1 text-amber-500 text-sm" role="img" aria-label={`${current.rating} out of 5 stars`}>
                       {Array.from({ length: current.rating }).map((_, i) => (
@@ -257,7 +257,7 @@ export default function Testimonials() {
                   </div>
                 </div>
 
-                <blockquote className="text-text-luxury text-[19px] sm:text-[24px] font-normal leading-[1.6] tracking-tight">
+                <blockquote className="text-text-luxury text-[clamp(17px,1.8vw,22px)] font-normal leading-[1.58] tracking-tight">
                   “{current.quote}”
                 </blockquote>
 

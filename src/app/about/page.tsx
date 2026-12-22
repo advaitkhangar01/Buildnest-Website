@@ -53,7 +53,7 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-24 pb-20">
+      <main className="min-h-screen bg-bg-luxury text-text-luxury pt-[76px] sm:pt-[84px] pb-16 sm:pb-20">
         <section className="relative py-12 lg:py-16 bg-text-luxury text-bg-luxury border-b border-white/10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -63,7 +63,7 @@ export default function AboutPage() {
                   Our Heritage &amp; Agency Story // 01
                 </div>
 
-                <h1 className="section-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
+                <h1 className="section-heading text-[clamp(2rem,4.5vw,4rem)] font-extrabold tracking-tight leading-[1.02] text-white">
                   Strong Foundations. <br />
                   <span className="text-accent">Quality Construction.</span>
                 </h1>

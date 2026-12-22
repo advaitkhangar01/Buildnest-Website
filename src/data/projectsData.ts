@@ -579,9 +579,9 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
       "Turnkey Construction",
       "Landscape Terrace Design",
     ],
-    heroImage: "/images/projects/govt-press-society-dhaba/elevation.webp",
+    heroImage: "/images/projects/govt-press-society-dhaba/elevation-v2.webp",
     galleryImages: [
-      "/images/projects/govt-press-society-dhaba/elevation.webp",
+      "/images/projects/govt-press-society-dhaba/elevation-v2.webp",
     ],
     overview:
       "Positioned on a prominent corner plot in Government Press Society, Dhaba, Nagpur, this multi-storey building integrates a high-visibility ground-floor retail showroom with spacious residential levels and a pergola-shaded rooftop garden above.",

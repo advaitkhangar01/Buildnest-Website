@@ -74,26 +74,26 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative py-12 sm:py-16 lg:py-28 bg-white border-b border-border-luxury/60"
+      className="relative section-shell bg-white border-b border-border-luxury/60"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="flex flex-col gap-5 mb-8 lg:mb-12 max-w-[700px]">
+      <div className="container-shell">
+        <div className="flex flex-col gap-3.5 mb-6 lg:mb-8 max-w-[700px]">
           <span className="text-[11px] font-bold tracking-[0.16em] text-accent uppercase flex items-center gap-3">
             <span className="w-6 h-[1px] bg-accent inline-block" />
             02 / Core Offerings
           </span>
-          <h2 className="section-heading text-[clamp(32px,4.5vw,52px)] text-text-luxury leading-[1.1] font-bold">
+          <h2 className="section-heading text-[clamp(28px,3.6vw,48px)] text-text-luxury leading-[1.1] font-bold">
             Custom Residential Architecture <span className="font-body font-light">&amp;</span> Construction.
           </h2>
         </div>
 
-        <div className="lg:grid lg:grid-cols-12 lg:gap-14 items-start">
-          <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 h-fit">
-            <div className="relative w-full rounded-2xl border border-border-luxury bg-bg-luxury p-4 pt-10 flex flex-col justify-between gap-4 overflow-hidden shadow-3d-md">
-              <div className="absolute top-4 left-6 text-[9px] font-mono tracking-wider text-muted-luxury uppercase">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-12 items-start">
+          <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-24 h-fit">
+            <div className="relative w-full rounded-2xl border border-border-luxury bg-bg-luxury p-3.5 pt-8 flex flex-col justify-between gap-3 overflow-hidden shadow-3d-md">
+              <div className="absolute top-3 left-5 text-[9px] font-mono tracking-wider text-muted-luxury uppercase">
                 LAT_LON: 21.14° N, 79.08° E
               </div>
-              <div className="absolute top-4 right-6 text-[9px] font-mono tracking-wider text-muted-luxury uppercase">
+              <div className="absolute top-3 right-5 text-[9px] font-mono tracking-wider text-muted-luxury uppercase">
                 SCALE: 1:50
               </div>
 
@@ -101,7 +101,10 @@ export default function Services() {
                 <AdaptiveImage
                   src={SERVICES_DATA[activeIdx].image}
                   alt={SERVICES_DATA[activeIdx].title}
+                  priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="max-h-[360px]"
+                  imgClassName="object-cover w-full h-full"
                 />
               </div>
 
@@ -122,7 +125,7 @@ export default function Services() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-0 border-t border-border-luxury/60 mt-8 lg:mt-0">
+          <div className="lg:col-span-7 flex flex-col gap-0 border-t border-border-luxury/60 mt-4 lg:mt-0">
             {SERVICES_DATA.map((service, idx) => {
               const isExpanded = idx === expandedIdx;
               return (
@@ -136,30 +139,30 @@ export default function Services() {
                   <button
                     type="button"
                     onClick={() => handleToggleItem(idx)}
-                    className="w-full flex items-center justify-between py-5 sm:py-6 text-left cursor-pointer px-2 gap-3"
+                    className="w-full flex items-center justify-between py-3.5 sm:py-4.5 text-left cursor-pointer px-2 gap-3"
                     aria-expanded={isExpanded}
                   >
-                    <div className="flex items-center gap-3 sm:gap-6 min-w-0 flex-1">
+                    <div className="flex items-center gap-3 sm:gap-5 min-w-0 flex-1">
                       <span className="text-[11px] sm:text-[12px] font-mono text-accent font-bold tracking-wider shrink-0">
                         {service.index} /
                       </span>
 
-                      <div className="p-2 sm:p-2.5 bg-bg-luxury rounded-lg border border-border-luxury shrink-0">
+                      <div className="p-2 bg-bg-luxury rounded-lg border border-border-luxury shrink-0">
                         <ServiceIcon type={service.iconType} />
                       </div>
 
-                      <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-4 min-w-0 flex-1">
-                        <h3 className="text-[17px] sm:text-[21px] font-bold tracking-tight text-text-luxury font-heading group-hover:text-primary transition-colors duration-200 truncate">
+                      <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+                        <h3 className="text-[clamp(16px,1.5vw,20px)] font-bold tracking-tight text-text-luxury font-heading group-hover:text-primary transition-colors duration-200 leading-snug">
                           {service.title}
                         </h3>
-                        <span className="text-[12px] text-muted-luxury font-normal hidden md:inline-block">
-                          — &nbsp; {service.tagline}
+                        <span className="text-[12px] text-muted-luxury font-normal hidden md:inline-block leading-snug">
+                          {service.tagline}
                         </span>
                       </div>
                     </div>
 
                     <div
-                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 shrink-0 ${
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center transition-all duration-200 shrink-0 ${
                         isExpanded
                           ? "bg-accent border-accent text-white rotate-45"
                           : "border-border-luxury group-hover:border-accent text-muted-luxury group-hover:text-accent"
@@ -172,20 +175,20 @@ export default function Services() {
                   </button>
 
                   {isExpanded && (
-                    <div className="pb-7 pl-2 sm:pl-24 pr-2 flex flex-col gap-5">
-                      <span className="text-[12px] text-accent font-semibold md:hidden uppercase tracking-wider font-mono">
+                    <div className="pb-5 pl-2 sm:pl-16 pr-2 flex flex-col gap-3.5">
+                      <span className="text-[11.5px] text-accent font-semibold md:hidden uppercase tracking-wider font-mono">
                         {service.tagline}
                       </span>
 
-                      <p className="text-muted-luxury text-[14px] sm:text-[15px] leading-[1.7] font-normal max-w-[52ch]">
+                      <p className="text-muted-luxury text-[14px] sm:text-[15px] leading-[1.65] font-normal max-w-[54ch]">
                         {service.description}
                       </p>
 
-                      <div className="flex flex-col gap-2.5">
+                      <div className="flex flex-col gap-2">
                         <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-luxury">
                           Deliverables &amp; Focus Areas
                         </span>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
                           {service.highlights.map((highlight, hIdx) => (
                             <div key={hIdx} className="flex items-center gap-2.5 text-[13px] text-text-luxury/85">
                               <span className="w-1.5 h-1.5 rotate-45 bg-accent flex-shrink-0" />
@@ -195,12 +198,16 @@ export default function Services() {
                         </div>
                       </div>
 
-                      <div className="mt-2 lg:hidden rounded-xl overflow-hidden border border-border-luxury bg-bg-luxury">
-                        <AdaptiveImage
-                          src={service.image}
-                          alt={service.title}
-                          sizes="(max-width: 1024px) 100vw, 40vw"
-                        />
+                      <div className="mt-1 lg:hidden rounded-xl overflow-hidden border border-border-luxury bg-bg-luxury">
+                        <div className="relative w-full aspect-[16/10] bg-white">
+                          <AdaptiveImage
+                            src={service.image}
+                            alt={service.title}
+                            sizes="(max-width: 1024px) 100vw, 40vw"
+                            className="w-full h-full"
+                            imgClassName="w-full h-full object-cover"
+                          />
+                        </div>
                         <div className="flex flex-col min-[390px]:flex-row justify-between items-start min-[390px]:items-center gap-1 text-[9.5px] font-mono text-white/90 bg-primary px-3.5 py-2">
                           <span className="truncate max-w-full">COORD: 21.14° N, 79.08° E</span>
                           <span className="text-white font-semibold truncate max-w-full">{service.technicalSpecs.label}: {service.technicalSpecs.value}</span>
