@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { useConsent } from "@/context/ConsentContext";
 import {
   SOCIAL_LINKS,
   QUICK_LINKS,
@@ -147,6 +148,7 @@ InlineLinkList.displayName = "InlineLinkList";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { openPreferences } = useConsent();
 
   return (
     <footer className="relative bg-white text-text-luxury border-t border-border-luxury/80 z-10">
@@ -252,6 +254,14 @@ export default function Footer() {
             <Link href="/terms-and-conditions" className="hover:text-accent transition-colors duration-250 ease-out">Terms &amp; Conditions</Link>
             <span className="text-muted-luxury/30" aria-hidden="true">|</span>
             <Link href="/grievance-redressal" className="hover:text-accent transition-colors duration-250 ease-out">Grievance Redressal</Link>
+            <span className="text-muted-luxury/30" aria-hidden="true">|</span>
+            <button
+              type="button"
+              onClick={openPreferences}
+              className="hover:text-accent transition-colors duration-250 ease-out cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
             <span className="text-muted-luxury/30" aria-hidden="true">|</span>
             <a href="/sitemap.xml" className="hover:text-accent transition-colors duration-250 ease-out">Sitemap</a>
           </div>

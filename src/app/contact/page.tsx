@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useConsent } from "@/context/ConsentContext";
 import {
   MapPin,
   Phone,
@@ -48,6 +49,7 @@ const WHATSAPP_URL =
   "https://wa.me/919424708016?text=Hello%20Buildnest%20Team,%20I%20would%20like%20to%20inquire%20about%20a%20new%20project.";
 
 export default function ContactPage() {
+  const { mapsAllowed, updateMapsConsent } = useConsent();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -195,24 +197,41 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Embedded Map Box */}
+                {/* Embedded Map Box (consent-gated) */}
                 <div className="relative flex-1 min-h-[180px] w-full p-[1.5px] rounded-2xl bg-gradient-to-br from-accent via-primary to-emerald-500/80 shadow-[0_10px_30px_-8px_rgba(15,92,105,0.45)] group">
                   <div className="relative w-full h-full min-h-[177px] rounded-[14px] overflow-hidden bg-text-luxury">
-                    <iframe
-                      title="Buildnest - Nagpur Location Map"
-                      src={MAP_EMBED_URL}
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      className="w-full h-full min-h-[177px] border-0 saturate-[1.35] contrast-[1.06] brightness-[1.02] transition-transform duration-500 group-hover:scale-[1.015]"
-                    />
-                    <div className="pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-text-luxury/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-white shadow-md">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>Buildnest • Nagpur</span>
-                    </div>
+                    {mapsAllowed ? (
+                      <>
+                        <iframe
+                          title="Buildnest - Nagpur Location Map"
+                          src={MAP_EMBED_URL}
+                          width="100%"
+                          height="100%"
+                          style={{ border: 0 }}
+                          allowFullScreen
+                          loading="lazy"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          className="w-full h-full min-h-[177px] border-0 saturate-[1.35] contrast-[1.06] brightness-[1.02] transition-transform duration-500 group-hover:scale-[1.015]"
+                        />
+                        <div className="pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-text-luxury/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-white shadow-md">
+                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                          <span>Buildnest • Nagpur</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="w-full h-full min-h-[177px] flex flex-col items-center justify-center text-center p-5 gap-3 text-white">
+                        <p className="text-xs text-white/80 max-w-xs leading-relaxed">
+                          Interactive Google Maps embed is paused until you allow optional third-party embeds.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => updateMapsConsent(true)}
+                          className="px-4 py-2 rounded-xl bg-accent text-white text-[11px] font-bold uppercase tracking-wider hover:bg-accent/90 transition-colors cursor-pointer"
+                        >
+                          Load Google Map
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 

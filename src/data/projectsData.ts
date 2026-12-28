@@ -409,9 +409,9 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
   "laxmi-nagar": {
     id: "proj-laxmi",
     slug: "laxmi-nagar",
-    title: "Laxmi Nagar Custom Bungalow",
+    title: "Laxmi Nagar Custom Flat Scheme",
     subtitle: "Private urban residence designed with structural precision, high thermal efficiency, and open family living areas.",
-    category: "Custom Bungalow",
+    category: "Custom Flat Scheme",
     categoryTag: "residential",
     location: "Laxmi Nagar, Nagpur",
     year: "2023",
@@ -433,7 +433,7 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
       "/images/projects/laxmi-nagar/p14d.webp",
     ],
     overview:
-      "A bespoke custom bungalow nestled in Laxmi Nagar, designed to maximize internal space and family comfort while utilizing premium stone finishes and durable construction methods.",
+      "A bespoke custom flat scheme nestled in Laxmi Nagar, designed to maximize internal space and family comfort while utilizing premium stone finishes and durable construction methods.",
     challenge:
       "Navigating compact urban site logistics and narrow access roads during concrete pouring.",
     solution:

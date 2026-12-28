@@ -94,8 +94,8 @@ export default function PrivacyPolicyPage() {
       <LegalSection id="storage-security" number="05" title="Data Storage, Hosting & Security">
         <p>
           Our Website infrastructure is served over encrypted transport (HTTPS/TLS in production) and hardened with HTTP security headers, strict frame protections, and minimal client-side data handling. This Website does not store enquiry data in browser{" "}
-          <code className="px-1 py-0.5 bg-bg-luxury border border-border-luxury rounded text-xs font-mono">localStorage</code>,{" "}
-          <code className="px-1 py-0.5 bg-bg-luxury border border-border-luxury rounded text-xs font-mono">sessionStorage</code>, or third-party analytics trackers.
+          <code className="px-1 py-0.5 bg-bg-luxury border border-border-luxury rounded text-xs font-mono">localStorage</code> or{" "}
+          <code className="px-1 py-0.5 bg-bg-luxury border border-border-luxury rounded text-xs font-mono">sessionStorage</code>, nor does it load third-party analytics trackers. Only your cookie/embed consent choice (version, timestamp, and map embed preference) is stored in <code className="px-1 py-0.5 bg-bg-luxury border border-border-luxury rounded text-xs font-mono">localStorage</code> under <code className="px-1 py-0.5 bg-bg-luxury border border-border-luxury rounded text-xs font-mono">buildnest_consent_v1</code> once you choose.
         </p>
         <p>
           Confirmed hosting provider and server region details:{" "}

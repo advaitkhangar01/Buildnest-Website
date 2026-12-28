@@ -108,6 +108,8 @@ export const metadata: Metadata = {
 };
 
 import MobileQuickBar from "@/components/MobileQuickBar";
+import { ConsentProvider } from "@/context/ConsentContext";
+import CookieConsentBanner from "@/components/legal/CookieConsentBanner";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -184,8 +186,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
-        {children}
-        <MobileQuickBar />
+        <ConsentProvider>
+          {children}
+          <MobileQuickBar />
+          <CookieConsentBanner />
+        </ConsentProvider>
       </body>
     </html>
   );

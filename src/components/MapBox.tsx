@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useConsent } from "@/context/ConsentContext";
 
 interface MapBoxProps {
   variant?: "dark" | "light";
@@ -18,6 +19,7 @@ export default function MapBox({
   mapHeightClass = "h-[240px] sm:h-[280px]",
 }: MapBoxProps) {
   const isDark = variant === "dark";
+  const { mapsAllowed, updateMapsConsent } = useConsent();
 
   const mapEmbedUrl =
     "https://maps.google.com/maps?q=Plot%20No.%208,%20Panchtara%20Society,%20Behind%20Orivision%20Hospital,%20Manish%20Nagar,%20Somalwada,%20Nagpur%20%E2%80%93%20440015&t=&z=15&ie=UTF8&iwloc=&output=embed";
@@ -113,33 +115,54 @@ export default function MapBox({
         </a>
       </div>
 
-      {/* Map Iframe Container (Full Color Map) */}
+      {/* Map Iframe Container (Full Color Map, consent-gated) */}
       <div className={`relative w-full ${mapHeightClass} group overflow-hidden`}>
-        <iframe
-          title="Buildnest Agency Map Location"
-          src={mapEmbedUrl}
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen={false}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="w-full h-full border-0 transition-transform duration-500 group-hover:scale-[1.02]"
-        />
+        {mapsAllowed ? (
+          <>
+            <iframe
+              title="Buildnest Agency Map Location"
+              src={mapEmbedUrl}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={false}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-full border-0 transition-transform duration-500 group-hover:scale-[1.02]"
+            />
 
-        {/* Live Badge Overlay on Map */}
-        <div className="absolute bottom-3 left-3 pointer-events-none">
+            {/* Live Badge Overlay on Map */}
+            <div className="absolute bottom-3 left-3 pointer-events-none">
+              <div
+                className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold uppercase tracking-widest backdrop-blur-md flex items-center gap-2 ${
+                  isDark
+                    ? "bg-text-luxury/90 border border-white/20 text-white shadow-lg"
+                    : "bg-white/90 border border-black/10 text-text-luxury shadow-md"
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                Nagpur Agency Coordinates
+              </div>
+            </div>
+          </>
+        ) : (
           <div
-            className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold uppercase tracking-widest backdrop-blur-md flex items-center gap-2 ${
-              isDark
-                ? "bg-text-luxury/90 border border-white/20 text-white shadow-lg"
-                : "bg-white/90 border border-black/10 text-text-luxury shadow-md"
+            className={`w-full h-full flex flex-col items-center justify-center text-center p-5 gap-3 ${
+              isDark ? "bg-white/[0.03] text-white" : "bg-bg-luxury text-text-luxury"
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            Nagpur Agency Coordinates
+            <p className={`text-xs max-w-sm leading-relaxed ${isDark ? "text-white/80" : "text-muted-luxury"}`}>
+              Interactive Google Maps embed is paused until you accept optional third-party embeds.
+            </p>
+            <button
+              type="button"
+              onClick={() => updateMapsConsent(true)}
+              className="px-4 py-2 rounded-xl bg-accent text-white text-[11px] font-bold uppercase tracking-wider hover:bg-accent/90 transition-colors cursor-pointer"
+            >
+              Load Google Map
+            </button>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
