@@ -4,10 +4,12 @@ import Footer from "@/components/Footer";
 import AdaptiveImage from "@/components/AdaptiveImage";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Home Interior Designers in Nagpur | Buildnest",
   description: "Buildnest offers complete home interior design services in Nagpur. Termite-proof teakwood furniture, Italian marble flooring, modular kitchens, and warm ceiling lights.",
+  path: "/interior-design",
   keywords: [
     "interior designers in Nagpur",
     "best interior designers in Nagpur",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
     "modular kitchen Nagpur",
     "false ceiling Nagpur"
   ],
-};
+});
 
 const DELIVERABLES = [
   "Termite-Proof Teakwood & Veneer Custom Furniture",

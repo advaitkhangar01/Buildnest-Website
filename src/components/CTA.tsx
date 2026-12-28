@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 
 const MapBox = dynamic(() => import("@/components/MapBox"), {
@@ -16,13 +17,21 @@ export default function CTA() {
     email: "",
     service: "Architecture",
     message: "",
+    website: "",
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  }, []);
+  const handleSubmit = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      // Silently ignore automated bot submissions that populate the hidden honeypot field
+      if (formState.website.trim().length > 0) {
+        return;
+      }
+      setSubmitted(true);
+    },
+    [formState.website]
+  );
 
   return (
     <section
@@ -140,12 +149,45 @@ export default function CTA() {
                     />
                   </div>
 
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="cta-website">Website</label>
+                    <input
+                      type="text"
+                      id="cta-website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formState.website}
+                      onChange={(e) => setFormState({ ...formState, website: e.target.value })}
+                    />
+                  </div>
+
                   <button
                     type="submit"
                     className="bg-accent hover:bg-accent/90 px-8 py-4 text-[11px] font-bold tracking-[0.12em] text-white uppercase text-center mt-4 transition-colors duration-200 cursor-pointer"
                   >
                     Submit Inquiry
                   </button>
+
+                  <p className="text-[11px] text-white/75 leading-relaxed pt-1">
+                    We collect your contact and project details solely to respond to your consultation inquiry. See our{" "}
+                    <Link href="/privacy-policy" className="text-accent underline underline-offset-2 hover:text-white">
+                      Privacy Policy
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/grievance-redressal" className="text-accent underline underline-offset-2 hover:text-white">
+                      Data Rights
+                    </Link>{" "}
+                    page. For immediate assistance, you may also call{" "}
+                    <a href="tel:+919424708016" className="text-white underline underline-offset-2">
+                      +91 94247 08016
+                    </a>{" "}
+                    or email{" "}
+                    <a href="mailto:contact@buildnestnagpur.com" className="text-white underline underline-offset-2">
+                      contact@buildnestnagpur.com
+                    </a>
+                    .
+                  </p>
                 </form>
               ) : (
                 <div className="flex flex-col items-center justify-center py-20 text-center gap-5">

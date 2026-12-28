@@ -96,8 +96,14 @@ export const metadata: Metadata = {
         alt: "Buildnest Logo",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Buildnest | House Architecture, Home Interiors & Residential Construction in Nagpur",
+    description: "House architecture, residential construction, and home interior design in Nagpur with 100% fixed price guarantee and on-time possession.",
+    images: ["/images/logo.png"],
   },
 };
 

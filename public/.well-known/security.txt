@@ -1,0 +1,9 @@
+# Responsible Security Disclosure Policy for Buildnest
+# Note: Confirm or provision security@buildnestnagpur.com (see docs/compliance/LEGAL_INFORMATION_REQUIRED.md)
+
+Contact: mailto:contact@buildnestnagpur.com
+Contact: https://buildnestnagpur.com/information-security#security-contact
+Expires: 2027-12-28T18:29:59.000Z
+Preferred-Languages: en
+Canonical: https://buildnestnagpur.com/.well-known/security.txt
+Policy: https://buildnestnagpur.com/information-security

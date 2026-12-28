@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandIntro from "@/components/BrandIntro";
@@ -9,6 +10,14 @@ import QualityPromise from "@/components/QualityPromise";
 import Testimonials from "@/components/Testimonials";
 import BlogSection from "@/components/BlogSection";
 import { getPublishedBlogSummaries } from "@/data/blogData";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Buildnest | House Architecture, Home Interiors & Residential Construction in Nagpur",
+  description:
+    "Buildnest offers house architecture, bungalow design, home interior design, and residential construction solutions in Nagpur. 100% fixed budget and guaranteed possession date.",
+  path: "/",
+});
 
 export const revalidate = 3600;
 import CTA from "@/components/CTA";

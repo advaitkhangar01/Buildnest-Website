@@ -4,10 +4,12 @@ import Footer from "@/components/Footer";
 import AdaptiveImage from "@/components/AdaptiveImage";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Residential Home Construction in Nagpur | Buildnest",
   description: "Buildnest provides complete residential house and bungalow construction in Nagpur. Certified Kamdhenu & Fortune ISI Mark steel, UltraTech & Ambuja cement, 100% fixed-price contract, and on-time possession.",
+  path: "/residential-construction",
   keywords: [
     "residential construction Nagpur",
     "home construction company in Nagpur",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
     "civil contractor in Nagpur",
     "building contractor Nagpur"
   ],
-};
+});
 
 const DELIVERABLES = [
   "Heavy Foundation & ISI Mark Steel Reinforcement Construction",

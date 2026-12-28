@@ -13,6 +13,7 @@ import {
   INTERIOR_SERVICES,
   POPULAR_AREAS,
   POPULAR_SEARCHES,
+  LEGAL_LINKS,
   LinkItem,
   SocialLink,
 } from "@/data/footerData";
@@ -126,7 +127,7 @@ const InlineLinkList = React.memo(({ title, links }: { title: string; links: Lin
         <span className="text-sm font-mono text-accent sm:hidden">{isOpen ? "−" : "+"}</span>
       </button>
 
-      <div className={`flex-wrap gap-x-3 gap-y-2 mt-3 text-[12.5px] text-muted-luxury/80 font-light leading-relaxed ${isOpen ? "flex" : "hidden sm:flex"}`}>
+      <div className={`flex-wrap gap-x-3 gap-y-2 mt-3 text-[12.5px] text-muted-luxury font-light leading-relaxed ${isOpen ? "flex" : "hidden sm:flex"}`}>
         {links.map((link, idx) => (
           <React.Fragment key={`${link.name}-${idx}`}>
             <Link
@@ -232,20 +233,27 @@ export default function Footer() {
           <InlineLinkList title="Popular Searches" links={POPULAR_SEARCHES} />
         </div>
 
-        {/* ROW 4: BOTTOM BAR */}
-        <div className="pt-6 border-t border-border-luxury/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11.5px] text-muted-luxury/60 font-light">
+        {/* ROW 4: LEGAL & COMPLIANCE */}
+        <div className="pt-6 sm:pt-8 border-t border-border-luxury/40">
+          <InlineLinkList title="Legal & Compliance" links={LEGAL_LINKS} />
+        </div>
+
+        {/* ROW 5: BOTTOM BAR */}
+        <div className="pt-6 border-t border-border-luxury/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-muted-luxury font-light">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-center sm:text-left">
             <span>&copy; {currentYear} Buildnest. All Rights Reserved.</span>
-            <span className="hidden sm:inline text-muted-luxury/20">|</span>
+            <span className="hidden sm:inline text-muted-luxury/30">|</span>
             <span>Made with precision in India.</span>
           </div>
 
-          <div className="flex gap-6 items-center">
-            <Link href="#privacy" className="hover:text-accent transition-colors duration-250 ease-out">Privacy Policy</Link>
-            <span className="text-muted-luxury/20">|</span>
-            <Link href="#terms" className="hover:text-accent transition-colors duration-250 ease-out">Terms &amp; Conditions</Link>
-            <span className="text-muted-luxury/20">|</span>
-            <Link href="#" className="hover:text-accent transition-colors duration-250 ease-out">Sitemap</Link>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 items-center">
+            <Link href="/privacy-policy" className="hover:text-accent transition-colors duration-250 ease-out">Privacy Policy</Link>
+            <span className="text-muted-luxury/30" aria-hidden="true">|</span>
+            <Link href="/terms-and-conditions" className="hover:text-accent transition-colors duration-250 ease-out">Terms &amp; Conditions</Link>
+            <span className="text-muted-luxury/30" aria-hidden="true">|</span>
+            <Link href="/grievance-redressal" className="hover:text-accent transition-colors duration-250 ease-out">Grievance Redressal</Link>
+            <span className="text-muted-luxury/30" aria-hidden="true">|</span>
+            <a href="/sitemap.xml" className="hover:text-accent transition-colors duration-250 ease-out">Sitemap</a>
           </div>
         </div>
       </div>

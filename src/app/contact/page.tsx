@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -55,12 +56,16 @@ export default function ContactPage() {
     budgetRange: "₹50 Lakhs - ₹1 Crore",
     location: "",
     message: "",
+    website: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData.website.trim().length > 0) {
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -150,8 +155,8 @@ export default function ContactPage() {
                             +91 94247 08016
                           </a>
                           <span className="text-white/25">/</span>
-                          <a href="tel:+917122500000" className="text-white/80 hover:text-accent transition-colors">
-                            +91 712 2500000
+                          <a href="tel:+919373999978" className="text-white/80 hover:text-accent transition-colors">
+                            +91 93739 99978
                           </a>
                         </div>
                       </div>
@@ -400,6 +405,19 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                      />
+                    </div>
+
                     <div className="pt-1 space-y-3">
                       <button
                         type="submit"
@@ -411,6 +429,18 @@ export default function ContactPage() {
 
                       <p className="text-[11px] text-center text-muted-luxury font-medium">
                         100% Fixed BOQ Cost Guarantee • End-to-End NMC / NIT / MRDA Sanctions
+                      </p>
+
+                      <p className="text-[11px] text-center text-muted-luxury leading-relaxed">
+                        Privacy Notice: Details shared here are used solely to respond to your project consultation request. Read our{" "}
+                        <Link href="/privacy-policy" className="text-accent underline underline-offset-2 hover:text-text-luxury">
+                          Privacy Policy
+                        </Link>{" "}
+                        or manage your data rights via{" "}
+                        <Link href="/grievance-redressal" className="text-accent underline underline-offset-2 hover:text-text-luxury">
+                          Grievance Redressal
+                        </Link>
+                        .
                       </p>
                     </div>
                   </form>

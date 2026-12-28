@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdaptiveImage from "@/components/AdaptiveImage";
@@ -28,12 +29,17 @@ export async function generateMetadata({
   if (!project) {
     return {
       title: "Project Not Found",
+      robots: { index: false, follow: false },
     };
   }
 
+  const canonicalUrl = `${SITE_URL}/projects/${project.slug}`;
+  const description = `${project.subtitle} Explore the design overview, challenges, solutions, specifications, and details of this ${project.category.toLowerCase()} located in ${project.location}.`;
+  const ogImage = project.heroImage || "/images/logo.png";
+
   return {
     title: `${project.title} | Projects by Buildnest in Nagpur`,
-    description: `${project.subtitle} Explore the design overview, challenges, solutions, specifications, and details of this ${project.category.toLowerCase()} located in ${project.location}.`,
+    description,
     keywords: [
       project.title,
       project.category,
@@ -41,6 +47,24 @@ export async function generateMetadata({
       "Buildnest Projects",
       "Nagpur Architecture",
     ],
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: `${project.title} | Projects by Buildnest in Nagpur`,
+      description,
+      url: canonicalUrl,
+      siteName: "Buildnest",
+      images: [{ url: ogImage, alt: project.title }],
+      locale: "en_IN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Projects by Buildnest in Nagpur`,
+      description,
+      images: [ogImage],
+    },
   };
 }
 

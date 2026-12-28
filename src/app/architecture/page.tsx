@@ -4,10 +4,12 @@ import Footer from "@/components/Footer";
 import AdaptiveImage from "@/components/AdaptiveImage";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Architectural Design & Masterplanning in Nagpur | Buildnest",
   description: "Buildnest offers premium architectural design, 3D elevation renders, structural calculations, and municipal sanction drawings in Nagpur. Crafting timeless spaces.",
+  path: "/architecture",
   keywords: [
     "architects in Nagpur",
     "architecture firms in Nagpur",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
     "building planning Nagpur",
     "3d elevation Nagpur"
   ],
-};
+});
 
 const DELIVERABLES = [
   "Photorealistic 3D Exterior Elevation Renders",

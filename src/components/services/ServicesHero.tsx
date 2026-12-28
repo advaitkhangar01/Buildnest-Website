@@ -52,37 +52,37 @@ export default function ServicesHero() {
         <div className="absolute bottom-0 -left-24 w-[420px] h-[420px] bg-accent/15 rounded-full blur-3xl" />
       </div>
 
-      <div className="container-shell py-8 sm:py-10 lg:py-11 xl:py-12 relative z-10">
+      <div className="container-shell py-7 sm:py-8 lg:py-9 xl:py-10 relative z-10">
         {/* Top Asymmetric Editorial Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
           {/* Left: Headline & Primary Actions */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-[11px] font-mono uppercase tracking-[0.2em] text-accent">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+          <div className="lg:col-span-7 space-y-3">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/[0.07] border border-white/15 text-[10px] font-mono uppercase tracking-[0.2em] text-accent">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               <span>21.14° N, 79.08° E {"//"} Nagpur Design &amp; Build</span>
             </div>
 
-            <h1 className="section-heading text-[clamp(2rem,3.6vw,3.5rem)] font-extrabold tracking-tight leading-[1.04] text-white">
+            <h1 className="section-heading text-[clamp(1.8rem,3.2vw,3.15rem)] font-extrabold tracking-tight leading-[1.04] text-white">
               Complete Home Building. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-primary">
                 Designed &amp; Built Under One Roof.
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-bg-luxury/80 font-medium max-w-2xl leading-relaxed">
+            <p className="text-[13px] sm:text-[15px] text-bg-luxury/80 font-medium max-w-2xl leading-snug sm:leading-relaxed">
               From Vastu-aligned 2D/3D architecture and NMC approvals to A-grade civil construction and custom woodwork—every stage delivered on a fixed budget and written timeline.
             </p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-3">
+            <div className="pt-0.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <Link
                 href="/contact"
-                className="px-6 py-3 rounded-lg bg-accent text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-text-luxury transition-colors duration-200"
+                className="px-5 py-2.5 rounded-lg bg-accent text-white font-bold text-[11px] uppercase tracking-widest hover:bg-white hover:text-text-luxury transition-colors duration-200"
               >
                 Book Free Site Consultation
               </Link>
               <Link
                 href="/projects"
-                className="px-6 py-3 rounded-lg border border-white/25 text-white font-bold text-xs uppercase tracking-widest hover:border-accent hover:text-accent transition-colors duration-200"
+                className="px-5 py-2.5 rounded-lg border border-white/25 text-white font-bold text-[11px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors duration-200"
               >
                 View Completed Homes →
               </Link>
@@ -91,23 +91,23 @@ export default function ServicesHero() {
 
           {/* Right: Architectural Proof Metrics */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-sm p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-white/70">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-sm p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/70">
                   The Buildnest Standard
                 </span>
-                <span className="text-[11px] font-mono text-accent font-bold">
+                <span className="text-[10px] font-mono text-accent font-bold">
                   6 Core Disciplines
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 sm:gap-4">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
                 {HERO_METRICS.map((metric) => (
-                  <div key={metric.label} className="space-y-1">
-                    <span className="block text-xl sm:text-2xl lg:text-[26px] font-extrabold font-heading text-white">
+                  <div key={metric.label} className="space-y-0.5">
+                    <span className="block text-lg sm:text-xl lg:text-[23px] font-extrabold font-heading text-white">
                       {metric.value}
                     </span>
-                    <span className="block text-[11px] sm:text-xs font-medium text-bg-luxury/75 leading-snug">
+                    <span className="block text-[10px] sm:text-[11px] font-medium text-bg-luxury/75 leading-snug">
                       {metric.label}
                     </span>
                   </div>
@@ -118,14 +118,14 @@ export default function ServicesHero() {
         </div>
 
         {/* Bottom 4-Column Real Project Visual Strip */}
-        <div className="mt-7 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="mt-5 lg:mt-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {HERO_SHOWCASE_CARDS.map((card) => (
             <a
               key={card.index}
               href={card.href}
               className="group relative rounded-2xl overflow-hidden border border-white/15 bg-white/5 shadow-xl"
             >
-              <div className="relative h-[160px] sm:h-[185px] lg:h-[190px] xl:h-[210px] w-full">
+              <div className="relative h-[144px] sm:h-[166px] lg:h-[clamp(155px,21vh,188px)] w-full">
                 <AdaptiveImage
                   src={card.image}
                   alt={card.alt}
@@ -135,14 +135,14 @@ export default function ServicesHero() {
                   imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-sm border border-white/15 text-[10px] font-mono font-bold text-accent tracking-widest">
+                <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/55 backdrop-blur-sm border border-white/15 text-[9px] font-mono font-bold text-accent tracking-widest">
                   {card.index}
                 </div>
-                <div className="absolute bottom-3.5 left-3.5 right-3.5">
-                  <p className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-accent transition-colors">
+                <div className="absolute bottom-3 left-3 right-3">
+                  <p className="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-accent transition-colors">
                     {card.discipline}
                   </p>
-                  <span className="block text-[11px] font-mono text-white/75 mt-0.5 truncate">
+                  <span className="block text-[10px] font-mono text-white/75 mt-0.5 truncate">
                     {card.location}
                   </span>
                 </div>

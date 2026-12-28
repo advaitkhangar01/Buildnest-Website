@@ -4,10 +4,12 @@ import Footer from "@/components/Footer";
 import AdaptiveImage from "@/components/AdaptiveImage";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "House & Bungalow Architecture in Nagpur | Buildnest",
   description: "Buildnest designs custom family homes, bungalows, and duplex houses in Nagpur. Vastu-compliant floor plans, central water courtyards, and summer-cool room layouts.",
+  path: "/villa-design",
   keywords: [
     "bungalow architects Nagpur",
     "residential architects Nagpur",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
     "house design Nagpur",
     "duplex designer Nagpur"
   ],
-};
+});
 
 const DELIVERABLES = [
   "Custom 2D Floor Plan Layouts & 3D Exterior Elevation Renders",

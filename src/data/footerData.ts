@@ -1,5 +1,3 @@
-import React from "react";
-
 export interface LinkItem {
   name: string;
   href: string;
@@ -203,4 +201,15 @@ export const POPULAR_SEARCHES: LinkItem[] = [
   { name: "Home Interior Designers", href: "/interior-design" },
   { name: "House Construction Company", href: "/residential-construction" },
   { name: "Premium Construction Company", href: "/residential-construction" },
+];
+
+export const LEGAL_LINKS: LinkItem[] = [
+  { name: "Terms & Conditions", href: "/terms-and-conditions" },
+  { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Cookie Policy", href: "/cookie-policy" },
+  { name: "Data Processing Agreement", href: "/data-processing-agreement" },
+  { name: "Information Security", href: "/information-security" },
+  { name: "Data Retention", href: "/data-retention-policy" },
+  { name: "Grievance Redressal", href: "/grievance-redressal" },
+  { name: "Acceptable Use Policy", href: "/acceptable-use-policy" },
 ];

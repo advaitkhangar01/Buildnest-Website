@@ -7,6 +7,7 @@ import AdaptiveImage from "@/components/AdaptiveImage";
 import { getBlogPostBySlug, getRelatedPosts, getPublishedBlogPosts, BlogPost } from "@/data/blogData";
 import { Metadata } from "next";
 import type { ReactNode } from "react";
+import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -59,8 +60,12 @@ export async function generateMetadata({
   if (!post) {
     return {
       title: "Article Not Found",
+      robots: { index: false, follow: false },
     };
   }
+
+  const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const ogImage = post.heroImage || "/images/logo.png";
 
   return {
     title: `${post.title} | Buildnest Journal`,
@@ -71,6 +76,24 @@ export async function generateMetadata({
       "Buildnest Blog",
       "Nagpur Architecture Journal"
     ],
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: `${post.title} | Buildnest Journal`,
+      description: post.subtitle,
+      url: canonicalUrl,
+      siteName: "Buildnest",
+      images: [{ url: ogImage, alt: post.title }],
+      locale: "en_IN",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | Buildnest Journal`,
+      description: post.subtitle,
+      images: [ogImage],
+    },
   };
 }
 

@@ -5,10 +5,12 @@ import AdaptiveImage from "@/components/AdaptiveImage";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { Metadata } from "next";
 import ClientMap from "@/components/ClientMap";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Best Architects in Nagpur | Custom Home & Residential Construction - Buildnest",
   description: "Looking for the best architects in Nagpur? Buildnest offers house architecture, bungalow design, home interiors, and complete residential construction solutions in Nagpur.",
+  path: "/architects-in-nagpur",
   keywords: [
     "architects in Nagpur",
     "best architects in Nagpur",
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
     "residential architects Nagpur",
     "bungalow architects Nagpur"
   ],
-};
+});
 
 const FAQ_ITEMS = [
   {
@@ -311,12 +313,12 @@ export default function ArchitectsInNagpurPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="p-8 bg-white border border-border-luxury shadow-sm flex flex-col justify-between">
                 <p className="text-lg text-text-luxury italic font-medium leading-relaxed">
-                  "Buildnest designed and executed the complete construction of our multi-generational residential villa in Civil Lines, Nagpur. Their attention to structural stability, thermal insulation during Nagpur summers, and premium woodwork detailing was exceptional. Highly recommended for custom homes."
+                  "Buildnest designed and executed the complete construction of our multi-generational residential villa in Ramteke Nagar, Nagpur. Their attention to structural stability, thermal insulation during Nagpur summers, and premium woodwork detailing was exceptional. Highly recommended for custom homes."
                 </p>
                 <div className="mt-8 pt-6 border-t border-border-luxury flex items-center justify-between">
                   <div>
                     <h4 className="font-bold text-text-luxury">Dr. Sharma & Family</h4>
-                    <p className="text-xs font-mono text-muted-luxury">Custom Residence Owner, Civil Lines</p>
+                    <p className="text-xs font-mono text-muted-luxury">Custom Residence Owner, Ramteke Nagar</p>
                   </div>
                   <span className="text-accent text-4xl font-serif">“</span>
                 </div>

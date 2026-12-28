@@ -103,11 +103,11 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
   "residence-of-concrete-elements": {
     id: "proj-2",
     slug: "residence-of-concrete-elements",
-    title: "Civil Lines Family Home",
+    title: "Ramteke Nagar Project",
     subtitle: "A modern 8,200 sq ft house built with strong concrete walls, teakwood fittings, and a cool internal courtyard.",
     category: "Family Home",
     categoryTag: "residential",
-    location: "Civil Lines, Nagpur",
+    location: "Ramteke Nagar, Nagpur",
     year: "2023",
     area: "8,200 sq ft",
     client: "Dr. Sharma & Family",
