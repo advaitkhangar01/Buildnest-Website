@@ -281,7 +281,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     tagline: "Weekly phone updates & live CCTV site access.",
     description:
       "Dedicated architect oversight, multi-point material testing, and weekly video digests sent straight to your phone so you don't have to visit daily.",
-    image: "/images/projects/office-site/img_3636.webp",
+    image: "/images/projects/office-site/img_3631.webp",
     gallery: [
       {
         src: "/images/projects/office-site/img_3636.webp",

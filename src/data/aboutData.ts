@@ -48,7 +48,7 @@ export interface MaterialPartner {
 
 export const ABOUT_METRICS: AboutMetric[] = [
   {
-    value: "15+",
+    value: "10+",
     label: "Years in Nagpur",
     detail: "Residential architecture & civil mastery since 2012",
   },

@@ -86,7 +86,7 @@ export default function ProjectsPage() {
                 </div>
                 <div>
                   <span className="block text-2xl sm:text-3xl font-bold text-text-luxury font-heading">
-                    15+ Yrs
+                    10+ Yrs
                   </span>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-luxury">
                     Engineering Craft

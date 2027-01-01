@@ -1,23 +1,26 @@
 import Link from "next/link";
-import { Home, PencilRuler, Shield } from "lucide-react";
+import { Compass, Home, ShieldCheck } from "lucide-react";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import { getHeroImages } from "@/lib/heroImages";
 
 const heroStats = [
   {
-    icon: Shield,
-    value: "+91",
-    label: "NPS Score",
+    icon: Compass,
+    value: "10+",
+    label: "Years in Nagpur",
+    description: "Residential architecture & civil mastery since 2012",
   },
   {
     icon: Home,
-    value: "600+",
+    value: "150+",
     label: "Homes Delivered",
+    description: "Family residences, duplexes & luxury bungalows",
   },
   {
-    icon: PencilRuler,
-    value: "3000+",
-    label: "Designs Delivered",
+    icon: ShieldCheck,
+    value: "10-Yr",
+    label: "Structural Warranty",
+    description: "Backed by 50+ stage-wise quality inspections",
   },
 ];
 
@@ -54,7 +57,7 @@ export default function Hero() {
               </h1>
 
               {/* C. Three-Column Icon-Based Statistics */}
-              <div className="grid grid-cols-3 divide-x divide-[#B9B7B0]/65 mb-7 sm:mb-9 max-w-[490px]">
+              <div className="grid grid-cols-3 divide-x divide-[#B9B7B0]/65 mb-7 sm:mb-8 max-w-[560px]">
                 {heroStats.map((stat, idx) => {
                   const IconComponent = stat.icon;
                   return (
@@ -62,23 +65,26 @@ export default function Hero() {
                       key={stat.label}
                       className={`flex flex-col items-center text-center ${
                         idx === 0
-                          ? "pr-2 sm:pr-5"
+                          ? "pr-2 sm:pr-4"
                           : idx === 1
-                            ? "px-2 sm:px-5"
-                            : "pl-2 sm:pl-5"
+                            ? "px-2 sm:px-4"
+                            : "pl-2 sm:pl-4"
                       }`}
                     >
                       <IconComponent
-                        className="w-6 h-6 sm:w-7 sm:h-7 text-[#111111] mb-2 sm:mb-2.5"
+                        className="w-5 h-5 sm:w-6 sm:h-6 text-[#111111] mb-2"
                         strokeWidth={1.6}
                         aria-hidden="true"
                       />
-                      <div className="text-[19px] sm:text-[24px] font-bold font-heading text-[#111111] tracking-tight leading-none mb-1.5">
+                      <div className="text-[18px] sm:text-[23px] font-bold font-heading text-[#111111] tracking-tight leading-none mb-1">
                         {stat.value}
                       </div>
-                      <div className="text-[11px] sm:text-[12.5px] font-medium text-[#5F666E] leading-snug">
+                      <div className="text-[10.5px] sm:text-[12px] font-semibold text-[#111111] leading-snug mb-1">
                         {stat.label}
                       </div>
+                      <p className="text-[9.5px] sm:text-[11px] font-normal text-[#5F666E] leading-[1.38]">
+                        {stat.description}
+                      </p>
                     </div>
                   );
                 })}

@@ -73,7 +73,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   <strong className="text-accent">{posts.length}</strong> Published Guides
                 </span>
                 <span className="text-white/30">•</span>
-                <span>15+ Yrs Field Experience</span>
+                <span>10+ Yrs Field Experience</span>
                 <span className="text-white/30">•</span>
                 <span>New Post Every 5 Days</span>
               </div>

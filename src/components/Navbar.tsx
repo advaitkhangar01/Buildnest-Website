@@ -7,12 +7,16 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { name: "Home", href: "/", code: "01" },
-  { name: "About", href: "/about", code: "02" },
-  { name: "Services", href: "/services", code: "03" },
-  { name: "Projects", href: "/projects", code: "04" },
+  { name: "Know Us", href: "/about", code: "02" },
+  { name: "How it Works", href: "/services", code: "03" },
+  { name: "Our Works", href: "/projects", code: "04" },
   { name: "Blog", href: "/blog", code: "05" },
-  { name: "Contact", href: "/contact", code: "06" },
 ];
+
+function isNavItemActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -61,12 +65,12 @@ export default function Navbar() {
 
           <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Main Navigation">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = isNavItemActive(pathname, item.href);
               return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`relative text-[12px] font-medium tracking-[0.12em] transition-colors duration-200 uppercase py-2 group ${
+                  className={`relative text-[12px] font-medium tracking-[0.12em] whitespace-nowrap transition-colors duration-200 uppercase py-2 group ${
                     isActive
                       ? "text-[#B77A43] font-semibold"
                       : "text-white/80 hover:text-white"
@@ -142,7 +146,7 @@ export default function Navbar() {
 
           <nav className="relative z-10 flex flex-col gap-2 my-auto py-2" aria-label="Mobile Navigation">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = isNavItemActive(pathname, item.href);
               return (
                 <Link
                   key={item.name}
