@@ -515,7 +515,7 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
   "jaitala": {
     id: "proj-jaitala",
     slug: "jaitala",
-    title: "Jaitala Stilt + 3 Urban Residence",
+    title: "Jaitala Nagar",
     subtitle: "A bold stilt-plus-three residential elevation combining exposed brick masonry, textured concrete frames, and vertical louvers.",
     category: "Urban Residence",
     categoryTag: "residential",
