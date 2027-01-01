@@ -1,6 +1,24 @@
 import Image from "next/image";
-import { Ruler, Compass, CheckCircle2 } from "lucide-react";
+import { Ruler, Compass, CheckCircle2, BadgeCheck, CalendarCheck, ShieldCheck } from "lucide-react";
 import { BRAND_INTRO_COPY } from "@/data/brandIntroData";
+
+const INTRO_BENEFITS = [
+  {
+    icon: BadgeCheck,
+    title: "Fixed Pricing",
+    description: "No surprise cost escalation.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Planned Timelines",
+    description: "Defined project milestones.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Quality Focus",
+    description: "Attention to execution.",
+  },
+];
 
 export default function BrandIntro() {
   return (
@@ -48,9 +66,38 @@ export default function BrandIntro() {
                 </span>
               </div>
 
-              <p className="text-text-luxury/90 text-[16px] sm:text-[18px] lg:text-[19px] font-normal leading-[1.65] max-w-[56ch] pt-1">
+              <p className="text-text-luxury/90 text-[15.5px] sm:text-[17px] lg:text-[18px] font-normal leading-[1.6] max-w-[50ch] pt-1">
                 {BRAND_INTRO_COPY.paragraph1}
               </p>
+
+              {/* Three Icon-Led Architectural Benefits */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 sm:gap-0 pt-3 sm:pt-4 border-t border-border-luxury/70">
+                {INTRO_BENEFITS.map((benefit, idx) => {
+                  const Icon = benefit.icon;
+                  return (
+                    <div
+                      key={benefit.title}
+                      className={`flex flex-col gap-1.5 min-w-0 ${
+                        idx === 0
+                          ? "sm:pr-4"
+                          : idx === 1
+                            ? "sm:px-4 sm:border-l sm:border-border-luxury/70"
+                            : "col-span-2 sm:col-span-1 sm:pl-4 sm:border-l sm:border-border-luxury/70 pt-2 sm:pt-0 border-t sm:border-t-0 border-border-luxury/50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                        <span className="text-[11.5px] sm:text-[12px] font-bold font-heading uppercase tracking-wide text-text-luxury">
+                          {benefit.title}
+                        </span>
+                      </div>
+                      <p className="text-[12px] sm:text-[12.5px] text-muted-luxury leading-snug">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* 3. Specification Sheet (Below Image on Mobile, Below Copy on Desktop) */}

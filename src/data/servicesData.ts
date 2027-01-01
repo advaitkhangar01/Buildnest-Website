@@ -227,11 +227,11 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: "sanctions",
     index: "05",
-    shortLabel: "NMC / NIT / MRDA",
-    title: "NMC / NIT / MRDA Map Sanctions",
+    shortLabel: "NMC / NIT / NMRDA",
+    title: "NMC / NIT / NMRDA Map Sanctions",
     tagline: "Fast municipal approvals with zero hassle.",
     description:
-      "We handle all government paperwork, sanction drawings, NMC, NIT & MRDA clearances, and structural stability certificates so your build stays 100% legal.",
+      "We handle all government paperwork, sanction drawings, NMC, NIT & NMRDA clearances, and structural stability certificates so your build stays 100% legal.",
     image: "/images/projects/jaitala/elevation.webp",
     gallery: [
       {
@@ -260,7 +260,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       },
     ],
     highlights: [
-      "NMC, NIT & MRDA building permit approvals",
+      "NMC, NIT & NMRDA building permit approvals",
       "Structural stability engineer clearance",
       "Water & electricity connection assistance",
       "Complete legal documentation peace of mind"
@@ -268,7 +268,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     processSteps: [
       { step: "01", title: "Plot & FSI Verification", text: "Checking RL/TP norms, setbacks, and permissible built-up area." },
       { step: "02", title: "Submission Drawings", text: "Preparing licensed architect & structural engineer sanction blueprints." },
-      { step: "03", title: "Clearance & Commencement", text: "Securing NMC / NIT / MRDA approvals and utility connections." },
+      { step: "03", title: "Clearance & Commencement", text: "Securing NMC / NIT / NMRDA approvals and utility connections." },
     ],
     technicalSpecs: { label: "Legal Status", value: "100% Sanctioned" },
     iconType: "liaisoning",

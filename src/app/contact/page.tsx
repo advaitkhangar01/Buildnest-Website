@@ -447,7 +447,7 @@ export default function ContactPage() {
                       </button>
 
                       <p className="text-[11px] text-center text-muted-luxury font-medium">
-                        100% Fixed BOQ Cost Guarantee • End-to-End NMC / NIT / MRDA Sanctions
+                        100% Fixed BOQ Cost Guarantee • End-to-End NMC / NIT / NMRDA Sanctions
                       </p>
 
                       <p className="text-[11px] text-center text-muted-luxury leading-relaxed">

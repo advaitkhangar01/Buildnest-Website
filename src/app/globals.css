@@ -166,3 +166,9 @@
 .specular-border-dark {
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
+
+@media (min-width: 1024px) {
+  .hero-frame-126 {
+    max-width: min(100%, calc((100dvh - 172px) * 1.2605));
+  }
+}

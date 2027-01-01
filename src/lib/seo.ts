@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://buildnestnagpur.com";
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/logo.png",
-  width: 786,
-  height: 714,
+  url: "/images/logo_transparent.png",
+  width: 1338,
+  height: 1176,
   alt: "Buildnest Logo",
 };
 

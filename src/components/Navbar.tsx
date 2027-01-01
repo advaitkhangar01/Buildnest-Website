@@ -40,11 +40,11 @@ export default function Navbar() {
           >
             <div className="relative flex items-center shrink-0">
               <Image
-                src="/images/logo.png"
+                src="/images/logo_transparent.png"
                 alt="Buildnest Logo"
-                width={112}
+                width={114}
                 height={100}
-                className="h-8 min-[390px]:h-9.5 sm:h-11 md:h-12 w-auto object-contain"
+                className="h-[38px] min-[390px]:h-[46px] sm:h-[53px] md:h-[58px] w-auto object-contain"
                 priority
               />
             </div>
@@ -89,7 +89,7 @@ export default function Navbar() {
                 href="/contact"
                 className="border border-[#B77A43] bg-[#B77A43] px-4 xl:px-6 py-2.5 xl:py-3 text-[11px] font-bold tracking-[0.12em] xl:tracking-[0.14em] uppercase text-white whitespace-nowrap transition-colors duration-200 hover:bg-transparent hover:text-[#B77A43]"
               >
-                Start Your Project
+                Book a Meeting
               </Link>
             </div>
 
@@ -196,7 +196,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(false)}
               className="w-full text-center bg-[#B77A43] hover:bg-[#B77A43]/90 text-white py-3.5 px-6 text-xs font-extrabold tracking-[0.18em] uppercase transition-colors"
             >
-              Start Your Project ↗
+              Book a Meeting ↗
             </Link>
 
             <div className="flex justify-center gap-4 py-2.5 border-b border-t border-white/10">

@@ -34,8 +34,8 @@ const FAQ_ITEMS = [
     a: "Standard house construction in Nagpur ranges between ₹1,800 to ₹2,500 per sq ft. Premium luxury bungalows with high-end structural finishes (like exposed concrete, Kamdhenu / Fortune ISI steel, Italian marble, and heat-proof glass) start from ₹3,500 per sq ft. Buildnest provides a legally backed Bill of Quantities (BOQ) with zero hidden cost increases."
   },
   {
-    q: "Does Buildnest handle NMC, NIT and MRDA building approvals in Nagpur?",
-    a: "Yes. Buildnest handles the complete government approval process. This includes preparing official sanction drawings, securing NMC (Nagpur Municipal Corporation), NIT (Nagpur Improvement Trust), and MRDA approvals, obtaining structural stability certificates, and coordinating building permits."
+    q: "Does Buildnest handle NMC, NIT and NMRDA building approvals in Nagpur?",
+    a: "Yes. Buildnest handles the complete government approval process. This includes preparing official sanction drawings, securing NMC (Nagpur Municipal Corporation), NIT (Nagpur Improvement Trust), and NMRDA approvals, obtaining structural stability certificates, and coordinating building permits."
   },
   {
     q: "What is the difference between hiring an architect and a local civil contractor?",
@@ -205,7 +205,7 @@ export default function ArchitectsInNagpurPage() {
                   Nagpur's extreme climate requires architecture that goes beyond aesthetics. At Buildnest, we align passive cooling principles, solar path orientation, and structural engineering to design and construct family homes, luxury villas, and bungalows that remain comfortable and robust.
                 </p>
                 <p className="text-muted-luxury text-base sm:text-lg leading-relaxed">
-                  Our unified single-contract workflow eliminates the disconnect between architects and contractors. By managing structural drafting, municipal NMC/NIT/MRDA approvals, interior joinery manufacturing, and concrete pours in-house, we secure millimeter accuracy.
+                  Our unified single-contract workflow eliminates the disconnect between architects and contractors. By managing structural drafting, municipal NMC/NIT/NMRDA approvals, interior joinery manufacturing, and concrete pours in-house, we secure millimeter accuracy.
                 </p>
               </div>
 

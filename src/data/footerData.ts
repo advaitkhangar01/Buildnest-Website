@@ -88,7 +88,7 @@ export const SERVICE_GROUPS = [
       { name: "New Home Building", href: "/residential-construction" },
       { name: "Bungalow Construction", href: "/residential-construction" },
       { name: "House Renovation & Floor Addition", href: "/services" },
-      { name: "NMC / NIT / MRDA Map Sanctions", href: "/services" },
+      { name: "NMC / NIT / NMRDA Map Sanctions", href: "/services" },
       { name: "Site Supervision & PMC", href: "/services" },
       { name: "Project Consultation", href: "/services" },
       { name: "Duplex Villa Development", href: "/villa-design" },

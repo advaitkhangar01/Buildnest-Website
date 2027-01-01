@@ -90,9 +90,9 @@ export const metadata: Metadata = {
     siteName: "Buildnest",
     images: [
       {
-        url: "/images/logo.png",
-        width: 786,
-        height: 714,
+        url: "/images/logo_transparent.png",
+        width: 1338,
+        height: 1176,
         alt: "Buildnest Logo",
       },
     ],
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Buildnest | House Architecture, Home Interiors & Residential Construction in Nagpur",
     description: "House architecture, residential construction, and home interior design in Nagpur with 100% fixed price guarantee and on-time possession.",
-    images: ["/images/logo.png"],
+    images: ["/images/logo_transparent.png"],
   },
 };
 
@@ -116,7 +116,7 @@ const organizationSchema = {
   "@type": "Organization",
   "name": "Buildnest",
   "url": "https://buildnestnagpur.com",
-  "logo": "https://buildnestnagpur.com/images/logo.png",
+  "logo": "https://buildnestnagpur.com/images/logo_transparent.png",
   "sameAs": [
     "https://www.instagram.com/buildnest_nagpur/",
     "https://www.facebook.com/profile.php?id=61591824793874",

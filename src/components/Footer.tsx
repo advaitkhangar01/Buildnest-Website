@@ -158,9 +158,9 @@ export default function Footer() {
           <div className="md:col-span-4 flex flex-col gap-6 text-left">
             <Link href="#home" className="flex items-center gap-4 sm:gap-5 group/logo w-fit">
               <Image
-                src="/images/logo.png"
+                src="/images/logo_transparent.png"
                 alt="Buildnest Logo"
-                width={112}
+                width={114}
                 height={100}
                 className="h-11 sm:h-15 md:h-17 w-auto object-contain transition-transform duration-500 group-hover/logo:scale-105 filter drop-shadow-md"
               />

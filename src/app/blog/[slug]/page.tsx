@@ -65,7 +65,7 @@ export async function generateMetadata({
   }
 
   const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
-  const ogImage = post.heroImage || "/images/logo.png";
+  const ogImage = post.heroImage || "/images/logo_transparent.png";
 
   return {
     title: `${post.title} | Buildnest Journal`,
@@ -116,7 +116,7 @@ export default async function BlogDetailPage({
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.subtitle,
-    "image": `https://buildnestnagpur.com${post.heroImage || "/images/logo.png"}`,
+    "image": `https://buildnestnagpur.com${post.heroImage || "/images/logo_transparent.png"}`,
     "datePublished": post.publishDate,
     "author": {
       "@type": "Person",
@@ -128,7 +128,7 @@ export default async function BlogDetailPage({
       "name": "Buildnest",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://buildnestnagpur.com/images/logo.png"
+        "url": "https://buildnestnagpur.com/images/logo_transparent.png"
       }
     },
     "mainEntityOfPage": {

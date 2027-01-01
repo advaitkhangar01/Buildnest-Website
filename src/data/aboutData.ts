@@ -123,7 +123,7 @@ export const ABOUT_PILLARS: AboutPillar[] = [
     title: "100% Fixed Budget Contract",
     highlight: "Single-Point Responsibility",
     description:
-      "From NMC/NIT/MRDA municipal sanction drawings to ready-to-move key handover, one locked contract protects your family from surprise rate hikes and fragmented contractor blame.",
+      "From NMC/NIT/NMRDA municipal sanction drawings to ready-to-move key handover, one locked contract protects your family from surprise rate hikes and fragmented contractor blame.",
   },
 ];
 

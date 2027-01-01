@@ -121,7 +121,7 @@ export default function TeamAndStandardsSection() {
               </div>
 
               <p className="text-sm text-muted-luxury leading-relaxed pt-1">
-                Deep familiarity with NMC, NIT, and MRDA residential guidelines ensures smoother sanctions and faster approvals across every Nagpur locality.
+                Deep familiarity with NMC, NIT, and NMRDA residential guidelines ensures smoother sanctions and faster approvals across every Nagpur locality.
               </p>
             </div>
           </div>

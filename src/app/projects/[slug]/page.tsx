@@ -35,7 +35,7 @@ export async function generateMetadata({
 
   const canonicalUrl = `${SITE_URL}/projects/${project.slug}`;
   const description = `${project.subtitle} Explore the design overview, challenges, solutions, specifications, and details of this ${project.category.toLowerCase()} located in ${project.location}.`;
-  const ogImage = project.heroImage || "/images/logo.png";
+  const ogImage = project.heroImage || "/images/logo_transparent.png";
 
   return {
     title: `${project.title} | Projects by Buildnest in Nagpur`,

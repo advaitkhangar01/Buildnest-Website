@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "House Architecture, Construction & Interior Services in Nagpur | Buildnest",
   description:
-    "Explore Buildnest's end-to-end residential architecture, Vastu planning, A-grade house construction, custom interiors, NMC/NIT/MRDA sanctions, and site supervision in Nagpur.",
+    "Explore Buildnest's end-to-end residential architecture, Vastu planning, A-grade house construction, custom interiors, NMC/NIT/NMRDA sanctions, and site supervision in Nagpur.",
   path: "/services",
 });
 
